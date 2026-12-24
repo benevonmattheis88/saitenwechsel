@@ -1,0 +1,18 @@
+{
+  "name": "Saitenwechsel",
+  "short_name": "Saitenwechsel",
+  "description": "E-Gitarre lernen in zwölf Wochen",
+  "lang": "de",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#8cc3d0",
+  "theme_color": "#8cc3d0",
+  "icons": [
+    { "src": "medien/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "medien/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "medien/icon-512-rund.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

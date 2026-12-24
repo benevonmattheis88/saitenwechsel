@@ -1,0 +1,68 @@
+// Tonausgabe im Browser. Startet erst nach einer Berührung, das verlangen Handys so.
+import { gitarrenton, klick, trommel } from './klang.js';
+let ctx, summe;
+const speicher = new Map();
+export function audio() {
+  if (!ctx) {
+    ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
+    summe = ctx.createDynamicsCompressor();
+    summe.threshold.value = -8; summe.ratio.value = 6;
+    summe.connect(ctx.destination);
+  }
+  if (ctx.state === 'suspended') ctx.resume();
+  return ctx;
+}
+function puffer(schluessel, rechne) {
+  if (!speicher.has(schluessel)) {
+    const x = rechne(ctx.sampleRate), b = ctx.createBuffer(1, x.length, ctx.sampleRate);
+    b.copyToChannel(x, 0);
+    speicher.set(schluessel, b);
+  }
+  return speicher.get(schluessel);
+}
+function spiele(b, wann, pegel, dauer) {
+  const q = ctx.createBufferSource(), g = ctx.createGain(), t = Math.max(wann, ctx.currentTime);
+  q.buffer = b;
+  g.gain.setValueAtTime(pegel, t);
+  if (dauer && dauer < b.duration) { g.gain.setValueAtTime(pegel, t + dauer - 0.03); g.gain.linearRampToValueAtTime(0, t + dauer); }
+  q.connect(g).connect(summe);
+  q.start(t);
+  if (dauer) q.stop(t + dauer + 0.02);
+  return { stop() { try { g.gain.cancelScheduledValues(0); g.gain.setTargetAtTime(0, ctx.currentTime, 0.02); q.stop(ctx.currentTime + 0.1); } catch { /* schon vorbei */ } } };
+}
+export const gitarre = (saite, bund = 0, { wann = 0, dauer, pegel = 0.5 } = {}) => (audio(), spiele(puffer(`g${saite}-${bund}`, r => gitarrenton(saite, bund, 3, r)), wann, pegel, dauer));
+export const klicke = (hoch, wann = 0, pegel = 0.5) => (audio(), spiele(puffer(`k${hoch}`, r => klick(hoch, r)), wann, pegel));
+export const trommle = (art, wann = 0, pegel = 0.6) => (audio(), spiele(puffer(art, r => trommel(art, r)), wann, pegel));
+
+// Genauer Taktgeber: plant Schläge etwas im Voraus auf der Uhr der Tonausgabe, unabhängig davon, wie beschäftigt das Handy ist.
+export class Taktgeber {
+  constructor({ tempo, beiSchlag, beiBild }) { Object.assign(this, { tempo, beiSchlag, beiBild, laeuft: false }); }
+  start() {
+    const c = audio();
+    this.laeuft = true; this.n = 0; this.naechster = c.currentTime + 0.15; this.liste = [];
+    this.uhr = setInterval(() => this.plane(), 25);
+    this.plane();
+    const bild = () => { if (!this.laeuft) return; this.zeige(); this.raf = requestAnimationFrame(bild); };
+    bild();
+    navigator.wakeLock?.request('screen').then(w => { if (this.laeuft) this.wach = w; else w.release(); }).catch(() => {});
+  }
+  plane() {
+    while (this.laeuft && this.naechster < ctx.currentTime + 0.14) {
+      const dauer = 60 / this.tempo;
+      this.liste.push({ n: this.n, t: this.naechster, dauer });
+      this.beiSchlag(this.n, this.naechster, dauer);
+      this.n++; this.naechster += dauer;
+    }
+  }
+  zeige() {
+    const t = ctx.currentTime - (ctx.outputLatency || 0);
+    while (this.liste.length > 1 && this.liste[1].t <= t) this.liste.shift();
+    const s = this.liste[0];
+    if (s && s.t <= t) this.beiBild?.(s.n, Math.min(1, (t - s.t) / s.dauer));
+  }
+  stop() {
+    this.laeuft = false;
+    clearInterval(this.uhr); cancelAnimationFrame(this.raf);
+    this.wach?.release().catch(() => {}); this.wach = null;
+  }
+}

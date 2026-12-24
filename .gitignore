@@ -1,0 +1,5 @@
+# Schlüssel und unverschlüsselte Filme mit Stimme gehören nie ins Netz
+geheim/
+# Quellen der Filme bleiben auf dem Mac
+video/
+.DS_Store
