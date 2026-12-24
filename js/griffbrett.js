@@ -5,7 +5,7 @@ import { FARBEN, DICKE, NAMEN, LANG } from './saiten.js';
 const B = 360, SATTEL = 50, ENDE = 352, OBEN = 20, ABSTAND = 26, HOLZ_H = ABSTAND * 5 + 28;
 export const bundX = (n, buende = 5) => SATTEL + (ENDE - 6 - SATTEL) * (1 - 2 ** (-n / 12)) / (1 - 2 ** (-buende / 12));
 export const saiteY = s => OBEN + (5 - s) * ABSTAND;
-export const fingerX = (bund, buende = 5) => bund === 0 ? SATTEL - 14 : bundX(bund, buende) - 16;
+export const fingerX = (bund, buende = 5) => bund === 0 ? SATTEL - 14 : bundX(bund, buende) - Math.min(16, (bundX(bund, buende) - bundX(bund - 1, buende)) / 2);
 
 export function griffbrett({ seite, buende = 5, beiTipp } = {}) {
   const X = x => seite === 'links' ? B - x : x;
@@ -13,7 +13,7 @@ export function griffbrett({ seite, buende = 5, beiTipp } = {}) {
   const saiten = [], ebene = svg('g');
   const bild = svg('svg.griffbrett', { viewBox: `0 0 ${B} 188`, role: 'img', 'aria-label': `Griffbrett, ${seite === 'links' ? 'Linkshänder-Gitarre, Sattel rechts' : 'rechtsherum, Sattel links'}` },
     svg('rect', { ...band(SATTEL, ENDE), y: OBEN - 14, height: HOLZ_H, fill: 'var(--holz)' }),
-    [3, 5].filter(n => n <= buende).map(n => svg('circle', { cx: X((bundX(n - 1, buende) + bundX(n, buende)) / 2), cy: OBEN + 2.5 * ABSTAND, r: 5, fill: 'var(--perle)' })),
+    [3, 5, 7, 9].filter(n => n <= buende).map(n => svg('circle', { cx: X((bundX(n - 1, buende) + bundX(n, buende)) / 2), cy: OBEN + 2.5 * ABSTAND, r: 5, fill: 'var(--perle)' })),
     Array.from({ length: buende }, (_, i) => svg('line', { x1: X(bundX(i + 1, buende)), x2: X(bundX(i + 1, buende)), y1: OBEN - 14, y2: OBEN - 14 + HOLZ_H, stroke: 'var(--draht)', 'stroke-width': 3 })),
     svg('line', { x1: X(SATTEL), x2: X(SATTEL), y1: OBEN - 14, y2: OBEN - 14 + HOLZ_H, stroke: 'var(--perle)', 'stroke-width': 7 }),
     FARBEN.map((f, s) => saiten[s] = svg('line.saite', { x1: X(28), x2: X(ENDE), y1: saiteY(s), y2: saiteY(s), stroke: f, 'stroke-width': DICKE[s] })),
@@ -41,7 +41,7 @@ export function griffbrett({ seite, buende = 5, beiTipp } = {}) {
 
 // Tab mit zwei Takten je Zeile. toene wie in riffs.js
 export function tab({ toene, schlaege, zaehler = true, beschreibung = 'Tab' }) {
-  const D = 15, Y0 = 14, zeilen = [], marken = [], laeufer = [];
+  const D = 15, Y0 = 14, zeilen = [], marken = [], laeufer = [], halb = toene.some(t => t[0] % 1), gross = halb ? 8.8 : 9.5;
   const y = s => Y0 + (5 - s) * D;
   for (let z = 0; z * 8 < schlaege; z++) {
     const n = Math.min(8, schlaege), schritt = (B - 58) / n, x = k => 44 + schritt * k;
@@ -49,13 +49,13 @@ export function tab({ toene, schlaege, zaehler = true, beschreibung = 'Tab' }) {
     laeufer.push({ lauf, x });
     zeilen.push(svg('svg.tab', { viewBox: `0 0 ${B} ${zaehler ? 114 : 98}`, role: 'img', 'aria-label': `${beschreibung}, Takt ${z * 2 + 1} und ${z * 2 + 2}` },
       NAMEN.map((n, s) => [svg('line', { x1: 24, x2: B - 6, y1: y(s), y2: y(s), stroke: 'var(--linie)', 'stroke-width': 1.6 }), svg('text.saitenname.klein', { x: 11, y: y(s) + 4.5, fill: FARBEN[s] }, n)]),
-      n > 4 ? svg('line', { x1: x(3.5), x2: x(3.5), y1: y(5), y2: y(0), stroke: 'var(--linie)', 'stroke-width': 2 }) : null, svg('line', { x1: B - 6, x2: B - 6, y1: y(5), y2: y(0), stroke: 'var(--linie)', 'stroke-width': 2 }), lauf,
+      n > 4 ? svg('line', { x1: x(halb ? 3.75 : 3.5), x2: x(halb ? 3.75 : 3.5), y1: y(5), y2: y(0), stroke: 'var(--linie)', 'stroke-width': 2 }) : null, svg('line', { x1: B - 6, x2: B - 6, y1: y(5), y2: y(0), stroke: 'var(--linie)', 'stroke-width': 2 }), lauf,
       toene.filter(t => Math.floor(t[0] / 8) === z).map(t => {
-        const g = svg('g.zahl', { style: { '--f': FARBEN[t[2]] } }, svg('circle', { cx: x(t[0] % 8), cy: y(t[2]), r: 9.5 }), svg('text', { x: x(t[0] % 8), y: y(t[2]) + 5.5 }, t[3]));
+        const g = svg('g.zahl', { style: { '--f': FARBEN[t[2]] } }, svg('circle', { cx: x(t[0] % 8), cy: y(t[2]), r: gross }), svg('text', { x: x(t[0] % 8), y: y(t[2]) + 5.5 }, t[3]));
         marken.push({ t, g });
         return g;
       }),
-      zaehler ? Array.from({ length: n }, (_, k) => svg('text.zaehler', { x: x(k), y: 110 }, k % 4 + 1)) : null));
+      zaehler ? Array.from({ length: n }, (_, k) => [svg('text.zaehler', { x: x(k), y: 110 }, k % 4 + 1), halb ? svg('text.zaehler.und', { x: x(k + 0.5), y: 109 }, '+') : null]) : null));
   }
   return {
     bild: zeilen,

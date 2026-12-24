@@ -17,18 +17,19 @@ async function hole(name) {
   await c.put(url, a.clone()).catch(() => {});               // kein Platz: der Film läuft trotzdem
   return a;
 }
-// Lädt alle Filme nacheinander im Hintergrund, zuerst die der gewählten Spielrichtung. Veraltete Fassungen kommen weg.
-export async function ladeAlle(beiStand) {
+// Lädt alle Filme der gewählten Spielrichtung nacheinander im Hintergrund. Veraltete Fassungen kommen weg, die andere Richtung bleibt, falls sie schon da ist.
+const meine = () => Object.keys(MEDIEN).filter(n => n.endsWith(`-${stand.seite}`));
+export async function ladeAlle() {
   if (!('caches' in window)) return;
-  const c = await caches.open(LAGER), namen = Object.keys(MEDIEN).sort((a, b) => b.endsWith(stand.seite) - a.endsWith(stand.seite)), gut = new Set(namen.map(adresse));
+  const c = await caches.open(LAGER), namen = meine(), gut = new Set(Object.keys(MEDIEN).map(adresse));
   for (const r of await c.keys()) if (!gut.has(r.url)) await c.delete(r);
   let da = 0;
-  for (const n of namen) { try { await hole(n); da++; } catch { /* kein Netz: beim nächsten Start geht es weiter */ } beiStand?.(da, namen.length); }
+  for (const n of namen) { try { await hole(n); da++; } catch { /* kein Netz: beim nächsten Start geht es weiter */ } dispatchEvent(new CustomEvent('filmstand', { detail: [da, namen.length] })); }
   return [da, namen.length];
 }
 export async function wieViele() {
-  if (!('caches' in window)) return [0, Object.keys(MEDIEN).length];
-  const c = await caches.open(LAGER), da = await Promise.all(Object.keys(MEDIEN).map(n => c.match(adresse(n))));
+  if (!('caches' in window)) return [0, meine().length];
+  const c = await caches.open(LAGER), da = await Promise.all(meine().map(n => c.match(adresse(n))));
   return [da.filter(Boolean).length, da.length];
 }
 

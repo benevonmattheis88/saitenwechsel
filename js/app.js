@@ -3,11 +3,12 @@ import { stand, merke, istFertig, vonVorn, festhalten } from './speicher.js';
 import { WOCHEN, LEKTIONEN, lektion, RICHTUNG, RICHTUNG_HINWEIS, RICHTUNG_FINDEN, ELTERN } from './inhalt.js';
 import { FARBEN, DICKE, LANG } from './saiten.js';
 import { gitarre } from './ton.js';
-import { metronom, stimmen, riffspieler, quiz, allesAus } from './werkzeuge.js';
+import { metronom, stimmen, riffspieler, riffwahl, quiz, allesAus } from './werkzeuge.js';
 import { film, ladeAlle, wieViele } from './film.js';
 import { ausLink } from './krypto.js';
 
 const wurzel = document.getElementById('app');
+const wocheVon = l => WOCHEN.find(w => w.lektionen?.includes(l));
 let offen = [];                                              // was beim Verlassen der Seite aufgeräumt werden muss
 const nutze = t => (offen.push(t), t.bild);
 
@@ -16,6 +17,9 @@ const kopf = (titel, zurueck) => el('header.kopf', zurueck ? el('a.zurueck', { h
 const leiste = hier => el('nav.leiste', { 'aria-label': 'Hauptmenü' }, [['#/', 'weg', 'Weg'], ['#/werkzeuge', 'werkzeug', 'Werkzeuge'], ['#/einstellungen', 'einstellung', 'Einstellungen']].map(([h, z, n]) => el('a', { href: h, 'aria-current': h === hier ? 'page' : null }, zeichen(z), n)));
 const liste = (schritte, art = 'ol') => el(art, schritte.map(s => el('li', s)));
 const wochenname = w => w.length === 1 ? `Woche ${w[0]}` : `Woche ${w[0]} bis ${w.at(-1)}`;
+// Riffs in der Reihenfolge, in der sie im Lernweg vorkommen
+const RIFFLISTE = LEKTIONEN.filter((l, i) => l.spielen.riff && LEKTIONEN.findIndex(m => m.spielen.riff === l.spielen.riff) === i).map(l => [l.spielen.riff, wochenname(wocheVon(l).wochen)]);
+const alleRiffs = zuerst => riffwahl({ riffe: RIFFLISTE, seite: stand.seite, zuerst });
 
 function fenster(titel, ...inhalt) {
   const d = el('dialog.fenster', { 'aria-label': titel }, el('div.fensterkopf', el('h2', titel), el('button.schliessen', { onclick: () => d.close(), 'aria-label': 'Schließen' }, zeichen('zu'))), inhalt);
@@ -36,7 +40,7 @@ function kleineGitarre(seite) {
 }
 function waehleRichtung() {
   let neu = stand.seite;
-  const d = fenster('Wie herum spielst du?', richtungswahl(k => { neu = k; }), el('div.hinweis', RICHTUNG_HINWEIS.map(t => el('p', t))), el('button.haupt', { onclick: () => { d.close(); if (neu !== stand.seite) { merke({ seite: neu }); zeige(true); } } }, 'Übernehmen'));
+  const d = fenster('Wie herum spielst du?', richtungswahl(k => { neu = k; }), el('div.hinweis', RICHTUNG_HINWEIS.map(t => el('p', t))), el('button.haupt', { onclick: () => { d.close(); if (neu !== stand.seite) { merke({ seite: neu }); zeige(true); imHintergrund(); } } }, 'Übernehmen'));
 }
 
 // ------------------------------------------------------------------ Der Weg: ein Gitarrenhals mit zwölf Bünden für zwölf Wochen, auf dem man spielen kann
@@ -44,7 +48,7 @@ function weg() {
   const naechste = LEKTIONEN.find(l => !istFertig(l.id)), anzahl = LEKTIONEN.filter(l => istFertig(l.id)).length;
   const wackelig = LEKTIONEN.filter(l => stand.fertig[l.id]?.gefuehl === 'wackelig' && l !== naechste);
   const dran = naechste ? el('a.dran', { href: `#/lektion/${naechste.id}` }, el('span', anzahl ? 'Als Nächstes' : 'Los geht es mit'), el('strong', naechste.titel), el('small', `${naechste.minuten} Minuten`), zeichen('weiter', 28))
-    : el('div.dran.geschafft', el('strong', 'Woche 1 ist geschafft!'), el('small', 'Die nächste Stufe kommt mit einem Update. Bis dahin: Spiel dein Riff jemandem vor.'));
+    : el('div.dran.geschafft', el('strong', `${wochenname(wocheVon(LEKTIONEN.at(-1)).wochen)} ist geschafft!`), el('small', 'Die nächste Stufe kommt mit einem Update. Bis dahin: Spiel deine Riffs jemandem vor.'));
   const x = s => { const p = 24 + s * 14.5; return stand.seite === 'links' ? 114 - p : p; };
   const bunde = WOCHEN.map(w => {
     const n = w.wochen.length, zelle = el('li.stufe', { class: `stufe${w.lektionen ? '' : ' spaeter'}`, style: { '--n': n } });
@@ -80,22 +84,22 @@ function weg() {
 
 // ------------------------------------------------------------------ Lektion: warm werden, Neues, Musik machen, Ziel
 function lektionsseite(l) {
-  const i = LEKTIONEN.indexOf(l), davor = LEKTIONEN.slice(0, i), f = nutzeFilm(l);
-  const wackelig = davor.filter(d => stand.fertig[d.id]?.gefuehl === 'wackelig'), auffrischen = wackelig.at(-1) ?? davor.at(-1);
+  const i = LEKTIONEN.indexOf(l), davor = LEKTIONEN.slice(0, i), f = nutzeFilm(l), woche = wocheVon(l), nr = woche.lektionen.indexOf(l);
+  const wackelig = davor.filter(d => stand.fertig[d.id]?.gefuehl === 'wackelig'), auffrischen = wackelig.at(-1) ?? lektion(l.warm) ?? davor.at(-1);
   const warm = !davor.length ? null : el('section.teil', el('h2', 'Warm werden'), el('p', i === 1 ? 'Setz dich bequem hin und zupf alle sechs Saiten einmal an.' : ['Stimm zuerst deine Gitarre. ', el('a', { href: '#/werkzeuge/stimmen' }, 'Zum Stimmgerät')]), el('p', wackelig.length ? 'Beim letzten Mal noch wackelig: ' : 'Dann zwei Minuten zum Auffrischen: ', el('a', { href: `#/lektion/${auffrischen.id}` }, auffrischen.titel)));
   const ziel = el('section.teil.ziel');
   function zeigeZiel() {
-    const e = stand.fertig[l.id], folgt = LEKTIONEN[i + 1];
+    const e = stand.fertig[l.id], folgt = LEKTIONEN[i + 1], letzte = nr === woche.lektionen.length - 1, geschafft = `${wochenname(woche.wochen)} ist geschafft. `;
     ziel.replaceChildren(el('h2', 'Dein Ziel'), el('button.zielknopf', { role: 'checkbox', 'aria-checked': Boolean(e), onclick: () => { setzeZiel(!e); } }, el('span.kaestchen', e ? zeichen('haken', 26) : null), el('span', l.ziel)),
       ...(e ? [el('p', 'Wie fühlt es sich an?'), el('div.wahl.gefuehl', { role: 'group', 'aria-label': 'Wie fühlt es sich an?' }, [['gut', 'Klappt gut'], ['wackelig', 'Noch wackelig']].map(([k, n]) => el('button', { 'aria-pressed': e.gefuehl === k, onclick: () => { merke({ fertig: { ...stand.fertig, [l.id]: { ...e, gefuehl: k } } }); zeigeZiel(); } }, n))),
         e.gefuehl === 'wackelig' ? el('p.klein', 'Völlig in Ordnung. Du findest die Lektion beim nächsten Aufwärmen wieder.') : null,
-        folgt ? el('a.haupt', { href: `#/lektion/${folgt.id}` }, `Weiter: ${folgt.titel}`) : el('a.haupt', { href: '#/' }, 'Zurück zum Weg'), el('p.klein', folgt ? 'Oder morgen. Zwei Pausentage in der Woche gehören dazu.' : 'Woche 1 ist geschafft. Spiel dein Riff jemandem vor!')] : [el('p.klein', 'Hak es ab, sobald es einmal geklappt hat. Es muss nicht perfekt sein.')]));
+        folgt ? el('a.haupt', { href: `#/lektion/${folgt.id}` }, `Weiter: ${folgt.titel}`) : el('a.haupt', { href: '#/' }, 'Zurück zum Weg'), el('p.klein', !folgt ? `${geschafft}Spiel deine Riffs jemandem vor!` : letzte ? `${geschafft}Gönn dir einen Pausentag, bevor es weitergeht.` : 'Oder morgen. Zwei Pausentage in der Woche gehören dazu.')] : [el('p.klein', 'Hak es ab, sobald es einmal geklappt hat. Es muss nicht perfekt sein.')]).filter(Boolean));
   }
   const setzeZiel = ja => { const n = { ...stand.fertig }; if (ja) n[l.id] = { zeit: Date.now() }; else delete n[l.id]; merke({ fertig: n }); zeigeZiel(); };
   zeigeZiel();
-  const geraet = { stimmen: () => stimmen(), metronom: () => metronom({ tempo: l.tempo }), quiz: () => quiz({ seite: stand.seite }), riff: () => riffspieler({ id: 'nebelmaschine', seite: stand.seite }) }[l.werkzeug];
-  const spiel = l.werkzeug === 'riff' ? null : nutze(riffspieler({ id: l.spielen.riff, seite: stand.seite, mitGitarre: l.spielen.riff !== 'einton' }));
-  return el('main.lektion', kopf(`Lektion ${i + 1} von ${LEKTIONEN.length}`, '#/'), el('h1', l.titel), el('p.kurz', l.kurz), warm,
+  const geraet = { stimmen: () => stimmen(), metronom: () => metronom({ tempo: l.tempo }), quiz: () => quiz({ seite: stand.seite }), riff: () => riffspieler({ id: l.spielen.riff, seite: stand.seite }) }[l.werkzeug];
+  const spiel = l.werkzeug === 'riff' ? null : nutze(l.spielen.auswahl ? alleRiffs('kellerlicht') : l.spielen.trommel ? metronom({ tempo: l.spielen.trommel, trommel: true }) : riffspieler({ id: l.spielen.riff, seite: stand.seite, mitGitarre: l.spielen.riff !== 'einton' }));
+  return el('main.lektion', kopf(`${wochenname(woche.wochen)}, Lektion ${nr + 1}`, '#/'), el('h1', l.titel), el('p.kurz', l.kurz), warm,
     el('section.teil', el('h2', 'Neu'), f, l.neu.map(n => [el('h3', n.titel), liste(n.schritte, n.schritte.length > 1 ? 'ol' : 'ul.ohne')]), l.achtung ? el('p.achtung', l.achtung) : null, geraet ? nutze(geraet()) : null),
     l.richtung ? el('section.teil', el('h2', RICHTUNG_FINDEN.titel), RICHTUNG_FINDEN.text.map(t => el('p', t)), liste(RICHTUNG_FINDEN.schritte), el('button.neben', { onclick: waehleRichtung }, 'Spielrichtung einstellen')) : null,
     el('section.teil', el('h2', 'Musik machen'), el('p', l.spielen.text), spiel, el('p', el('b', 'Oder nach deiner Art: '), l.spielen.eigenes)),
@@ -109,8 +113,8 @@ const nutzeFilm = l => nutze(film(l.film, l.titel));
 // ------------------------------------------------------------------ Werkzeuge
 const GERAETE = {
   stimmen: ['Stimmen', 'Töne zum Vergleichen und ein Stimmgerät', () => stimmen()],
-  metronom: ['Metronom', 'Hält den Takt, von 40 bis 180', () => metronom()],
-  riff: ['Riff mit Band', '„Nebelmaschine“ mit Schlagzeug', () => riffspieler({ id: 'nebelmaschine', seite: stand.seite })],
+  metronom: ['Metronom', 'Hält den Takt, als Klick oder mit Schlagzeug', () => metronom()],
+  riff: ['Riff mit Band', 'Alle Riffs aus den Lektionen, mit Schlagzeug', () => alleRiffs('nebelmaschine')],
   quiz: ['Tabs lesen üben', 'Zahl sehen, Stelle finden', () => quiz({ seite: stand.seite })],
 };
 const werkzeuge = () => el('main', kopf('Werkzeuge'), el('h1', 'Werkzeuge'), el('ul.geraete', Object.entries(GERAETE).map(([k, [n, t]]) => el('li', el('a', { href: `#/werkzeuge/${k}` }, el('b', n), el('span', t), zeichen('weiter'))))), leiste('#/werkzeuge'));
@@ -119,13 +123,15 @@ const werkzeug = k => el('main', kopf('Werkzeuge', '#/werkzeuge'), el('h1', GERA
 // ------------------------------------------------------------------ Einstellungen und Elternseite
 function einstellungen() {
   const filme = el('p', 'Filme werden gezählt …');
-  const zaehle = (da, alle) => { filme.textContent = da === alle ? `Alle ${alle} Filme sind auf dem Handy.${navigator.serviceWorker?.controller ? ' Die App läuft ohne Internet.' : ''}` : `${da} von ${alle} Filmen sind auf dem Handy.`; };
+  const zaehle = (da, alle) => { filme.textContent = da === alle ? `Alle ${alle} Filme für deine Spielrichtung sind auf dem Handy.${navigator.serviceWorker?.controller ? ' Die App läuft ohne Internet.' : ''}` : `${da} von ${alle} Filmen sind auf dem Handy.`; };
+  const beiFilm = e => zaehle(...e.detail);
   wieViele().then(([a, b]) => zaehle(a, b));
+  addEventListener('filmstand', beiFilm); offen.push({ ende: () => removeEventListener('filmstand', beiFilm) });
   const name = el('input', { type: 'text', value: stand.name, maxlength: 30, autocomplete: 'off', oninput: () => merke({ name: name.value.trim() }) });
   return el('main', kopf('Einstellungen'), el('h1', 'Einstellungen'),
     el('section.teil', el('h2', 'Spielrichtung'), el('p', RICHTUNG[stand.seite].name, '. ', RICHTUNG[stand.seite].text), el('button.neben', { onclick: waehleRichtung }, 'Ändern')),
     el('section.teil', el('label', el('h2', 'Dein Name'), name), el('p.klein', 'Der Name bleibt auf diesem Handy.')),
-    el('section.teil', el('h2', 'Ohne Internet üben'), filme, el('button.neben', { onclick: e => { e.currentTarget.disabled = true; const k = e.currentTarget; ladeAlle(zaehle).finally(() => { k.disabled = false; }); } }, 'Fehlende Filme laden'), el('p.klein', stand.schluessel ? 'Private Filme sind freigeschaltet.' : 'Private Filme sind noch gesperrt. Öffne dafür einmal den Link deiner Familie.')),
+    el('section.teil', el('h2', 'Ohne Internet üben'), filme, el('button.neben', { onclick: e => { e.currentTarget.disabled = true; const k = e.currentTarget; ladeAlle().finally(() => { k.disabled = false; }); } }, 'Fehlende Filme laden'), el('p.klein', stand.schluessel ? 'Private Filme sind freigeschaltet.' : 'Private Filme sind noch gesperrt. Öffne dafür einmal den Link deiner Familie.')),
     el('section.teil', el('h2', 'Für Eltern'), el('p', 'Was hilft, was ihr braucht und worauf ihr achten könnt. Auch ganz ohne Vorkenntnisse.'), el('a.neben', { href: '#/eltern' }, 'Seite für Eltern öffnen')),
     el('section.teil', el('h2', 'Von vorn beginnen'), el('p', 'Alle Haken verschwinden. Name und Spielrichtung bleiben.'), el('button.neben', { onclick: () => { const d = fenster('Alle Haken löschen?', el('p', 'Das lässt sich nicht rückgängig machen.'), el('button.haupt', { onclick: () => { vonVorn(); d.close(); location.hash = '#/'; } }, 'Haken löschen'), el('button.neben', { onclick: () => d.close() }, 'Behalten')); } }, 'Von vorn beginnen')),
     el('section.teil', el('h2', 'Über die App'), el('p', 'Keine Anmeldung, keine Werbung, kein Tracking. Dein Fortschritt bleibt auf diesem Handy. Links zu YouTube öffnen YouTube, dort gibt es Werbung.'), el('p.klein', 'Alle Töne, Riffs und Filme sind selbst gemacht. Schrift: Inter, SIL Open Font License.')), leiste('#/einstellungen'));
@@ -176,5 +182,6 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => { document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update().catch(() => {}); }); }).catch(() => {});
 }
 if (stand.begonnen) festhalten();
-// Filme im Hintergrund holen, aber nicht im Datensparmodus
-setTimeout(() => { if (!navigator.connection?.saveData) ladeAlle(); }, 4000);
+// Filme im Hintergrund holen, aber nicht über das Mobilfunknetz oder im Datensparmodus
+function imHintergrund() { const n = navigator.connection; if (!n?.saveData && n?.type !== 'cellular') ladeAlle(); }
+setTimeout(imHintergrund, 4000);
