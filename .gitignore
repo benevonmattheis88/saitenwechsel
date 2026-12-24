@@ -3,3 +3,5 @@ geheim/
 # Quellen der Filme bleiben auf dem Mac
 video/
 .DS_Store
+# Pläne für die nächsten Etappen bleiben auf dem Mac
+planung/

@@ -1,9 +1,10 @@
-// Der ganze Lernweg. Woche 1 bis 3 sind ausgebaut, die übrigen Stufen sind als Vorschau angelegt.
+// Der ganze Lernweg in zwölf Etappen, eine je Bund. Etappe 1 bis 3 sind ausgebaut, die übrigen sind als Vorschau angelegt.
+// Eine Etappe ist etwa eine Woche, darf aber länger dauern. Die App nennt deshalb keine Wochen.
 // Jede Lektion hat denselben Ablauf: warm werden, Neues, Musik machen, Ziel. "greif"/"schlag" statt linke/rechte Hand.
-// youtube: mit werkzeuge/links_pruefen.mjs geprüft. sprache 'en' wird in der App gekennzeichnet.
-export const WOCHEN = [
+// echo: kurze Hörübung aus js/echo.js. youtube: mit werkzeuge/links_pruefen.mjs geprüft. sprache 'en' wird in der App gekennzeichnet.
+export const ETAPPEN = [
   {
-    wochen: [1], titel: 'Start', ziel: 'Dein erstes Riff auf einer Saite',
+    etappen: [1], titel: 'Start', ziel: 'Dein erstes Riff auf einer Saite',
     lektionen: [
       {
         id: '1-1', titel: 'Deine Gitarre und du', minuten: 15, film: 'teile',
@@ -139,7 +140,7 @@ export const WOCHEN = [
     ],
   },
   {
-    wochen: [2], titel: 'Riffs', ziel: 'Ein Riff auf zwei Saiten',
+    etappen: [2], titel: 'Riffs', ziel: 'Ein Riff auf zwei Saiten',
     lektionen: [
       {
         id: '2-1', titel: 'Sauber greifen', minuten: 15, film: 'greifen',
@@ -169,7 +170,7 @@ export const WOCHEN = [
         ],
       },
       {
-        id: '2-2', titel: 'Der Puls', minuten: 15, film: 'puls',
+        id: '2-2', titel: 'Der Puls', minuten: 20, film: 'puls',
         kurz: 'Fast jeder Song hat einen Puls. Dein Fuß klopft ihn, deine Schlaghand spielt dazu.',
         neu: [
           { titel: 'Erst ohne Gitarre', schritte: [
@@ -182,6 +183,7 @@ export const WOCHEN = [
             'Wechsle: einen Takt Viertel, einen Takt Achtel. Der Fuß bleibt dabei immer gleich.'] },
         ],
         werkzeug: 'metronom', tempo: 60,
+        echo: { id: 'rhythmus', text: 'Jetzt sind deine Ohren dran. Die App spielt einen Takt, du spielst ihn nach. Erst danach schaust du auf den Tab.' },
         spielen: { text: '„Herzschlag“ mischt beides: eins, zwei, drei und vier. Im Tab steht das Plus für „und“.', riff: 'herzschlag', eigenes: 'Setz die Achtel an eine andere Stelle, zum Beispiel auf die Eins.' },
         ziel: 'Ich spiele „Herzschlag“ einmal ganz durch und zähle laut mit.',
         hilfe: [
@@ -217,7 +219,7 @@ export const WOCHEN = [
         ],
       },
       {
-        id: '2-4', titel: 'Saitenwechsel', minuten: 15, film: 'saitenwechsel',
+        id: '2-4', titel: 'Saitenwechsel', minuten: 20, film: 'saitenwechsel',
         kurz: 'Der Name der App ist heute dein Thema: von einer Saite zur nächsten, ohne Matsch.',
         neu: [
           { titel: 'Kurzer Weg', schritte: [
@@ -229,6 +231,7 @@ export const WOCHEN = [
             'Schlag das tiefe E an und lass es klingen. Berühr es dann mit der Greifhand. Sofort ist es still.',
             'Jetzt zusammen: tiefes E anschlagen, berühren, A-Saite anschlagen.'] },
         ],
+        echo: { id: 'leer', text: 'Tief oder hoch? Die App spielt einen Takt auf zwei leeren Saiten, du spielst ihn nach.' },
         spielen: { text: 'Bei „Pingpong“ springt der Ton hin und her. In Takt 3 geht es am schnellsten.', riff: 'pingpong', eigenes: 'Spiel Pingpong mit zwei anderen Saiten, zum Beispiel A und D.' },
         ziel: 'Ich spiele „Pingpong“ und treffe immer die richtige Saite.',
         hilfe: [
@@ -243,7 +246,7 @@ export const WOCHEN = [
       },
       {
         id: '2-5', titel: 'Riff auf zwei Saiten', minuten: 20, film: 'riff2',
-        kurz: 'Das Riff heißt „Kellerlicht“. Alles aus dieser Woche steckt darin.',
+        kurz: 'Das Riff heißt „Kellerlicht“. Alles aus dieser Etappe steckt darin.',
         neu: [
           { titel: 'Bau es in kleinen Stücken auf', schritte: [
             'Klatsch zuerst den Rhythmus von Takt 1: eins, zwei und drei, vier.',
@@ -267,10 +270,10 @@ export const WOCHEN = [
     ],
   },
   {
-    wochen: [3], titel: 'Dein erster Song', ziel: 'Das Riff von „Seven Nation Army“',
+    etappen: [3], titel: 'Dein erster Song', ziel: 'Das Riff von „Seven Nation Army“',
     lektionen: [
       {
-        id: '3-1', titel: 'Den Hals hinauf', minuten: 15, film: 'lage',
+        id: '3-1', titel: 'Den Hals hinauf', minuten: 20, film: 'lage',
         kurz: 'Heute wandert deine ganze Hand. Das brauchst du für „Seven Nation Army“.',
         neu: [
           { titel: 'So rutschst du', schritte: [
@@ -281,6 +284,7 @@ export const WOCHEN = [
             'Nimm nun auch den siebten Bund dazu.'] },
           { titel: 'Finde die Bünde schneller', schritte: ['Viele Gitarren haben kleine Punkte oben auf der Kante des Halses, genau in deinem Blick. Sie sitzen meist bei 3, 5, 7 und 9. Schau, ob deine auch welche hat.'] },
         ],
+        echo: { id: 'drei', text: 'So lernen viele Gitarristen ihre Songs: zuhören, suchen, nachspielen. Falsche Töne gehören beim Suchen dazu.' },
         spielen: { text: '„Fahrstuhl“ hat nur drei verschiedene Töne, und jeder klingt lang. So hast du Zeit zum Rutschen. Alles geht mit dem Zeigefinger.', riff: 'fahrstuhl', eigenes: 'Erfinde eine eigene Fahrt mit drei Bünden. Wo hält dein Fahrstuhl?' },
         ziel: 'Ich treffe den fünften und den siebten Bund, ohne vorher zu zählen.',
         hilfe: [
@@ -293,7 +297,7 @@ export const WOCHEN = [
         ],
       },
       {
-        id: '3-2', titel: 'Lang und kurz', minuten: 15, film: 'punktiert', warm: '2-2',
+        id: '3-2', titel: 'Lang und kurz', minuten: 20, film: 'punktiert', warm: '2-2',
         kurz: 'Ein langer Ton, ein kurzer hinterher. Dieser Rhythmus macht viele Riffs spannend.',
         neu: [
           { titel: 'Erst klatschen', schritte: [
@@ -305,6 +309,7 @@ export const WOCHEN = [
             'Der kurze Ton ist gleich vorbei. Danach kommt sofort die Drei.',
             'Der Fuß klopft die ganze Zeit gleichmäßig weiter.'] },
         ],
+        echo: { id: 'punktiert', text: 'Lang oder kurz? Hör dir den Takt an und spiel ihn nach.' },
         spielen: { text: '„Stolperstein“ ist nur Rhythmus auf einer Saite. Zähl die Achtel innerlich mit.', riff: 'stolperstein', eigenes: 'Such dir einen Bund aus und spiel den Rhythmus dort.' },
         ziel: 'Ich spiele „Stolperstein“ zweimal hintereinander, ohne aus dem Takt zu kommen.',
         hilfe: [
@@ -390,12 +395,13 @@ export const WOCHEN = [
       },
     ],
   },
-  { wochen: [4, 5], titel: 'Powerchords', ziel: 'Ein Rocksong mit Begleitung', inhalt: 'Verschieben, abdämpfen, verzerren' },
-  { wochen: [6, 7, 8], titel: 'Offene Akkorde', ziel: 'Zwei ganze Songs', inhalt: 'Em, E, A und D, später Am, C und G' },
-  { wochen: [9, 10], titel: 'Solo', ziel: 'Über Musik improvisieren', inhalt: 'Moll-Pentatonik, Wechselschlag, Hammer-on' },
-  { wochen: [11, 12], titel: 'Auftritt', ziel: 'Dein Lieblingssong vor Publikum', inhalt: 'Üben, verfeinern, vorspielen' },
+  { etappen: [4], titel: 'Runter und rauf', ziel: 'Das Riff von „Come As You Are“', inhalt: 'Wechselschlag, dein erster Akkord und zwei Powerchords' },
+  { etappen: [5], titel: 'Powerchords', ziel: 'Ein Rocksong mit Begleitung', inhalt: 'Verschieben, abdämpfen, verzerren' },
+  { etappen: [6, 7, 8], titel: 'Offene Akkorde', ziel: '„About a Girl“ und „Sweater Weather“', inhalt: 'Erst E, Am, A und D, dann G und C, Akkorde wechseln' },
+  { etappen: [9, 10], titel: 'Solo', ziel: 'Über Musik improvisieren', inhalt: 'Moll-Pentatonik, schneller Wechselschlag, Hammer-on' },
+  { etappen: [11, 12], titel: 'Auftritt', ziel: 'Dein Lieblingssong vor Publikum', inhalt: 'Üben, verfeinern, vorspielen' },
 ];
-export const LEKTIONEN = WOCHEN.flatMap(w => w.lektionen ?? []);
+export const LEKTIONEN = ETAPPEN.flatMap(e => e.lektionen ?? []);
 export const lektion = id => LEKTIONEN.find(l => l.id === id);
 
 export const RICHTUNG = {
@@ -421,15 +427,17 @@ export const ELTERN = [
   ['Du musst nicht Gitarre spielen können', ['Die App erklärt alles Schritt für Schritt. Am meisten hilfst du mit Interesse: Lass dir etwas vorspielen, frag nach dem Lieblingsriff, hör zu.']],
   ['So bleibt die Lust erhalten', [
     '15 bis 20 Minuten reichen. Lieber oft und kurz als selten und lang.',
+    'Eine Etappe hat fünf Lektionen. Wer fast jeden Tag übt, braucht etwa eine Woche. Zwei oder drei Wochen sind genauso gut.',
     'Dein Kind entscheidet, wann geübt wird und welche Songs drankommen. Wer selbst bestimmt, bleibt eher dabei.',
     'Lob das Dranbleiben und nicht das Talent: „Das klang heute viel gleichmäßiger.“',
     'Pausentage gehören dazu. Die App zählt keine Serien und nichts geht verloren.',
-    'Hinweise zu falschen Tönen sind meist nicht nötig. Sie sind beim Üben zu hören.']],
+    'Hinweise zu falschen Tönen sind meist nicht nötig. Sie sind beim Üben zu hören.',
+    'Das Hör-Echo geht auch zu zweit: Klatsch einen kurzen Rhythmus vor, dein Kind spielt ihn auf einer Saite nach.']],
   ['Was ihr braucht', [
     'Kabel und Gurt.',
     'Ein paar Plektren, dünn bis mittel, etwa 0,5 bis 0,7 Millimeter.',
     'Einen Satz Ersatzsaiten. Dünne Saiten, Stärke 9 oder 10, lassen sich leichter drücken.',
-    'Ab Woche 6 einen Kapodaster. Das ist eine Klemme für den Gitarrenhals.']],
+    'Ab Etappe 6 einen Kapodaster. Das ist eine Klemme für den Gitarrenhals.']],
   ['Lohnt sich: einmal einstellen lassen', ['Liegen die Saiten zu hoch über dem Griffbrett, ist das Greifen unnötig schwer. Ein Musikgeschäft kann das prüfen und einstellen. Das macht am Anfang oft mehr aus als eine teurere Gitarre.']],
   ['Rechts- oder linksherum', ['Beides ist richtig. Probiert die vorhandene Gitarre ein bis zwei Wochen aus. Entscheidend ist, mit welcher Hand sich der Rhythmus gut anfühlt. Für linksherum braucht es eine echte Linkshänder-Gitarre. Eine normale Gitarre nur umzubespannen reicht nicht.']],
   ['Darauf bitte achten', [

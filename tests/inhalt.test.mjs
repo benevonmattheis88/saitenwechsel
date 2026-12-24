@@ -1,13 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { WOCHEN, LEKTIONEN, ELTERN, RICHTUNG_FINDEN } from '../js/inhalt.js';
+import { ETAPPEN, LEKTIONEN, ELTERN, RICHTUNG_FINDEN } from '../js/inhalt.js';
 import { RIFFS } from '../js/riffs.js';
 import { MEDIEN } from '../js/medien.js';
+import { ECHOS, echoAufgabe } from '../js/echo.js';
+import { riffsZumAufwaermen } from '../js/aufwaermen.js';
 import { packe, oeffne, ausLink, alsText } from '../js/krypto.js';
 const ort = p => new URL(`../${p}`, import.meta.url);
 
-test('Zwölf Wochen, lückenlos', () => assert.deepEqual(WOCHEN.flatMap(w => w.wochen), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]));
+test('Zwölf Etappen, lückenlos', () => assert.deepEqual(ETAPPEN.flatMap(e => e.etappen), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]));
 test('Jede Lektion ist vollständig, 15 bis 20 Minuten, Film in beiden Spielrichtungen', () => {
   assert.equal(LEKTIONEN.length, 15); assert.equal(new Set(LEKTIONEN.map(l => l.id)).size, 15);
   for (const l of LEKTIONEN) {
@@ -38,6 +40,33 @@ test('Riffs: Töne lückenlos, im Takt, passende Finger', () => {
 });
 test('Jedes Riff kommt im Lernweg vor', () => {
   for (const r of RIFFS) assert.ok(LEKTIONEN.some(l => l.spielen.riff === r.id), r.id);
+});
+test('Die App spricht von Etappen, nicht von nummerierten Wochen', () => {
+  for (const d of ['index.html', 'manifest.webmanifest', 'js/app.js', 'js/inhalt.js']) assert.doesNotMatch(readFileSync(ort(d), 'utf8'), /Woche \d|zwölf Wochen|dieser Woche/i, d);
+});
+test('Aufwärmen: zwei bis drei verschiedene, schon bekannte Riffs', () => {
+  const alle = Object.fromEntries(LEKTIONEN.map(l => [l.id, { zeit: 1 }]));
+  for (const [i, l] of LEKTIONEN.entries()) for (const fertig of [{}, alle]) for (let tag = 0; tag < 12; tag++) {
+    const w = riffsZumAufwaermen(l, fertig, tag), davor = LEKTIONEN.slice(0, i).map(x => x.spielen.riff);
+    assert.equal(new Set(w).size, w.length); assert.ok(w.length <= 3 && w.every(r => davor.includes(r) && r !== l.spielen.riff), l.id);
+    if (i >= 4) assert.ok(w.length >= 2, l.id);
+    if (i >= 6) assert.equal(w.length, 3, l.id);
+  }
+  const l = LEKTIONEN.find(x => x.id === '3-1');
+  assert.ok(riffsZumAufwaermen(l, { ...alle, '1-5': { gefuehl: 'wackelig' } }, 3).includes('nebelmaschine'));   // Wackeliges kommt immer dran
+  assert.ok(new Set(Array.from({ length: 9 }, (_, t) => riffsZumAufwaermen(l, alle, t).join())).size > 3);        // und jeden Tag etwas anderes
+  assert.equal(riffsZumAufwaermen(null, alle, 1).length, 3); assert.equal(riffsZumAufwaermen(null, {}, 1).length, 2);
+});
+test('Hör-Echo: genau ein Takt, beginnt mit dem Startton, höchstens vier verschiedene Töne', () => {
+  for (const l of LEKTIONEN) if (l.echo) assert.ok(ECHOS.some(e => e.id === l.echo.id) && l.echo.text, l.id);
+  for (const e of ECHOS) { let vorher = ''; for (let i = 0; i < 400; i++) {
+    const t = echoAufgabe(e.id, i % 7, vorher);
+    let z = 0;
+    for (const [a, d, s, b, f] of t) { assert.equal(a, z); z += d; assert.ok(e.toene.some(x => x[0] === s && x[1] === b && x[2] === f)); }
+    assert.equal(z, 4, e.id); assert.deepEqual(t[0].slice(2), e.toene[0]);
+    assert.notEqual(JSON.stringify(t), vorher); vorher = JSON.stringify(t);
+    if (e.toene.length > 1) assert.ok(t.length <= 4 && new Set(t.map(x => `${x[2]}-${x[3]}`)).size > 1, e.id);
+  } }
 });
 test('Verschlüsselung: nur mit dem richtigen Schlüssel lesbar', async () => {
   const k = alsText(crypto.getRandomValues(new Uint8Array(32))), falsch = alsText(crypto.getRandomValues(new Uint8Array(32))), d = new TextEncoder().encode('Hallo');

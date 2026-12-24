@@ -1,4 +1,4 @@
-// Metronom, Stimmhilfe, Riff-Spieler und Tab-Quiz. Jedes Werkzeug ist { bild, ende } und räumt mit ende() auf.
+// Metronom, Stimmhilfe, Riff-Spieler, Riff-Mischung, Hör-Echo und Tab-Quiz. Jedes Werkzeug ist { bild, ende } und räumt mit ende() auf.
 import { el, zeichen } from './html.js';
 import { stand, merke } from './speicher.js';
 import { NAMEN, LANG, FARBEN, frequenz } from './saiten.js';
@@ -6,6 +6,7 @@ import { audio, gitarre, klicke, trommle, Taktgeber } from './ton.js';
 import { tonhoehe, cent, naechsteSaite } from './tonhoehe.js';
 import { griffbrett, tab } from './griffbrett.js';
 import { RIFFS } from './riffs.js';
+import { ECHOS, echoAufgabe } from './echo.js';
 
 // Nur ein Werkzeug macht gleichzeitig Musik
 let laufend = null;
@@ -121,32 +122,19 @@ export function stimmen() {
   return { bild: wurzel, ende, probe: zeige };
 }
 
-// ------------------------------------------------------------------ Riff-Spieler: Tab, Griffbrett, Schlagzeug
-export function riffspieler({ id, seite, mitGitarre = true, mitTrommel = true }) {
-  const riff = RIFFS.find(r => r.id === id), merk = `riff-${id}`;
-  let von = 0, bis = riff.schlaege, aktiv = -1;
+// ------------------------------------------------------------------ Gemeinsam für Riffs: Tab und Griffbrett laufen mit, Band spielt dazu
+const schalter = (name, ja, f) => el('label.schalter', el('input', { type: 'checkbox', checked: ja, onchange: e => f(e.target.checked) }), el('span', name));
+function notenbild(riff, seite) {
+  let aktiv = -1;
   const g = griffbrett({ seite, buende: Math.max(5, ...riff.toene.map(q => q[3])) }), t = tab({ toene: riff.toene, schlaege: riff.schlaege, beschreibung: riff.name });
-  const greift = riff.toene.some(q => q[3] > 0);
   const ruhe = () => { const gesehen = new Map(riff.toene.map(q => [`${q[2]}-${q[3]}`, { s: q[2], b: q[3], zeichen: q[4] || '' }])); g.zeige([...gesehen.values()]); };
-  const zahl = el('div.vorzaehlen', { 'aria-hidden': 'true' });
-  const stelle = n => n < 4 ? null : von + (n - 4) % (bis - von);
-  const takt = new Taktgeber({
-    tempo: stand.tempo[merk] ?? riff.tempo,
-    beiSchlag(n, wann, dauer) {
-      const k = stelle(n);
-      if (k == null) return klicke(n === 0, wann, 0.5);
-      if (mitTrommel) {
-        if (k % 2 === 0) trommle('kick', wann, 0.75); else trommle('snare', wann, 0.5);
-        trommle('hihat', wann, 0.22); trommle('hihat', wann + dauer / 2, 0.14);
-      } else klicke(k % 4 === 0, wann, 0.45);
-      if (mitGitarre) for (const q of riff.toene) if (Math.floor(q[0]) === k) gitarre(q[2], q[3], { wann: wann + (q[0] - k) * dauer, dauer: q[1] * dauer + 0.02, pegel: 0.55 });
-    },
-    beiBild(n, q) {
-      const k = stelle(n);
-      zahl.textContent = k == null ? n + 1 : '';
-      zahl.classList.toggle('da', k == null);
-      t.zeige(k == null ? null : k + q);
-      const i = k == null ? -1 : riff.toene.findIndex(x => k + q >= x[0] && k + q < x[0] + x[1]);
+  ruhe();
+  return {
+    tab: t.bild, griff: riff.toene.some(q => q[3] > 0) ? g.bild : null,
+    // stelle in Schlägen oder null = steht. von und bis: welcher Teil gerade wiederholt wird
+    zeige(stelle, von = 0, bis = riff.schlaege) {
+      t.zeige(stelle);
+      const i = stelle == null ? -1 : riff.toene.findIndex(x => stelle >= x[0] && stelle < x[0] + x[1]);
       if (i === aktiv) return;
       aktiv = i;
       if (i < 0) return ruhe();
@@ -154,15 +142,41 @@ export function riffspieler({ id, seite, mitGitarre = true, mitTrommel = true })
       g.zeige([kommt && kommt[3] && (kommt[3] !== jetzt[3] || kommt[2] !== jetzt[2]) ? { s: kommt[2], b: kommt[3], zeichen: kommt[4] || '', blass: true } : null, { s: jetzt[2], b: jetzt[3], zeichen: jetzt[4] || '' }].filter(Boolean));
       g.schwinge(jetzt[2]);
     },
+  };
+}
+function band(k, wann, dauer) {
+  if (k % 2 === 0) trommle('kick', wann, 0.75); else trommle('snare', wann, 0.5);
+  trommle('hihat', wann, 0.22); trommle('hihat', wann + dauer / 2, 0.14);
+}
+function toeneAb(toene, k, wann, dauer) { for (const q of toene) if (Math.floor(q[0]) === k) gitarre(q[2], q[3], { wann: wann + (q[0] - k) * dauer, dauer: q[1] * dauer + 0.02, pegel: 0.55 }); }
+
+// ------------------------------------------------------------------ Riff-Spieler: Tab, Griffbrett, Schlagzeug
+export function riffspieler({ id, seite, mitGitarre = true, mitTrommel = true }) {
+  const riff = RIFFS.find(r => r.id === id), merk = `riff-${id}`, bild = notenbild(riff, seite);
+  let von = 0, bis = riff.schlaege;
+  const zahl = el('div.vorzaehlen', { 'aria-hidden': 'true' });
+  const stelle = n => n < 4 ? null : von + (n - 4) % (bis - von);
+  const takt = new Taktgeber({
+    tempo: stand.tempo[merk] ?? riff.tempo,
+    beiSchlag(n, wann, dauer) {
+      const k = stelle(n);
+      if (k == null) return klicke(n === 0, wann, 0.5);
+      if (mitTrommel) band(k, wann, dauer); else klicke(k % 4 === 0, wann, 0.45);
+      if (mitGitarre) toeneAb(riff.toene, k, wann, dauer);
+    },
+    beiBild(n, q) {
+      const k = stelle(n);
+      zahl.textContent = k == null ? n + 1 : '';
+      zahl.classList.toggle('da', k == null);
+      bild.zeige(k == null ? null : k + q, von, bis);
+    },
   });
-  const aus = () => { takt.stop(); s.zeige(false); t.zeige(null); zahl.classList.remove('da'); aktiv = -1; ruhe(); if (laufend === aus) laufend = null; };
+  const aus = () => { takt.stop(); s.zeige(false); bild.zeige(null); zahl.classList.remove('da'); if (laufend === aus) laufend = null; };
   const an = () => { nurIch(aus); takt.start(); s.zeige(true); };
-  const s = startknopf(an, aus), neu = () => { if (takt.laeuft) { takt.stop(); aktiv = -1; takt.start(); } };
+  const s = startknopf(an, aus), neu = () => { if (takt.laeuft) { takt.stop(); bild.zeige(null); takt.start(); } };
   const r = regler({ name: 'Tempo', wert: takt.tempo, min: 40, max: 130, beiWert: v => { takt.tempo = v; merke({ tempo: { ...stand.tempo, [merk]: v } }); } });
-  const schalter = (name, ja, f) => el('label.schalter', el('input', { type: 'checkbox', checked: ja, onchange: e => f(e.target.checked) }), el('span', name));
   const teile = el('div.wahl', { role: 'group', 'aria-label': 'Welche Takte?' }, [['Takt 1–2', 0, 8], ['Takt 3–4', 8, 16], ['Alles', 0, 16]].map(([n, a, b]) => el('button', { 'aria-pressed': b - a === 16, onclick: e => { von = a; bis = b; for (const k of teile.children) k.setAttribute('aria-pressed', k === e.currentTarget); neu(); } }, n)));
-  ruhe();
-  return { bild: el('div.instrument.riff', el('div.tabs', t.bild, zahl), greift ? g.bild : null, r.bild, s.k, greift ? teile : null, el('div.schalterzeile', schalter('Schlagzeug', mitTrommel, v => { mitTrommel = v; }), schalter('Gitarre aus dem Handy', mitGitarre, v => { mitGitarre = v; }))), ende: aus };
+  return { bild: el('div.instrument.riff', el('div.tabs', bild.tab, zahl), bild.griff, r.bild, s.k, bild.griff ? teile : null, el('div.schalterzeile', schalter('Schlagzeug', mitTrommel, v => { mitTrommel = v; }), schalter('Gitarre aus dem Handy', mitGitarre, v => { mitGitarre = v; }))), ende: aus };
 }
 
 // Alle Riffs zur Auswahl. riffe: [[id, Zusatz]]
@@ -172,6 +186,99 @@ export function riffwahl({ riffe, seite, zuerst }) {
   function lade(id) { spieler?.ende(); spieler = riffspieler({ id, seite }); platz.replaceChildren(spieler.bild); merke({ riff: id }); }
   wahl.value = riffe.some(r => r[0] === stand.riff) ? stand.riff : zuerst; lade(wahl.value);
   return { bild: el('div.riffwahl', el('label', el('span', 'Welches Riff?'), wahl), platz), ende: () => spieler.ende() };
+}
+
+// ------------------------------------------------------------------ Riffs mischen: jedes einmal durch, dann gleich das nächste
+export function mischer({ riffe, seite, runden = 2 }) {
+  const stuecke = Array.from({ length: runden }, () => riffe).flat().map(id => { const riff = RIFFS.find(r => r.id === id); return { riff, bild: notenbild(riff, seite), tempo: stand.tempo[`riff-${id}`] ?? riff.tempo }; });
+  // Vor jedem Riff ist Zeit zum Umschauen: vier Schläge Pause und vier zum Vorzählen, vor dem ersten nur das Vorzählen
+  let ab = 0, hier = -1, mitGitarre = true;
+  for (const [i, x] of stuecke.entries()) { x.ab = ab; x.vor = i ? 8 : 4; ab += x.vor + x.riff.schlaege; }
+  const nummer = n => stuecke.findLastIndex(x => x.ab <= n);
+  const name = el('div.erkannt'), rat = el('p.rat', { 'aria-live': 'polite' }), zahl = el('div.vorzaehlen', { 'aria-hidden': 'true' }), platz = el('div.tabs'), griff = el('div'), punkte = el('div.quizpunkte');
+  const zeigeStueck = i => { hier = i; const x = stuecke[i]; name.textContent = x.riff.name; platz.replaceChildren(...x.bild.tab, zahl); griff.replaceChildren(...[x.bild.griff].filter(Boolean)); };
+  const zeigePunkte = n => punkte.replaceChildren(...stuecke.map((_, i) => el('span', { class: i < n ? 'voll' : '' })), el('span.sr', `${n} von ${stuecke.length} gespielt`));
+  const takt = new Taktgeber({
+    tempo: stuecke[0].tempo,
+    beiSchlag(n, wann, dauer) {
+      if (n >= ab) return;
+      const i = nummer(n), x = stuecke[i], k = n - x.ab - x.vor;
+      if (k >= 0) { band(k, wann, dauer); if (mitGitarre) toeneAb(x.riff.toene, k, wann, dauer); } else if (k >= -4) klicke(k === -4, wann, 0.5); else trommle('hihat', wann, 0.2);
+      if (k === x.riff.schlaege - 1 && stuecke[i + 1]) takt.tempo = stuecke[i + 1].tempo;
+    },
+    beiBild(n, q) {
+      if (n >= ab) { aus(); zeigePunkte(stuecke.length); name.textContent = 'Du bist warm!'; rat.textContent = 'Wenn du magst, spiel noch eine Runde.'; return; }
+      const i = nummer(n), x = stuecke[i], k = n - x.ab - x.vor;
+      if (i !== hier) { zeigeStueck(i); zeigePunkte(i); }
+      rat.textContent = k < -4 ? 'Kurze Pause. Das kommt als Nächstes.' : k < 0 ? 'Mach dich bereit.' : 'Spiel mit!';
+      zahl.textContent = k < 0 && k >= -4 ? k + 5 : ''; zahl.classList.toggle('da', k < 0 && k >= -4);
+      x.bild.zeige(k < 0 ? null : k + q);
+    },
+  });
+  const aus = () => { takt.stop(); s.zeige(false); zahl.classList.remove('da'); stuecke[Math.max(0, hier)].bild.zeige(null); if (laufend === halt) laufend = null; };
+  const halt = () => { aus(); bereit(); };
+  const bereit = () => { zeigeStueck(0); zeigePunkte(0); rat.textContent = 'Jedes Riff kommt einmal dran, dann gleich das nächste.'; };
+  const s = startknopf(() => { nurIch(halt); bereit(); takt.tempo = stuecke[0].tempo; takt.start(); s.zeige(true); }, halt);
+  bereit();
+  return { bild: el('div.instrument.mischer', punkte, name, rat, platz, griff, s.k, schalter('Gitarre aus dem Handy', mitGitarre, v => { mitGitarre = v; })), ende: aus, stuecke };
+}
+
+// ------------------------------------------------------------------ Hör-Echo: die App spielt einen Takt, du spielst ihn nach
+export function echo({ id, seite, waehlbar = false, noetig = 5 }) {
+  let e = ECHOS.find(x => x.id === id) ?? ECHOS[0], toene = null, offen = false, gehoert = false, geschafft = 0, t = null;
+  const punkte = el('div.quizpunkte'), gross = el('div.erkannt'), rat = el('p.rat', { 'aria-live': 'polite' }), schlaege = el('div.schlagpunkte', { 'aria-hidden': 'true' }, [1, 2, 3, 4].map(n => el('span.schlagpunkt', n))), loesung = el('div.tabs'), brett = el('div'), knoepfe = el('div.zweier'), erklaerung = el('p.echotext');
+  const sage = (a, b) => { gross.textContent = a; rat.textContent = b; };
+  const zeigePunkte = () => punkte.replaceChildren(...Array.from({ length: noetig }, (_, i) => el('span', { class: i < geschafft ? 'voll' : '' })), el('span.sr', `${Math.min(geschafft, noetig)} von ${noetig} geschafft`));
+  function zeigeBrett() {
+    if (e.toene.length < 2) return brett.replaceChildren();
+    const g = griffbrett({ seite });
+    g.zeige(e.toene.map(([s, b, f], i) => ({ s, b, zeichen: f || '', blass: i > 0 })));
+    brett.replaceChildren(g.bild);
+  }
+  function zeigeKnoepfe() {
+    knoepfe.replaceChildren(...(offen ? [el('button.neben', { onclick: () => richtig() }, 'Klang gleich'), el('button.neben', { onclick: () => { offen = false; loesung.replaceChildren(); t = null; zeigeKnoepfe(); an(); } }, 'War anders')]
+      : gehoert ? [el('button.neben', { onclick: aufloesen }, 'Auflösen')] : []));
+  }
+  function neu() { toene = echoAufgabe(e.id, geschafft, JSON.stringify(toene)); offen = gehoert = false; t = null; loesung.replaceChildren(); zeigeKnoepfe(); }
+  function richtig() {
+    aus(); geschafft++; zeigePunkte(); neu();
+    if (geschafft === noetig) return sage('Fünf Echos geschafft!', 'Deine Ohren werden besser. Du kannst weitermachen oder etwas anderes üben.');
+    an();
+  }
+  function aufloesen() {
+    aus(); offen = true;
+    t = tab({ toene, schlaege: 4, beschreibung: 'Lösung' }); loesung.replaceChildren(...t.bild); zeigeKnoepfe();
+    sage('So war es', 'Hast du dasselbe gespielt? Hör es dir gern noch einmal an.');
+  }
+  // vier Schläge vorzählen, dann abwechselnd ein Takt App und ein Takt du, zweimal
+  const takt = new Taktgeber({
+    tempo: 66,
+    beiSchlag(n, wann, dauer) {
+      if (n >= 20) return;
+      if (n < 4) return klicke(n === 0, wann, 0.4);
+      const k = (n - 4) % 4;
+      if ((n - 4) % 8 < 4) { trommle('hihat', wann, 0.16); toeneAb(toene, k, wann, dauer); } else { trommle('kick', wann, k === 0 ? 0.6 : 0.3); trommle('hihat', wann, 0.2); }
+    },
+    beiBild(n, q) {
+      if (n === 8 && !gehoert) { gehoert = true; zeigeKnoepfe(); }                                  // ab jetzt darf aufgelöst werden
+      if (n >= 20) { aus(); return sage(offen ? 'So war es' : 'Und?', offen ? 'Hast du dasselbe gespielt?' : 'Hör es noch einmal oder schau dir die Lösung an.'); }
+      const du = n >= 4 && (n - 4) % 8 >= 4;
+      wurzel.classList.toggle('du', du);
+      [...schlaege.children].forEach((p, i) => p.classList.toggle('an', i === n % 4));
+      if (n < 4) sage('Gleich geht es los', 'Leg die Finger bereit.'); else if (du) sage('Jetzt du!', 'Spiel genau diesen Takt nach.'); else sage('Hör zu', 'Noch nicht mitspielen.');
+      t?.zeige(n < 4 ? null : (n - 4) % 4 + q);
+    },
+  });
+  const aus = () => { takt.stop(); s.zeige(false); wurzel.classList.remove('du'); t?.zeige(null); for (const p of schlaege.children) p.classList.remove('an'); if (laufend === halt) laufend = null; };
+  const an = () => { nurIch(halt); takt.stop(); sage('Gleich geht es los', 'Leg die Finger bereit.'); takt.start(); s.zeige(true); };
+  const halt = () => { aus(); sage('Pause', 'Tippe auf Start, dann kommt derselbe Takt noch einmal.'); };
+  const s = startknopf(an, halt);
+  function beginne() { geschafft = 0; toene = null; erklaerung.textContent = e.text; zeigePunkte(); zeigeBrett(); neu(); sage('Bist du bereit?', 'Tippe auf Start. Du hörst einen Takt und spielst ihn nach.'); }
+  const wahl = waehlbar ? el('select', { onchange: () => { aus(); e = ECHOS.find(x => x.id === wahl.value); merke({ echo: e.id }); beginne(); } }, ECHOS.map((x, i) => el('option', { value: x.id }, `${i + 1}. ${x.name}`))) : null;
+  if (wahl) wahl.value = e.id;
+  const wurzel = el('div.instrument.echo', erklaerung, punkte, gross, rat, schlaege, s.k, knoepfe, loesung, brett);
+  beginne();
+  return { bild: wahl ? el('div.riffwahl', el('label', el('span', 'Welche Übung?'), wahl), wurzel) : wurzel, ende: aus, aufgabe: () => toene };
 }
 
 // ------------------------------------------------------------------ Tab-Quiz: Zahl lesen, richtige Stelle antippen

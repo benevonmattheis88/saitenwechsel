@@ -3,8 +3,8 @@
 const args = process.argv.slice(2);
 let liste = args.map(id => ({ id }));
 if (!liste.length) {
-  const { WOCHEN } = await import('../js/inhalt.js');
-  liste = WOCHEN.flatMap(w => w.lektionen ?? []).flatMap(l => l.youtube ?? []);
+  const { ETAPPEN } = await import('../js/inhalt.js');
+  liste = ETAPPEN.flatMap(w => w.lektionen ?? []).flatMap(l => l.youtube ?? []);
 }
 async function pruefe(v) {
   const o = await fetch(`https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=${v.id}`, { signal: AbortSignal.timeout(20000) });
