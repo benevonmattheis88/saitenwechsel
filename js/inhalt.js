@@ -1,4 +1,4 @@
-// Der ganze Lernweg in zwölf Etappen, eine je Bund. Etappe 1 bis 5 sind ausgebaut, die übrigen sind als Vorschau angelegt.
+// Der ganze Lernweg in zwölf Etappen, eine je Bund. Etappe 1 bis 6 sind ausgebaut, die übrigen sind als Vorschau angelegt.
 // Eine Etappe ist etwa eine Woche, darf aber länger dauern. Die App nennt deshalb keine Wochen.
 // Jede Lektion hat denselben Ablauf: warm werden, Neues, Musik machen, Ziel. "greif"/"schlag" statt linke/rechte Hand.
 // Grundsatz: Eine Lektion verlangt nur, was schon dran war, und bringt höchstens eine neue Sache. tests/inhalt.test.mjs prüft das an den Riffs.
@@ -678,7 +678,154 @@ export const ETAPPEN = [
       },
     ],
   },
-  { etappen: [6, 7, 8], titel: 'Offene Akkorde', ziel: '„About a Girl“ und „Sweater Weather“', inhalt: 'Erst E, Am, A und D, dann G und C, Akkorde wechseln' },
+  {
+    etappen: [6], titel: 'Offene Akkorde', ziel: '„Wild Thing“ mit drei Akkorden',
+    lektionen: [
+      {
+        id: '6-1', titel: 'Akkorde mit Schwung', minuten: 20, film: 'schlagmuster',
+        kurz: 'E-Moll kannst du schon. Heute schlägst du den Akkord runter und rauf, und daraus wird dein erstes Schlagmuster.',
+        basis: [['4-3', 'E-Moll greifen'], ['4-1', 'Wechselschlag: runter auf die Zahl, rauf auf „und“'], ['2-2', '„Und“ mitzählen']],
+        neu: [
+          { titel: 'Rauf durch die dünnen Saiten', schritte: [
+            'Greif E-Moll und schlag einmal runter durch alle sechs Saiten.',
+            'Auf dem Rückweg streifst du nur die drei dünnen Saiten. Mehr brauchst du nicht zu treffen.',
+            'Halt das Plektrum lockerer als bei einzelnen Tönen. Dann gleitet es über die Saiten.'] },
+          { titel: 'Dein Schlagmuster', schritte: [
+            'Zähl „eins, zwei und, drei, vier und“. Auf jede Zahl geht es runter, auf jedes „und“ rauf.',
+            'Bei „eins“ und „drei“ geht die Hand auch wieder hoch, aber sie trifft nichts. So bleibt sie immer in Bewegung.',
+            'Üb das Muster zuerst mit einem Akkord, bis du nicht mehr nachdenken musst.'] },
+        ],
+        griffe: ['Em'],
+        spielen: { text: 'In „Scheinwerfer“ bleibt der Griff die ganze Zeit liegen. Du kannst dich nur um die Schlaghand kümmern.', riff: 'scheinwerfer', eigenes: 'Spiel einen Takt ganz leise und den nächsten laut. Dein Arm schwingt dabei immer gleich schnell.' },
+        ziel: 'Ich spiele das Muster vier Takte lang, ohne dass meine Schlaghand stehen bleibt.',
+        hilfe: [
+          ['Das Plektrum bleibt beim Rauf hängen.', 'Es taucht zu tief ein. Lass nur die Spitze über die Saiten streifen und neig sie ein klein wenig nach unten.'],
+          ['Ich komme mit runter und rauf durcheinander.', 'Dämpf alle Saiten mit der Greifhand ab und spiel nur den Rhythmus. Sprich laut mit: „runter, runter rauf, runter, runter rauf“.'],
+          ['Beim Rauf treffe ich mal zwei und mal vier Saiten.', 'Das ist völlig in Ordnung. Wichtig ist, dass der Aufschlag im Takt kommt.'],
+        ],
+        youtube: [
+          { id: 'M2_YFDC4fSE', titel: 'Ein erstes einfaches Schlagmuster', kanal: 'Gitarrenspielerpunktcom', dauer: '3 min' },
+          { id: 'CXXOkRptY8Y', titel: 'Schlagmuster 1 von 20', kanal: 'Holger Esseling', dauer: '3 min' },
+        ],
+      },
+      {
+        id: '6-2', titel: 'E-Dur', minuten: 15, film: 'edur',
+        kurz: 'Ein einziger Finger mehr, und aus dem dunklen E-Moll wird ein helles E-Dur.',
+        basis: [['4-3', 'E-Moll greifen'], ['4-2', 'Der Zeigefinger im ersten Bund'], ['2-1', 'Dicht am Bundstäbchen greifen']],
+        neu: [
+          { titel: 'Der dritte Finger', schritte: [
+            'Greif E-Moll: Mittelfinger und Ringfinger im zweiten Bund.',
+            'Setz den Zeigefinger dazu, auf die G-Saite im ersten Bund. Das ist E-Dur.',
+            'Zupf die sechs Saiten einzeln. Ist die H-Saite dumpf, stell den Zeigefinger steiler auf.'] },
+          { titel: 'Hell oder dunkel?', schritte: [
+            'Tippe unten abwechselnd auf Em und E und hör genau hin.',
+            'Mach die Augen zu und heb den Zeigefinger beim Spielen ab und setz ihn wieder auf. Moll klingt eher dunkel, Dur eher hell.',
+            'In Tabs und Liederbüchern steht für E-Dur nur ein großes E.'] },
+        ],
+        griffe: ['Em', 'E'],
+        spielen: { text: '„Sonnenaufgang“ wechselt jeden Takt zwischen Em und E. Zwei Finger bleiben dabei einfach liegen.', riff: 'sonnenaufgang', eigenes: 'Welcher Akkord soll am Schluss stehen? Probier beide aus und such dir das Ende aus.' },
+        ziel: 'Alle sechs Saiten von E-Dur klingen klar.',
+        hilfe: [
+          ['Die H-Saite klingt dumpf.', 'Der Zeigefinger liegt zu flach. Bieg das vorderste Gelenk mehr und schieb das Handgelenk ein wenig nach vorn.'],
+          ['Der Zeigefinger kommt zu spät.', 'Üb nur ihn: aufsetzen, abheben, aufsetzen. Die beiden anderen Finger bleiben liegen.'],
+          ['Meine Fingerkuppen tun weh.', 'Drei Finger drücken mehr als zwei, das spürst du am Anfang. Mach eine Pause, morgen geht es leichter.'],
+        ],
+        youtube: [
+          { id: 'S45tI5K0N_c', titel: 'E-Moll und E-Dur greifen, dazu schon A-Moll und A-Dur', kanal: 'Gitarre Lernen', dauer: '6 min' },
+          { id: '9HZd-qA463Q', titel: 'Der E-Dur-Akkord', kanal: 'Guitar Campus', dauer: '8 min' },
+        ],
+      },
+      {
+        id: '6-3', titel: 'A-Dur', minuten: 20, film: 'adur',
+        kurz: 'A5 kennst du als Powerchord. Mit dem kleinen Finger dazu wird daraus ein voller Akkord.',
+        basis: [['4-4', 'A5 greifen und von E5 zu A5 wechseln'], ['2-3', 'Den kleinen Finger einsetzen'], ['6-2', 'E-Dur greifen']],
+        neu: [
+          { titel: 'Aus A5 wird A-Dur', schritte: [
+            'Greif A5: Mittelfinger auf der D-Saite, Ringfinger auf der G-Saite, beide im zweiten Bund.',
+            'Setz den kleinen Finger dazu, auf die H-Saite, auch im zweiten Bund.',
+            'Drei Finger in einem Bund sind eng. Stell sie etwas schräg hintereinander, dann passen sie.',
+            'Schlag ab der A-Saite an. Die tiefe E-Saite bleibt still.'] },
+          { titel: 'Von E zu A', schritte: [
+            'Mittelfinger und Ringfinger rutschen zusammen eine Saite weiter, wie bei E5 und A5.',
+            'Der Zeigefinger hebt ab, der kleine Finger setzt auf.',
+            'Mach das fünfmal ohne Anschlag. Erst dann spielst du dazu.'] },
+        ],
+        griffe: ['E', 'A'],
+        spielen: { text: 'In „Garagentor“ geht es zwischen E und A hin und her. Der letzte Schlag in jedem Takt klingt lange, damit du Zeit zum Umgreifen hast.', riff: 'garagentor', eigenes: 'Nimm statt der Abschläge dein Schlagmuster aus „Akkorde mit Schwung“. Nur wenn du Lust hast.' },
+        ziel: 'Ich wechsle viermal zwischen E und A, ohne anzuhalten.',
+        hilfe: [
+          ['Drei Finger passen nicht in den Bund.', 'Nimm Zeigefinger, Mittelfinger und Ringfinger. Das klingt genau gleich. Bleib dann aber bei diesem Fingersatz.'],
+          ['Die dünne E-Saite klingt nicht mit.', 'Der kleine Finger berührt sie. Stell ihn steiler auf. Im Song fällt das kaum auf, also halt dich damit nicht zu lange auf.'],
+          ['Der kleine Finger ist zu schwach.', 'Er ist es nur nicht gewohnt. Setz ihn dicht an das Bundstäbchen, dann braucht er am wenigsten Kraft.'],
+          ['Der Wechsel kommt zu spät.', 'Stell das Tempo auf 45 und lass den letzten Schlag vor dem Wechsel weg.'],
+        ],
+        youtube: [
+          { id: 'zO1mlX72O28', titel: 'A-Dur greifen, drei Möglichkeiten', kanal: 'Matthias Koop', dauer: '4 min' },
+          { id: 'i1TibrHCfM8', titel: 'A-Dur kurz erklärt', kanal: 'Freedomguitar', dauer: '2 min' },
+        ],
+      },
+      {
+        id: '6-4', titel: 'D-Dur', minuten: 20, film: 'ddur',
+        kurz: 'Der dritte Akkord liegt ganz bei den dünnen Saiten. Mit E, A und D kannst du richtig viele Songs begleiten.',
+        basis: [['6-2', 'Drei Finger zusammen aufsetzen'], ['4-4', 'Saiten auslassen'], ['5-5', 'Umgreifen ohne Anschlag']],
+        neu: [
+          { titel: 'Das kleine Dreieck', schritte: [
+            'Zeigefinger auf die G-Saite, zweiter Bund.',
+            'Mittelfinger auf die dünne E-Saite, auch zweiter Bund.',
+            'Ringfinger dazwischen auf die H-Saite, dritter Bund. Die drei Finger bilden ein kleines Dreieck.',
+            'Schlag erst ab der D-Saite an. Das tiefe E und die A-Saite bleiben still.'] },
+          { titel: 'Zusammen aufsetzen', schritte: [
+            'Heb alle drei Finger ein kleines Stück ab und behalt die Form in der Luft.',
+            'Setz sie gleichzeitig wieder auf. Fünfmal, ganz in Ruhe.',
+            'Dann wechselst du ohne Anschlag zwischen A und D, danach zwischen D und E.'] },
+        ],
+        griffe: ['A', 'D', 'E'],
+        spielen: { text: 'In „Karussell“ kommen alle drei Akkorde vor, mit zwei Abschlägen pro Takt.', riff: 'karussell', eigenes: 'Leg deine eigene Reihenfolge aus E, A und D fest und schreib sie auf. Das ist dein erster eigener Song.' },
+        ziel: 'Ich spiele „Karussell“ einmal durch, ohne anzuhalten.',
+        hilfe: [
+          ['Die dünne E-Saite ist dumpf.', 'Meist berührt sie der Ringfinger. Stell ihn steiler auf und zupf die Saite noch einmal einzeln.'],
+          ['Ich treffe die dicken Saiten mit.', 'Fang den Schlag kleiner an und ziel auf die D-Saite. Ab und zu eine Saite zu viel ist am Anfang normal.'],
+          ['Die Finger kommen nacheinander an.', 'Das geht allen so. Üb das Abheben und Aufsetzen ohne Anschlag, jeden Tag eine Minute.'],
+          ['Der Wechsel dauert zu lange.', 'Such dir das schwerste Paar aus und wechsle eine Minute lang nur zwischen diesen beiden. Zähl mit, wie oft du es schaffst.'],
+        ],
+        youtube: [
+          { id: 'YE4Y13_1PV4', titel: 'D-Dur schnell wechseln, zwei Übungen', kanal: 'Matthias Koop', dauer: '8 min' },
+          { id: '9Eka2jMT9Js', titel: 'A-Dur, D-Dur und E-Dur im Überblick', kanal: 'Dennis-Gitarrenakademie', dauer: '5 min' },
+        ],
+      },
+      {
+        id: '6-5', titel: 'Wild Thing', minuten: 20, film: 'dreiakkorde', warm: '6-4',
+        kurz: 'Ein Rocksong aus den Sechzigern mit genau deinen drei Akkorden.',
+        basis: [['6-4', 'A, D und E im Wechsel'], ['5-2', 'Powerchords verschieben'], ['3-4', 'So gehst du an einen neuen Song heran']],
+        neu: [
+          { titel: 'Erst die Wechsel', schritte: [
+            'Spiel A, D und E je einmal lang. Klingen alle?',
+            'Wechsle ohne Anschlag zwischen A und D, dann zwischen D und E.',
+            'Mit jedem Wechsel, der von allein klappt, wird der Song leichter.'] },
+          { titel: 'Jetzt der Song', schritte: [
+            'Hör dir den Song zweimal an und klopf den Puls mit.',
+            'Schau dir im ersten Video an, in welcher Reihenfolge die drei Akkorde kommen. Schreib sie dir auf.',
+            'Schlag jeden Akkord zuerst nur einmal an. Den Rhythmus aus dem Video nimmst du dazu, wenn die Wechsel sitzen.',
+            'Zwischendurch wird der Song ruhiger, und zwei Akkorde rutschen hin und her. Dafür passen G5 und A5 aus „Verschieben“. Das ist die Zugabe.'] },
+        ],
+        griffe: ['A', 'D', 'E'],
+        spielen: { text: 'Spiel die drei Akkorde aus dem Song zum Schlagzeug, immer im Kreis. Fang bei 60 an und werde erst schneller, wenn du nicht mehr hängen bleibst.', trommel: 60, eigenes: 'Spiel den Song einmal ganz sauber und einmal mit viel Gain. Was passt besser?' },
+        ziel: 'Ich spiele die Akkorde von „Wild Thing“ viermal im Kreis, egal wie langsam.',
+        hilfe: [
+          ['Ich bleibe bei einem Wechsel hängen.', 'Üb nur diesen einen, eine Minute lang ohne Anschlag. Danach setzt du ihn wieder in den Song ein.'],
+          ['Mit viel Gain klingt es matschig.', 'Volle Akkorde brauchen weniger Gain als Powerchords. Dreh ihn ein Stück zurück.'],
+          ['Der Rhythmus im Video ist mir zu schwer.', 'Spiel nur auf „eins“ und „drei“ einen Abschlag. Den Song erkennt man trotzdem.'],
+          ['Heute klappt es nicht.', 'Dann spiel zum Schluss etwas, das du gut kannst. Morgen fängst du mit nur zwei Akkorden wieder an.'],
+        ],
+        youtube: [
+          { id: 'DW0xWWBQm_o', titel: '„Wild Thing“ und ein zweiter leichter Song', kanal: 'Gitarre lernen (werdemusiker.de)', dauer: '16 min' },
+          { id: 'YHLfYmHgqBw', titel: '„Wild Thing“ für den Anfang', kanal: 'Gitarrenspielerpunktcom', dauer: '4 min' },
+          { id: 'SJr0dq0rqFA', titel: 'Zugabe: mehr Songs mit A, D und E', kanal: 'Justin Guitar auf Deutsch', dauer: '4 min' },
+        ],
+      },
+    ],
+  },
+  { etappen: [7, 8], titel: 'Mehr Akkorde', ziel: '„About a Girl“ und „Sweater Weather“', inhalt: 'A-Moll, G und C, Akkorde flüssig wechseln' },
   { etappen: [9, 10], titel: 'Solo', ziel: 'Über Musik improvisieren', inhalt: 'Moll-Pentatonik, schneller Wechselschlag, Hammer-on' },
   { etappen: [11, 12], titel: 'Auftritt', ziel: 'Dein Lieblingssong vor Publikum', inhalt: 'Üben, verfeinern, vorspielen' },
 ];
@@ -709,7 +856,7 @@ export const ELTERN = [
   ['So bleibt die Lust erhalten', [
     '15 bis 20 Minuten reichen. Lieber oft und kurz als selten und lang.',
     'Eine Etappe hat fünf Lektionen. Wer fast jeden Tag übt, braucht etwa eine Woche. Zwei oder drei Wochen sind genauso gut.',
-    'Etappe 5 mit den Powerchords ist anstrengender als alles davor. Rechnet dafür ruhig mit zwei bis drei Wochen.',
+    'Etappe 5 mit den Powerchords und Etappe 6 mit den ersten vollen Akkorden sind anstrengender als alles davor. Rechnet dafür jeweils ruhig mit zwei bis drei Wochen.',
     'Dein Kind entscheidet, wann geübt wird und welche Songs drankommen. Wer selbst bestimmt, bleibt eher dabei.',
     'Lob das Dranbleiben und nicht das Talent: „Das klang heute viel gleichmäßiger.“',
     'Pausentage gehören dazu. Die App zählt keine Serien und nichts geht verloren.',
@@ -720,7 +867,7 @@ export const ELTERN = [
     'Kabel und Gurt.',
     'Ein paar Plektren, dünn bis mittel, etwa 0,5 bis 0,7 Millimeter.',
     'Einen Satz Ersatzsaiten. Dünne Saiten, Stärke 9 oder 10, lassen sich leichter drücken.',
-    'Ab Etappe 6 einen Kapodaster. Das ist eine Klemme für den Gitarrenhals.']],
+    'Ab Etappe 8 einen Kapodaster. Das ist eine Klemme für den Gitarrenhals.']],
   ['Lohnt sich: einmal einstellen lassen', ['Liegen die Saiten zu hoch über dem Griffbrett, ist das Greifen unnötig schwer. Ein Musikgeschäft kann das prüfen und einstellen. Das macht am Anfang oft mehr aus als eine teurere Gitarre.']],
   ['Rechts- oder linksherum', ['Beides ist richtig. Probiert die vorhandene Gitarre ein bis zwei Wochen aus. Entscheidend ist, mit welcher Hand sich der Rhythmus gut anfühlt. Für linksherum braucht es eine echte Linkshänder-Gitarre. Eine normale Gitarre nur umzubespannen reicht nicht.']],
   ['Darauf bitte achten', [

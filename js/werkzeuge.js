@@ -5,7 +5,7 @@ import { NAMEN, LANG, FARBEN, frequenz } from './saiten.js';
 import { audio, gitarre, akkord, klicke, ticke, trommle, mikrofon, Taktgeber } from './ton.js';
 import { tonhoehe, cent, naechsteSaite } from './tonhoehe.js';
 import { griffbrett, griffbild, tab } from './griffbrett.js';
-import { AKKORDE, anschlaege } from './akkorde.js';
+import { AKKORDE, anschlaege, griffe, klangdauer } from './akkorde.js';
 import { RIFFS } from './riffs.js';
 import { ECHOS, echoAufgabe } from './echo.js';
 import { hoereAb, vergleiche, rueckmeldung } from './nachhoeren.js';
@@ -129,9 +129,11 @@ const schalter = (name, ja, f) => el('label.schalter', el('input', { type: 'chec
 function notenbild(riff, seite) {
   let aktiv = -1;
   const g = griffbrett({ seite, buende: Math.max(5, ...riff.toene.map(q => q[3])) }), t = tab({ toene: riff.toene, schlaege: riff.schlaege, wechsel: riff.wechsel, beschreibung: riff.name });
-  const gruppen = anschlaege(riff.toene), griffe = gruppen.filter(a => a.toene.length > 1);
+  const gruppen = anschlaege(riff.toene), griff = griffe(gruppen), erster = griff.find(Boolean);
+  // gegriffen wird immer der ganze Akkord, auch wenn ein Aufschlag nur einen Teil davon trifft
+  const orte = i => griff[i]?.toene ?? gruppen[i].toene.map(q => q.slice(2, 5));
   // im Stand: bei Einzeltönen alle Orte, bei Akkorden nur der erste Griff, sonst liegen mehrere übereinander
-  const ruhe = () => { const gesehen = new Map((griffe[0]?.toene ?? riff.toene).map(q => [`${q[2]}-${q[3]}`, { s: q[2], b: q[3], zeichen: q[4] || '' }])); g.zeige([...gesehen.values()]); };
+  const ruhe = () => { const gesehen = new Map((erster?.toene ?? riff.toene.map(q => q.slice(2, 5))).map(([s, b, f]) => [`${s}-${b}`, { s, b, zeichen: f || '' }])); g.zeige([...gesehen.values()]); };
   ruhe();
   return {
     tab: t.bild, griff: riff.toene.some(q => q[3] > 0) ? g.bild : null,
@@ -142,10 +144,10 @@ function notenbild(riff, seite) {
       if (i === aktiv) return;
       aktiv = i;
       if (i < 0) return ruhe();
-      const jetzt = gruppen[i].toene, kommt = (gruppen.find(a => a.ab > gruppen[i].ab && a.ab < bis) ?? gruppen.find(a => a.ab >= von)).toene;
-      const punkt = blass => ([, , s, b, f]) => ({ s, b, zeichen: f || '', blass });
-      g.zeige([...kommt.filter(k => k[3] && !jetzt.some(j => j[2] === k[2] && j[3] === k[3])).map(punkt(true)), ...jetzt.map(punkt(false))]);
-      for (const q of jetzt) g.schwinge(q[2]);
+      const folgt = gruppen[i + 1] && gruppen[i + 1].ab < bis ? i + 1 : gruppen.findIndex(a => a.ab >= von), jetzt = orte(i), kommt = orte(folgt);
+      const punkt = blass => ([s, b, f]) => ({ s, b, zeichen: f || '', blass });
+      g.zeige([...kommt.filter(k => k[1] && !jetzt.some(j => j[0] === k[0] && j[1] === k[1])).map(punkt(true)), ...jetzt.map(punkt(false))]);
+      for (const q of gruppen[i].toene) g.schwinge(q[2]);
     },
   };
 }
@@ -153,7 +155,7 @@ function band(k, wann, dauer) {
   if (k % 2 === 0) trommle('kick', wann, 0.75); else trommle('snare', wann, 0.5);
   trommle('hihat', wann, 0.22); trommle('hihat', wann + dauer / 2, 0.14);
 }
-function toeneAb(toene, k, wann, dauer, verzerrt = false) { for (const a of anschlaege(toene)) if (Math.floor(a.ab) === k) akkord(a.toene.map(q => q.slice(2, 4)), { wann: wann + (a.ab - k) * dauer, dauer: a.dauer * dauer + 0.02, gedaempft: a.gedaempft, verzerrt }); }
+function toeneAb(toene, k, wann, dauer, verzerrt = false) { const L = anschlaege(toene), D = klangdauer(L); L.forEach((a, i) => { if (Math.floor(a.ab) === k) akkord(a.toene.map(q => q.slice(2, 4)), { wann: wann + (a.ab - k) * dauer, dauer: D[i].map(d => d * dauer + 0.02), gedaempft: a.gedaempft, verzerrt }); }); }
 // Griffbilder zum Antippen: ein Tipp spielt den Akkord
 export const griffbilder = ({ namen, seite, verzerrt = false }) => ({ ende() {}, bild: el('div.instrument.griffbilder', namen.map(n => { const a = AKKORDE[n]; return el('button', { 'aria-label': `${a.lang} anhören`, onclick: () => { allesAus(); akkord(a.toene, { dauer: 2.6, verzerrt }); } }, el('b', a.name), griffbild({ akkord: a, seite }), el('small', a.lang)); })) });
 

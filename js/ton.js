@@ -36,8 +36,8 @@ function spiele(b, wann, pegel, dauer, ziel = summe) {
   return { stop() { try { g.gain.cancelScheduledValues(0); g.gain.setTargetAtTime(0, ctx.currentTime, 0.02); q.stop(ctx.currentTime + 0.1); } catch { /* schon vorbei */ } } };
 }
 export const gitarre = (saite, bund = 0, { wann = 0, dauer, pegel = 0.5, gedaempft = false, verzerrt = false } = {}) => (audio(), spiele(puffer(`g${saite}-${bund}${gedaempft ? 'd' : ''}`, r => gitarrenton(saite, bund, gedaempft ? 0.7 : 3, r, 0, gedaempft)), wann, pegel, dauer, verzerrt ? zerre : summe));
-// Mehrere Saiten in einem Zug: die tiefste zuerst, die anderen ganz kurz danach. toene: [Saite, Bund]
-export const akkord = (toene, { wann = 0, dauer, pegel = 0.55, ...rest } = {}) => { const t = Math.max(wann, audio().currentTime); toene.forEach(([s, b], i) => gitarre(s, b, { wann: t + i * 0.012, dauer: dauer && dauer - i * 0.012, pegel: pegel / Math.sqrt(toene.length), ...rest })); };
+// Mehrere Saiten in einem Zug, in der Reihenfolge von toene ganz kurz nacheinander. toene: [Saite, Bund]. dauer: eine Zahl oder eine je Saite
+export const akkord = (toene, { wann = 0, dauer, pegel = 0.55, ...rest } = {}) => { const t = Math.max(wann, audio().currentTime); toene.forEach(([s, b], i) => gitarre(s, b, { wann: t + i * 0.012, dauer: dauer && (dauer[i] ?? dauer) - i * 0.012, pegel: pegel / Math.sqrt(toene.length), ...rest })); };
 export const klicke = (hoch, wann = 0, pegel = 0.5) => (audio(), spiele(puffer(`k${hoch}`, r => klick(hoch, r)), wann, pegel));
 export const ticke = (wann = 0, pegel = 0.3) => (audio(), spiele(puffer('tick', tick), wann, pegel));
 export const trommle = (art, wann = 0, pegel = 0.6) => (audio(), spiele(puffer(art, r => trommel(art, r)), wann, pegel));

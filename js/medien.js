@@ -1,5 +1,17 @@
 // Von werkzeuge/bauen.mjs erzeugt
 export const MEDIEN = {
+  "adur-links": {
+    "datei": "medien/adur-links.bin?v=6d29ad2504",
+    "bild": "medien/adur-links.jpg",
+    "sekunden": 54,
+    "geheim": true
+  },
+  "adur-rechts": {
+    "datei": "medien/adur-rechts.bin?v=45e1721609",
+    "bild": "medien/adur-rechts.jpg",
+    "sekunden": 54,
+    "geheim": true
+  },
   "akkord-links": {
     "datei": "medien/akkord-links.bin?v=ce9f68d384",
     "bild": "medien/akkord-links.jpg",
@@ -31,6 +43,40 @@ export const MEDIEN = {
   "daempfen-rechts": {
     "datei": "medien/daempfen-rechts.bin?v=38e7a29caa",
     "bild": "medien/daempfen-rechts.jpg",
+    "sekunden": 53,
+    "geheim": true
+  },
+  "ddur-links": {
+    "datei": "medien/ddur-links.bin?v=822b7739e1",
+    "bild": "medien/ddur-links.jpg",
+    "sekunden": 55,
+    "geheim": true
+  },
+  "ddur-rechts": {
+    "datei": "medien/ddur-rechts.bin?v=f101c27c6d",
+    "bild": "medien/ddur-rechts.jpg",
+    "sekunden": 55,
+    "geheim": true
+  },
+  "dreiakkorde-links": {
+    "datei": "medien/dreiakkorde-links.mp4?v=2f6b4e9ae7",
+    "bild": "medien/dreiakkorde-links.jpg",
+    "sekunden": 51
+  },
+  "dreiakkorde-rechts": {
+    "datei": "medien/dreiakkorde-rechts.mp4?v=462b2298b1",
+    "bild": "medien/dreiakkorde-rechts.jpg",
+    "sekunden": 51
+  },
+  "edur-links": {
+    "datei": "medien/edur-links.bin?v=1940c9c4b2",
+    "bild": "medien/edur-links.jpg",
+    "sekunden": 53,
+    "geheim": true
+  },
+  "edur-rechts": {
+    "datei": "medien/edur-rechts.bin?v=87b0a29a43",
+    "bild": "medien/edur-rechts.jpg",
     "sekunden": 53,
     "geheim": true
   },
@@ -185,6 +231,18 @@ export const MEDIEN = {
     "datei": "medien/schieben-rechts.mp4?v=5d258f3f11",
     "bild": "medien/schieben-rechts.jpg",
     "sekunden": 55
+  },
+  "schlagmuster-links": {
+    "datei": "medien/schlagmuster-links.bin?v=a07b52a787",
+    "bild": "medien/schlagmuster-links.jpg",
+    "sekunden": 53,
+    "geheim": true
+  },
+  "schlagmuster-rechts": {
+    "datei": "medien/schlagmuster-rechts.bin?v=4c4938cd32",
+    "bild": "medien/schlagmuster-rechts.jpg",
+    "sekunden": 53,
+    "geheim": true
   },
   "schluss-links": {
     "datei": "medien/schluss-links.mp4?v=45477a6537",

@@ -31,3 +31,18 @@ for T in ([(0, 0), (1, 2), (2, 2)], [(1, 0), (2, 2), (3, 2)], [(0, 3), (1, 5)], 
     stark = [f[i] for i in range(1, len(F) - 1) if 50 < f[i] < 700 and F[i] > F[i - 1] and F[i] > F[i + 1] and F[i] > 0.12 * F.max()]
     assert stark and all(abs(q / g - round(q / g)) < 0.04 * max(1, q / g / 6) for q in stark), (T, [round(q / g, 2) for q in stark])
 print("Gedämpfte Töne und verzerrte Powerchords in Ordnung")
+
+# Offene Akkorde: Jede gegriffene Saite ist mit ihrem Grundton zu hören, ein Aufschlag klingt wie ein Abschlag mit denselben Saiten
+import rifffilm
+for k in ("Em", "E", "A", "D"):
+    T = [q[:2] for q in rifffilm.AKKORDE[k][1]]
+    x = akkordton(T, 2.0)[int(.2 * SR):int(1.6 * SR)]
+    F, f = np.abs(np.fft.rfft(x * np.hanning(len(x)), 1 << 19)), np.fft.rfftfreq(1 << 19, 1 / SR)
+    for s, b in T:
+        q = frequenz(s, b); nah = (f > q * 0.985) & (f < q * 1.015)
+        spitze = f[nah][int(np.argmax(F[nah]))]
+        assert abs(1200 * np.log2(spitze / q)) < 6 and F[nah].max() > 0.05 * F.max(), (k, NAMEN[s], b, spitze, q)
+L = rifffilm.gruppen(rifffilm.RIFFS["scheinwerfer"]["toene"])
+assert [len(d) for d in (rifffilm.klang_je(L, i, 1) for i in range(3))] == [6, 6, 3] and rifffilm.griffname(rifffilm.voll(L)[2]) == "Em"
+assert [round(d, 2) for d in rifffilm.klang_je(L, 1, 1)] == [1.02, 1.02, 1.02, 0.52, 0.52, 0.52]
+print("Offene Akkorde und Schlagmuster in Ordnung")
