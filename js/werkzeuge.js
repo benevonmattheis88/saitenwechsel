@@ -243,10 +243,10 @@ export function riffspieler({ id, seite, mitGitarre = true, mitTrommel = true, k
   const imTakt = [el('div.tabs', mitTab ? bild.tab : [punkte, ansage], mitTab ? zahl : null), bild.griff, !mitTab ? el('p.bildtext', HILFSBILD) : null, r.bild, s.k, bild.griff && mitTab ? teile : null, el('div.schalterzeile', kapo == null ? null : kapoSchalter(kapo, v => { kapo = v; bild.kapo(v); }), schalter('Schlagzeug', mitTrommel, v => { mitTrommel = v; }), riff.begleitung ? schalter('Akkorde von der Band', mitBand, v => { mitBand = v; }) : null, schalter('Gitarre aus dem Handy', mitGitarre, v => { mitGitarre = v; }))].filter(Boolean);
   if (!inSchritten) return { bild: el('div.instrument.riff', imTakt), ende: aus };
   let einzeln = null;
-  const platz = el('div.weise'), art = el('div.wahl.eng', { role: 'group', 'aria-label': 'Wie willst du üben?' }, [[true, 'Schritt für Schritt'], [false, 'Im Takt']].map(([w, t]) => el('button', { onclick: () => zeigeWeise(w), 'data-w': w }, t)));
+  const platz = el('div.weise'), art = el('div.wahl.eng', { role: 'group', 'aria-label': 'Wie willst du üben?' }, [[true, 'Schritt für Schritt'], [false, 'Im Takt']].map(([w, t]) => el('button', { onclick: () => zeigeWeise(w) }, t)));
   function zeigeWeise(w) {
     aus(); allesAus();
-    for (const k of art.children) k.setAttribute('aria-pressed', k.dataset.w === String(w));
+    [...art.children].forEach((k, i) => k.setAttribute('aria-pressed', w === !i));
     if (w) { einzeln ??= schrittweise({ riff, seite, mitTab, beiFertig: () => { zeigeWeise(false); art.scrollIntoView({ block: 'start' }); } }); einzeln.vorn(); if (kapo != null) einzeln.kapo(kapo); }
     platz.replaceChildren(...(w ? [einzeln.bild] : imTakt));
   }
