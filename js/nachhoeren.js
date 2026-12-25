@@ -128,5 +128,5 @@ export function rueckmeldung({ gehoert, gut, toene, zuviel, schief }) {
   const stimmen = Math.abs(schief) >= 30 ? ` Deine Gitarre klingt etwas zu ${schief < 0 ? 'tief' : 'hoch'}. Stimm sie kurz nach.` : '';
   if (gut) return ['Genau so!', `${n === 2 ? 'Beide' : `Alle ${n}`} Töne stimmen.${stimmen}`];
   if (!t) return ['Fast!', `Alle Töne stimmen, aber ${zuviel === 1 ? 'einer war' : 'es waren welche'} zu viel.`];
-  return [k ? `${k} von ${n} stimmen` : 'Noch nicht ganz', t.art === 'fehlt' ? `Den ${w}n Ton habe ich nicht gehört.` : t.art === 'zeit' ? `Der ${w} Ton kam etwas zu ${t.richtung > 0 ? 'spät' : 'früh'}.` : `Der ${w} Ton war bei mir ${t.richtung > 0 ? 'tiefer' : 'höher'}.`];
+  return [k ? `${k} von ${n} stimmen` : 'Noch nicht ganz', t.art === 'fehlt' ? `Den ${w}n Ton habe ich nicht gehört.` : t.art === 'zeit' ? `Der ${w} Ton kam etwas zu ${t.richtung > 0 ? 'spät' : 'früh'}.` : `Dein ${w}r Ton war ${t.richtung > 0 ? 'höher' : 'tiefer'} als meiner.`];
 }

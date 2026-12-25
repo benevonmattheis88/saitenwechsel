@@ -46,7 +46,7 @@ test('Zuhören: Rückmeldungen nennen das erste Problem', () => {
   const g = { art: 'gut' }, r = (toene, o = {}) => rueckmeldung({ gehoert: true, gut: false, zuviel: 0, schief: 0, toene, ...o });
   assert.deepEqual(r([g, g], { gut: true }), ['Genau so!', 'Beide Töne stimmen.']); assert.equal(r([g, g, g], { gut: true })[1], 'Alle 3 Töne stimmen.');
   assert.match(r([g, g], { gut: true, schief: -45 })[1], /zu tief/);
-  assert.deepEqual(r([g, { art: 'ton', richtung: 1 }, g]), ['2 von 3 stimmen', 'Der zweite Ton war bei mir tiefer.']);
+  assert.deepEqual(r([g, { art: 'ton', richtung: 1 }, g]), ['2 von 3 stimmen', 'Dein zweiter Ton war höher als meiner.']);
   assert.deepEqual(r([g, { art: 'zeit', richtung: -1 }]), ['1 von 2 stimmen', 'Der zweite Ton kam etwas zu früh.']);
   assert.deepEqual(r([{ art: 'fehlt' }, { art: 'fehlt' }]), ['Noch nicht ganz', 'Den ersten Ton habe ich nicht gehört.']);
   assert.match(r([g, g], { zuviel: 1 })[1], /einer war zu viel/); assert.match(rueckmeldung({ gehoert: false })[0], /nichts gehört/);
