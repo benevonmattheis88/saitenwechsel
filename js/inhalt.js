@@ -185,7 +185,7 @@ export const ETAPPEN = [
             'Wechsle: einen Takt Viertel, einen Takt Achtel. Der Fuß bleibt dabei immer gleich.'] },
         ],
         werkzeug: 'metronom', tempo: 60,
-        echo: { id: 'rhythmus', text: 'Jetzt sind deine Ohren dran. Die App spielt einen Takt, du spielst ihn nach. Erst danach schaust du auf den Tab.' },
+        echo: { id: 'rhythmus', text: 'Jetzt sind deine Ohren dran. Die App spielt einen Takt, du spielst ihn nach. Erst danach schaust du auf den Tab. Soll das Handy dir sagen, ob es stimmt? Dann schalte „Das Handy hört zu“ ein.' },
         spielen: { text: '„Herzschlag“ mischt beides: eins, zwei, drei und vier. Im Tab steht das Plus für „und“.', riff: 'herzschlag', eigenes: 'Setz die Achtel an eine andere Stelle, zum Beispiel auf die Eins.' },
         ziel: 'Ich spiele „Herzschlag“ einmal ganz durch und zähle laut mit.',
         hilfe: [
@@ -714,7 +714,8 @@ export const ELTERN = [
     'Lob das Dranbleiben und nicht das Talent: „Das klang heute viel gleichmäßiger.“',
     'Pausentage gehören dazu. Die App zählt keine Serien und nichts geht verloren.',
     'Hinweise zu falschen Tönen sind meist nicht nötig. Sie sind beim Üben zu hören.',
-    'Das Hör-Echo geht auch zu zweit: Klatsch einen kurzen Rhythmus vor, dein Kind spielt ihn auf einer Saite nach.']],
+    'Das Hör-Echo geht auch zu zweit: Klatsch einen kurzen Rhythmus vor, dein Kind spielt ihn auf einer Saite nach.',
+    'Beim Hör-Echo kann das Handy zuhören und zeigen, welche Töne stimmen. Der Ton bleibt auf dem Handy und wird nicht gespeichert. Es kann sich verhören, dann zählt das eigene Ohr.']],
   ['Was ihr braucht', [
     'Kabel und Gurt.',
     'Ein paar Plektren, dünn bis mittel, etwa 0,5 bis 0,7 Millimeter.',

@@ -126,7 +126,7 @@ const GERAETE = {
   metronom: ['Metronom', 'Hält den Takt, als Klick oder mit Schlagzeug', () => metronom()],
   riff: ['Riff mit Band', 'Alle Riffs aus den Lektionen, mit Schlagzeug', () => alleRiffs('nebelmaschine')],
   mischen: ['Riffs mischen', 'Alte Riffs im Wechsel, gut zum Aufwärmen', () => mischer({ riffe: riffsZumAufwaermen(null, stand.fertig), seite: stand.seite })],
-  echo: ['Hör-Echo', 'Zuhören und nachspielen, ganz ohne Tab', () => echo({ id: stand.echo, seite: stand.seite, waehlbar: true })],
+  echo: ['Hör-Echo', 'Zuhören und nachspielen. Wenn du willst, hört das Handy mit.', () => echo({ id: stand.echo, seite: stand.seite, waehlbar: true })],
   quiz: ['Tabs lesen üben', 'Zahl sehen, Stelle finden', () => quiz({ seite: stand.seite })],
 };
 const werkzeuge = () => el('main', kopf('Werkzeuge'), el('h1', 'Werkzeuge'), el('ul.geraete', Object.entries(GERAETE).map(([k, [n, t]]) => el('li', el('a', { href: `#/werkzeuge/${k}` }, el('b', n), el('span', t), zeichen('weiter'))))), leiste('#/werkzeuge'));

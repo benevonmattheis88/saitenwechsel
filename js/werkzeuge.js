@@ -2,12 +2,13 @@
 import { el, zeichen } from './html.js';
 import { stand, merke } from './speicher.js';
 import { NAMEN, LANG, FARBEN, frequenz } from './saiten.js';
-import { audio, gitarre, akkord, klicke, trommle, Taktgeber } from './ton.js';
+import { audio, gitarre, akkord, klicke, ticke, trommle, mikrofon, Taktgeber } from './ton.js';
 import { tonhoehe, cent, naechsteSaite } from './tonhoehe.js';
 import { griffbrett, griffbild, tab } from './griffbrett.js';
 import { AKKORDE, anschlaege } from './akkorde.js';
 import { RIFFS } from './riffs.js';
 import { ECHOS, echoAufgabe } from './echo.js';
+import { hoereAb, vergleiche, rueckmeldung } from './nachhoeren.js';
 
 // Nur ein Werkzeug macht gleichzeitig Musik
 let laufend = null;
@@ -229,12 +230,14 @@ export function mischer({ riffe, seite, runden = 2 }) {
   return { bild: el('div.instrument.mischer', punkte, name, rat, platz, griff, s.k, schalter('Gitarre aus dem Handy', mitGitarre, v => { mitGitarre = v; })), ende: aus, stuecke };
 }
 
-// ------------------------------------------------------------------ Hör-Echo: die App spielt einen Takt, du spielst ihn nach
+// ------------------------------------------------------------------ Hör-Echo: die App spielt einen Takt, du spielst ihn nach. Auf Wunsch hört das Handy dabei zu.
+const KEIN_MIKRO = 'Das Mikrofon ist nicht freigegeben. Erlaube es im Browser für diese Seite. Ohne Mikrofon entscheidest du selbst, ob es gleich klang.';
 export function echo({ id, seite, waehlbar = false, noetig = 5 }) {
-  let e = ECHOS.find(x => x.id === id) ?? ECHOS[0], toene = null, offen = false, gehoert = false, geschafft = 0, t = null;
-  const punkte = el('div.quizpunkte'), gross = el('div.erkannt'), rat = el('p.rat', { 'aria-live': 'polite' }), schlaege = el('div.schlagpunkte', { 'aria-hidden': 'true' }, [1, 2, 3, 4].map(n => el('span.schlagpunkt', n))), loesung = el('div.tabs'), brett = el('div'), knoepfe = el('div.zweier'), erklaerung = el('p.echotext');
+  let e = ECHOS.find(x => x.id === id) ?? ECHOS[0], toene = null, offen = false, gehoert = false, geschafft = 0, t = null, mikro = null, runde = 0, ergebnis = null;
+  const punkte = el('div.quizpunkte'), gross = el('div.erkannt'), rat = el('p.rat', { 'aria-live': 'polite' }), schlaege = el('div.schlagpunkte', { 'aria-hidden': 'true' }, [1, 2, 3, 4].map(n => el('span.schlagpunkt', n))), einzeln = el('div.tonpunkte'), loesung = el('div.tabs'), brett = el('div'), knoepfe = el('div.zweier'), erklaerung = el('p.echotext');
   const sage = (a, b) => { gross.textContent = a; rat.textContent = b; };
   const zeigePunkte = () => punkte.replaceChildren(...Array.from({ length: noetig }, (_, i) => el('span', { class: i < geschafft ? 'voll' : '' })), el('span.sr', `${Math.min(geschafft, noetig)} von ${noetig} geschafft`));
+  const knopf = (name, f) => el('button.neben', { onclick: f }, name);
   function zeigeBrett() {
     if (e.toene.length < 2) return brett.replaceChildren();
     const g = griffbrett({ seite });
@@ -242,48 +245,84 @@ export function echo({ id, seite, waehlbar = false, noetig = 5 }) {
     brett.replaceChildren(g.bild);
   }
   function zeigeKnoepfe() {
-    knoepfe.replaceChildren(...(offen ? [el('button.neben', { onclick: () => richtig() }, 'Klang gleich'), el('button.neben', { onclick: () => { offen = false; loesung.replaceChildren(); t = null; zeigeKnoepfe(); an(); } }, 'War anders')]
-      : gehoert ? [el('button.neben', { onclick: aufloesen }, 'Auflösen')] : []));
+    knoepfe.replaceChildren(...(ergebnis?.gut ? [knopf('Weiter', () => { neu(); an(); })]
+      : offen ? [knopf('Klang gleich', richtig), knopf('War anders', () => { offen = false; loesung.replaceChildren(); t = null; zeigeKnoepfe(); an(); })]
+      : gehoert ? [ergebnis ? knopf('Noch mal', an) : null, knopf('Auflösen', aufloesen)].filter(Boolean) : []));
   }
-  function neu() { toene = echoAufgabe(e.id, geschafft, JSON.stringify(toene)); offen = gehoert = false; t = null; loesung.replaceChildren(); zeigeKnoepfe(); }
+  // je Ton ein Punkt: Haken, wenn er stimmt, sonst seine Nummer
+  function zeigeEinzeln() { einzeln.replaceChildren(...(ergebnis?.gehoert ? ergebnis.toene.map((q, i) => el('span', { class: q.art === 'gut' ? 'gut' : '', role: 'img', 'aria-label': `Ton ${i + 1} ${q.art === 'gut' ? 'stimmt' : 'stimmt noch nicht'}` }, q.art === 'gut' ? zeichen('haken', 20) : i + 1)) : [])); }
+  function vergiss() { ergebnis = null; zeigeEinzeln(); }
+  function neu() { toene = echoAufgabe(e.id, geschafft, JSON.stringify(toene)); offen = gehoert = false; t = null; loesung.replaceChildren(); vergiss(); zeigeKnoepfe(); }
+  function zeigeLoesung() { t = tab({ toene, schlaege: 4, beschreibung: 'Lösung' }); loesung.replaceChildren(...t.bild); }
+  const geschafftText = () => sage('Fünf Echos geschafft!', 'Deine Ohren werden besser. Du kannst weitermachen oder etwas anderes üben.');
   function richtig() {
     aus(); geschafft++; zeigePunkte(); neu();
-    if (geschafft === noetig) return sage('Fünf Echos geschafft!', 'Deine Ohren werden besser. Du kannst weitermachen oder etwas anderes üben.');
+    if (geschafft === noetig) return geschafftText();
     an();
   }
   function aufloesen() {
-    aus(); offen = true;
-    t = tab({ toene, schlaege: 4, beschreibung: 'Lösung' }); loesung.replaceChildren(...t.bild); zeigeKnoepfe();
+    aus(); offen = true; zeigeLoesung(); zeigeKnoepfe();
     sage('So war es', 'Hast du dasselbe gespielt? Hör es dir gern noch einmal an.');
   }
-  // vier Schläge vorzählen, dann abwechselnd ein Takt App und ein Takt du, zweimal
+  // Ohne Mikrofon: vier Schläge vorzählen, dann abwechselnd ein Takt App und ein Takt du, zweimal. Mit Mikrofon: ein Takt App, ein Takt du, dann das Ergebnis.
   const takt = new Taktgeber({
     tempo: 66,
     beiSchlag(n, wann, dauer) {
-      if (n >= 20) return;
+      if (n >= (mikro ? 12 : 20)) return;
       if (n < 4) return klicke(n === 0, wann, 0.4);
       const k = (n - 4) % 4;
-      if ((n - 4) % 8 < 4) { trommle('hihat', wann, 0.16); toeneAb(toene, k, wann, dauer); } else { trommle('kick', wann, k === 0 ? 0.6 : 0.3); trommle('hihat', wann, 0.2); }
+      if (mikro && n === 7) werteAus(wann + dauer, dauer);      // schon jetzt anmelden, die Aufnahme beginnt kurz vor deinem Takt
+      if ((n - 4) % 8 < 4) { trommle('hihat', wann, 0.16); return toeneAb(mikro ? toene.map((q, i) => i === toene.length - 1 ? [q[0], q[1] - 0.14, ...q.slice(2)] : q) : toene, k, wann, dauer); }
+      if (!mikro) { trommle('kick', wann, k === 0 ? 0.6 : 0.3); return trommle('hihat', wann, 0.2); }
+      ticke(wann, k === 0 ? 0.4 : 0.25);                     // nur ein hoher Takt, damit das Handy sich nicht selbst hört
     },
     beiBild(n, q) {
-      if (n === 8 && !gehoert) { gehoert = true; zeigeKnoepfe(); }                                  // ab jetzt darf aufgelöst werden
+      if (n === 8 && !gehoert) { gehoert = true; if (!mikro) zeigeKnoepfe(); }                      // ab jetzt darf aufgelöst werden
+      if (mikro && n >= 12) { wurzel.classList.remove('du'); for (const p of schlaege.children) p.classList.remove('an'); return sage('Moment …', 'Ich vergleiche.'); }
       if (n >= 20) { aus(); return sage(offen ? 'So war es' : 'Und?', offen ? 'Hast du dasselbe gespielt?' : 'Hör es noch einmal oder schau dir die Lösung an.'); }
       const du = n >= 4 && (n - 4) % 8 >= 4;
       wurzel.classList.toggle('du', du);
       [...schlaege.children].forEach((p, i) => p.classList.toggle('an', i === n % 4));
-      if (n < 4) sage('Gleich geht es los', 'Leg die Finger bereit.'); else if (du) sage('Jetzt du!', 'Spiel genau diesen Takt nach.'); else sage('Hör zu', 'Noch nicht mitspielen.');
+      if (n < 4) sage('Gleich geht es los', 'Leg die Finger bereit.'); else if (du) sage('Jetzt du!', mikro ? 'Spiel genau diesen Takt nach. Ich höre zu.' : 'Spiel genau diesen Takt nach.'); else sage('Hör zu', 'Noch nicht mitspielen.');
       t?.zeige(n < 4 ? null : (n - 4) % 4 + q);
     },
   });
-  const aus = () => { takt.stop(); s.zeige(false); wurzel.classList.remove('du'); t?.zeige(null); for (const p of schlaege.children) p.classList.remove('an'); if (laufend === halt) laufend = null; };
-  const an = () => { nurIch(halt); takt.stop(); sage('Gleich geht es los', 'Leg die Finger bereit.'); takt.start(); s.zeige(true); };
+  async function werteAus(wann, dauer) {
+    const ich = runde, vor = 0.3, c = audio(), x = await mikro.nimm(wann - vor, wann + 4 * dauer + 0.55), nurRhythmus = e.toene.length < 2;
+    if (ich !== runde) return;                                // inzwischen angehalten
+    aus();
+    const gespielt = x ? hoereAb(x, c.sampleRate, { nurRhythmus }).map(p => ({ ...p, t: p.t - vor })) : [];
+    ergebnis = vergleiche(gespielt, toene, { schlag: dauer, spaet: (c.outputLatency || 0.04) + 0.04, nurRhythmus });
+    gehoert = true;
+    if (ergebnis.gut) { geschafft++; offen = false; zeigePunkte(); zeigeLoesung(); }
+    zeigeEinzeln(); zeigeKnoepfe();
+    if (ergebnis.gut && geschafft === noetig) geschafftText(); else sage(...rueckmeldung(ergebnis));
+  }
+  const aus = () => { runde++; takt.stop(); mikro?.ende(); mikro = null; s.zeige(false); wurzel.classList.remove('du'); t?.zeige(null); for (const p of schlaege.children) p.classList.remove('an'); if (laufend === halt) laufend = null; };
+  async function an() {
+    if (ergebnis?.gut) neu();
+    aus(); nurIch(halt); vergiss(); zeigeKnoepfe(); sage('Gleich geht es los', 'Leg die Finger bereit.'); s.zeige(true);
+    const ich = runde;
+    if (zuhoeren.checked) {
+      try { const m = await mikrofon(); if (ich !== runde) return m.ende(); mikro = m; } catch { if (ich !== runde) return; aus(); hoereZu(false); return sage('Kein Mikrofon', KEIN_MIKRO); }
+    }
+    takt.start();
+  }
   const halt = () => { aus(); sage('Pause', 'Tippe auf Start, dann kommt derselbe Takt noch einmal.'); };
   const s = startknopf(an, halt);
+  const zuhoeren = el('input', { type: 'checkbox', checked: Boolean(stand.zuhoeren), onchange: async () => {
+    if (takt.laeuft) halt();
+    hoereZu(zuhoeren.checked);
+    if (!zuhoeren.checked) return;
+    try { (await mikrofon()).ende(); } catch { hoereZu(false); sage('Kein Mikrofon', KEIN_MIKRO); }      // gleich beim Einschalten um Erlaubnis bitten, nicht erst mitten im Spiel
+  } });
+  const hinweis = el('p.echotext');
+  function hoereZu(ja) { zuhoeren.checked = ja; merke({ zuhoeren: ja }); hinweis.textContent = ja ? 'Leg das Handy nah an die Gitarre oder den Verstärker. Es wird nichts gespeichert oder verschickt.' : ''; }
   function beginne() { geschafft = 0; toene = null; erklaerung.textContent = e.text; zeigePunkte(); zeigeBrett(); neu(); sage('Bist du bereit?', 'Tippe auf Start. Du hörst einen Takt und spielst ihn nach.'); }
   const wahl = waehlbar ? el('select', { onchange: () => { aus(); e = ECHOS.find(x => x.id === wahl.value); merke({ echo: e.id }); beginne(); } }, ECHOS.map((x, i) => el('option', { value: x.id }, `${i + 1}. ${x.name}`))) : null;
   if (wahl) wahl.value = e.id;
-  const wurzel = el('div.instrument.echo', erklaerung, punkte, gross, rat, schlaege, s.k, knoepfe, loesung, brett);
-  beginne();
+  const wurzel = el('div.instrument.echo', erklaerung, punkte, gross, rat, einzeln, schlaege, s.k, knoepfe, el('div', el('label.schalter', zuhoeren, el('span', 'Das Handy hört zu')), hinweis), loesung, brett);
+  hoereZu(Boolean(stand.zuhoeren)); beginne();
   return { bild: wahl ? el('div.riffwahl', el('label', el('span', 'Welche Übung?'), wahl), wurzel) : wurzel, ende: aus, aufgabe: () => toene };
 }
 

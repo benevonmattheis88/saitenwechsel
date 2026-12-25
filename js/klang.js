@@ -25,6 +25,10 @@ export function klick(hoch, rate) {
   const n = Math.floor(0.07 * rate), f = hoch ? 1760 : 1175;
   return Float32Array.from({ length: n }, (_, i) => Math.sin(2 * Math.PI * f * i / rate) * Math.exp(-i / rate / 0.012));
 }
+// Sehr hoher, weicher Takt. Er liegt weit über den Gitarrentönen, deshalb stört er nicht, wenn das Handy zuhört.
+export function tick(rate) {
+  return Float32Array.from({ length: Math.floor(0.04 * rate) }, (_, i) => { const t = i / rate - 0.02; return Math.sin(2 * Math.PI * 6000 * t) * Math.exp(-((t / 0.006) ** 2)); });
+}
 export function trommel(art, rate) {
   const dauer = { kick: 0.32, snare: 0.24, hihat: 0.07 }[art], n = Math.floor(dauer * rate), z = zufall(art.length * 977 + 13), x = new Float32Array(n);
   let alt = 0, ph = 0;

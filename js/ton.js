@@ -1,5 +1,5 @@
 // Tonausgabe im Browser. Startet erst nach einer Berührung, das verlangen Handys so.
-import { gitarrenton, klick, trommel } from './klang.js';
+import { gitarrenton, klick, tick, trommel } from './klang.js';
 let ctx, summe, zerre;
 const speicher = new Map();
 export function audio() {
@@ -39,7 +39,34 @@ export const gitarre = (saite, bund = 0, { wann = 0, dauer, pegel = 0.5, gedaemp
 // Mehrere Saiten in einem Zug: die tiefste zuerst, die anderen ganz kurz danach. toene: [Saite, Bund]
 export const akkord = (toene, { wann = 0, dauer, pegel = 0.55, ...rest } = {}) => { const t = Math.max(wann, audio().currentTime); toene.forEach(([s, b], i) => gitarre(s, b, { wann: t + i * 0.012, dauer: dauer && dauer - i * 0.012, pegel: pegel / Math.sqrt(toene.length), ...rest })); };
 export const klicke = (hoch, wann = 0, pegel = 0.5) => (audio(), spiele(puffer(`k${hoch}`, r => klick(hoch, r)), wann, pegel));
+export const ticke = (wann = 0, pegel = 0.3) => (audio(), spiele(puffer('tick', tick), wann, pegel));
 export const trommle = (art, wann = 0, pegel = 0.6) => (audio(), spiele(puffer(art, r => trommel(art, r)), wann, pegel));
+
+// Mikrofon mit genauer Uhr. nimm(von, bis) liefert den Ausschnitt als Zahlenreihe, danach wird alles vergessen. Nichts wird gespeichert oder verschickt.
+let geladen = null;
+export async function mikrofon() {
+  const c = audio();
+  if (!navigator.mediaDevices?.getUserMedia || !c.audioWorklet) throw new Error('kein Mikrofon');
+  const strom = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+  let auftrag = null;
+  const zu = () => { strom.getTracks().forEach(t => t.stop()); auftrag?.fertig(null); };
+  try { await (geladen ??= c.audioWorklet.addModule(new URL('./lauscher.js', import.meta.url))); } catch (e) { geladen = null; zu(); throw e; }
+  const q = c.createMediaStreamSource(strom), k = new AudioWorkletNode(c, 'lauscher'), stumm = c.createGain();
+  stumm.gain.value = 0; q.connect(k).connect(stumm).connect(c.destination);
+  k.port.onmessage = ({ data: { t, x } }) => {
+    if (!auftrag) return;
+    const { von, bis, ziel, fertig } = auftrag, ab = Math.round((t - von) * c.sampleRate);
+    for (let i = Math.max(0, -ab); i < x.length && ab + i < ziel.length; i++) ziel[ab + i] = x[i];
+    if (t + x.length / c.sampleRate >= bis) fertig(ziel);
+  };
+  return {
+    nimm: (von, bis) => new Promise(gib => {
+      const uhr = setTimeout(() => auftrag?.fertig(null), (bis - c.currentTime + 2) * 1000);
+      auftrag = { von, bis, ziel: new Float32Array(Math.round((bis - von) * c.sampleRate)), fertig: x => { clearTimeout(uhr); auftrag = null; gib(x); } };
+    }),
+    ende() { k.port.onmessage = null; q.disconnect(); k.disconnect(); zu(); },
+  };
+}
 
 // Genauer Taktgeber: plant Schläge etwas im Voraus auf der Uhr der Tonausgabe, unabhängig davon, wie beschäftigt das Handy ist.
 export class Taktgeber {

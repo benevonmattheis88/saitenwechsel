@@ -1,6 +1,6 @@
 // Alles bleibt auf diesem Gerät (localStorage). Nichts wird verschickt.
 const ORT = 'saitenwechsel';
-const LEER = { name: '', seite: 'rechts', begonnen: false, fertig: {}, tempo: {}, schluessel: '' };
+const LEER = { name: '', seite: 'rechts', begonnen: false, fertig: {}, tempo: {}, zuhoeren: false, schluessel: '' };
 function lies() {
   try { return { ...structuredClone(LEER), ...JSON.parse(localStorage.getItem(ORT) || '{}') }; } catch { return structuredClone(LEER); }
 }
