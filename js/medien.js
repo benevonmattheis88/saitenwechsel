@@ -1,13 +1,13 @@
 // Von werkzeuge/bauen.mjs erzeugt
 export const MEDIEN = {
   "adur-links": {
-    "datei": "medien/adur-links.bin?v=6d29ad2504",
+    "datei": "medien/adur-links.bin?v=7c69896859",
     "bild": "medien/adur-links.jpg",
     "sekunden": 54,
     "geheim": true
   },
   "adur-rechts": {
-    "datei": "medien/adur-rechts.bin?v=45e1721609",
+    "datei": "medien/adur-rechts.bin?v=cf48e2c551",
     "bild": "medien/adur-rechts.jpg",
     "sekunden": 54,
     "geheim": true
@@ -22,6 +22,18 @@ export const MEDIEN = {
     "datei": "medien/akkord-rechts.bin?v=e81b51fa8d",
     "bild": "medien/akkord-rechts.jpg",
     "sekunden": 47,
+    "geheim": true
+  },
+  "amoll-links": {
+    "datei": "medien/amoll-links.bin?v=d67cf0fe53",
+    "bild": "medien/amoll-links.jpg",
+    "sekunden": 53,
+    "geheim": true
+  },
+  "amoll-rechts": {
+    "datei": "medien/amoll-rechts.bin?v=e0e818ef3a",
+    "bild": "medien/amoll-rechts.jpg",
+    "sekunden": 53,
     "geheim": true
   },
   "anschlag-links": {
@@ -47,13 +59,13 @@ export const MEDIEN = {
     "geheim": true
   },
   "ddur-links": {
-    "datei": "medien/ddur-links.bin?v=822b7739e1",
+    "datei": "medien/ddur-links.bin?v=6e48bcc09f",
     "bild": "medien/ddur-links.jpg",
     "sekunden": 55,
     "geheim": true
   },
   "ddur-rechts": {
-    "datei": "medien/ddur-rechts.bin?v=f101c27c6d",
+    "datei": "medien/ddur-rechts.bin?v=6d0e24f976",
     "bild": "medien/ddur-rechts.jpg",
     "sekunden": 55,
     "geheim": true
@@ -69,15 +81,27 @@ export const MEDIEN = {
     "sekunden": 51
   },
   "edur-links": {
-    "datei": "medien/edur-links.bin?v=1940c9c4b2",
+    "datei": "medien/edur-links.bin?v=8adb9a3608",
     "bild": "medien/edur-links.jpg",
     "sekunden": 53,
     "geheim": true
   },
   "edur-rechts": {
-    "datei": "medien/edur-rechts.bin?v=87b0a29a43",
+    "datei": "medien/edur-rechts.bin?v=80330bc6c4",
     "bild": "medien/edur-rechts.jpg",
     "sekunden": 53,
+    "geheim": true
+  },
+  "gdur-links": {
+    "datei": "medien/gdur-links.bin?v=b9752fc85b",
+    "bild": "medien/gdur-links.jpg",
+    "sekunden": 48,
+    "geheim": true
+  },
+  "gdur-rechts": {
+    "datei": "medien/gdur-rechts.bin?v=019e069ecf",
+    "bild": "medien/gdur-rechts.jpg",
+    "sekunden": 48,
     "geheim": true
   },
   "greifen-links": {
@@ -124,6 +148,18 @@ export const MEDIEN = {
     "datei": "medien/lage-rechts.bin?v=48bcf052ec",
     "bild": "medien/lage-rechts.jpg",
     "sekunden": 35,
+    "geheim": true
+  },
+  "ohnepause-links": {
+    "datei": "medien/ohnepause-links.bin?v=0d1e27c77f",
+    "bild": "medien/ohnepause-links.jpg",
+    "sekunden": 51,
+    "geheim": true
+  },
+  "ohnepause-rechts": {
+    "datei": "medien/ohnepause-rechts.bin?v=08290da92e",
+    "bild": "medien/ohnepause-rechts.jpg",
+    "sekunden": 51,
     "geheim": true
   },
   "pendel-links": {
@@ -328,6 +364,28 @@ export const MEDIEN = {
     "datei": "medien/wechselschlag-rechts.bin?v=3f22e311d1",
     "bild": "medien/wechselschlag-rechts.jpg",
     "sekunden": 47,
+    "geheim": true
+  },
+  "zweiteile-links": {
+    "datei": "medien/zweiteile-links.mp4?v=682a28f80a",
+    "bild": "medien/zweiteile-links.jpg",
+    "sekunden": 51
+  },
+  "zweiteile-rechts": {
+    "datei": "medien/zweiteile-rechts.mp4?v=6a445e531c",
+    "bild": "medien/zweiteile-rechts.jpg",
+    "sekunden": 51
+  },
+  "zwischenbund-links": {
+    "datei": "medien/zwischenbund-links.bin?v=42a9e9406c",
+    "bild": "medien/zwischenbund-links.jpg",
+    "sekunden": 55,
+    "geheim": true
+  },
+  "zwischenbund-rechts": {
+    "datei": "medien/zwischenbund-rechts.bin?v=37854f489b",
+    "bild": "medien/zwischenbund-rechts.jpg",
+    "sekunden": 55,
     "geheim": true
   }
 };

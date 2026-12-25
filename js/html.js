@@ -12,7 +12,7 @@ function setze(e, args) {
         else if (k === 'style' && typeof v === 'object') for (const [n, w] of Object.entries(v)) e.style.setProperty(n, w);
         else e.setAttribute(k, v === true ? '' : v);
       }
-    } else e.append(String(a).replace(/\b([EADGH])-Saite/g, '$1\u2011Saite'));      // „E-Saite“ nicht am Zeilenende trennen
+    } else e.append(String(a).replace(/\b([A-H])-(Saite|Dur|Moll)\b/g, '$1\u2011$2'));      // „E-Saite“ und „G-Dur“ nicht am Zeilenende trennen
   }
   return e;
 }

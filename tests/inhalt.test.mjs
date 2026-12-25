@@ -12,7 +12,7 @@ const ort = p => new URL(`../${p}`, import.meta.url);
 
 test('Zwölf Etappen, lückenlos', () => assert.deepEqual(ETAPPEN.flatMap(e => e.etappen), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]));
 test('Jede Lektion ist vollständig, 15 bis 20 Minuten, Film in beiden Spielrichtungen', () => {
-  assert.equal(LEKTIONEN.length, 30); assert.equal(new Set(LEKTIONEN.map(l => l.id)).size, 30);
+  assert.equal(LEKTIONEN.length, 35); assert.equal(new Set(LEKTIONEN.map(l => l.id)).size, 35);
   for (const l of LEKTIONEN) {
     for (const k of ['id', 'titel', 'kurz', 'ziel']) assert.ok(l[k], `${l.id} ${k}`);
     assert.ok(l.minuten >= 15 && l.minuten <= 20);
@@ -38,7 +38,7 @@ test('Riffs: Anschläge lückenlos, im Takt, passende Finger, Akkorde sind bekan
     const L = anschlaege(r.toene), G = griffe(L), D = klangdauer(L);
     for (const [i, { ab, dauer, toene }] of L.entries()) {
       assert.equal(ab, z, r.id); z += dauer;
-      assert.equal(new Set(toene.map(t => t[2])).size, toene.length); if (toene.length > 1) assert.ok(G[i] && (griffname(toene) || r.wechsel && ab % 1 === 0.5 && toene.length >= 3), `${r.id} ${ab}`);
+      assert.equal(new Set(toene.map(t => t[2])).size, toene.length); if (toene.length > 1) assert.ok(G[i] && (griffname(toene) && !G[i].los || r.wechsel && ab % 1 === 0.5 && toene.length >= 3), `${r.id} ${ab}`);
       assert.ok(D[i].every(d => d >= dauer && ab + d <= r.schlaege)); if (!r.wechsel) assert.ok(D[i].every(d => d === dauer), r.id);
       for (const [, d, s, b, f] of toene) assert.ok(d === dauer && s >= 0 && s < 6 && b >= 0 && b <= 9 && (b === 0) === (f === 0));
     }
@@ -47,13 +47,20 @@ test('Riffs: Anschläge lückenlos, im Takt, passende Finger, Akkorde sind bekan
   }
 });
 test('Griffe: Jeder Akkord besteht nur aus seinen Tönen und enthält sie alle, der tiefste ist der Grundton', () => {
-  const MIDI = [40, 45, 50, 55, 59, 64], TON = { C: 0, D: 2, E: 4, G: 7, A: 9, H: 11 }, STUFEN = n => /5$/.test(n) ? [0, 7] : /m$/.test(n) ? [0, 3, 7] : [0, 4, 7];
+  const MIDI = [40, 45, 50, 55, 59, 64], TON = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, H: 11 }, STUFEN = n => /5$/.test(n) ? [0, 7] : /m$/.test(n) ? [0, 3, 7] : [0, 4, 7];
   for (const [k, a] of Object.entries(AKKORDE)) {
-    const h = a.toene.map(([s, b]) => (MIDI[s] + b) % 12), g = TON[a.name[0]], da = [...new Set(h.map(x => (x - g + 12) % 12))].sort((p, q) => p - q);
+    const h = a.toene.map(([s, b]) => (MIDI[s] + b) % 12), g = TON[a.name[0]] + (a.name[1] === '#' ? 1 : 0), da = [...new Set(h.map(x => (x - g + 12) % 12))].sort((p, q) => p - q);
     assert.equal(h[0], g, k); assert.deepEqual(da, STUFEN(a.name), k); assert.equal(new Set(a.toene.filter(t => t[2]).map(t => t[2])).size, a.toene.filter(t => t[1]).length, `${k}: jeder Finger nur einmal`);
     assert.ok(a.toene.every((t, i) => !i || t[0] === a.toene[i - 1][0] + 1), k);
   }
   for (const l of LEKTIONEN) for (const g of l.griffe ?? []) assert.ok(AKKORDE[g], l.id);
+});
+test('Letzter Aufschlag vor einem neuen Griff: Die Hand lässt los, gemeinsame Finger bleiben liegen', () => {
+  const L = anschlaege(RIFFS.find(r => r.id === 'rueckenwind').toene), G = griffe(L), frei = L.flatMap((a, i) => a.ab % 4 === 3.5 ? [i] : []);
+  assert.equal(frei.length, 4);
+  for (const i of frei) { assert.ok(G[i].los && !G[i].name && !G[i - 1].los); assert.ok(L[i].toene.every(t => t[3] === 0)); }
+  for (const i of frei.slice(0, 2)) assert.deepEqual(G[i].toene.filter(t => t[1]), [[1, 2, 2]]);
+  assert.equal(G.filter(g => g?.los).length, 4);
 });
 test('Jedes Riff kommt im Lernweg vor', () => {
   for (const r of RIFFS) assert.ok(LEKTIONEN.some(l => l.spielen.riff === r.id), r.id);
@@ -61,7 +68,8 @@ test('Jedes Riff kommt im Lernweg vor', () => {
 // Wo wird was zum ersten Mal erklärt? Neue Techniken hier eintragen, sonst schlägt der Test an.
 const ERKLAERT = { greifen: '1-4', 'Finger 1': '1-5', 'Finger 3': '1-5', Achtel: '2-2', Saitenwechsel: '2-4', 'A-Saite': '2-4', 'Finger 2': '2-3', 'Finger 4': '2-3', rutschen: '3-1', punktiert: '3-2',
   Wechselschlag: '4-1', 'erster Bund': '4-2', Akkord: '4-3', Akkordwechsel: '4-4', 'Griff ohne leere Saite': '5-1', 'Griff verschieben': '5-2', 'Griff ab der A-Saite': '5-3', gedaempft: '5-4',
-  'Akkord im Wechselschlag': '6-1', 'E-Dur': '6-2', 'A-Dur': '6-3', 'D-Dur': '6-4' };
+  'Akkord im Wechselschlag': '6-1', 'E-Dur': '6-2', 'A-Dur': '6-3', 'D-Dur': '6-4',
+  'A-Moll': '7-1', 'G-Dur': '7-2', 'Wechsel im Schlagmuster': '7-3', 'Powerchord mit #': '7-4' };
 function verlangt(toene, wechsel) {
   const m = new Set(), L = anschlaege(toene), G = griffe(L);
   if (wechsel) m.add('Wechselschlag');
@@ -73,7 +81,8 @@ function verlangt(toene, wechsel) {
     if (dauer === 1.5) m.add('punktiert'); else if (dauer === 0.5 && v?.dauer !== 1.5) m.add('Achtel');
     if (einzeln) { if (s === 1) m.add('A-Saite'); else if (s > 1) m.add(`Saite ${s}`); } else {
       const [s0, b0] = G[i].toene[0], alt = G.slice(0, i).findLast(Boolean);
-      m.add('Akkord'); if (ab % 1) m.add('Akkord im Wechselschlag'); if (/^[A-H]$/.test(G[i].name)) m.add(`${G[i].name}-Dur`);
+      m.add('Akkord'); if (ab % 1) m.add('Akkord im Wechselschlag'); if (/^[A-H]$/.test(G[i].name)) m.add(`${G[i].name}-Dur`); if (G[i].name === 'Am') m.add('A-Moll'); if (/#/.test(G[i].name)) m.add('Powerchord mit #');
+      if (G[i].los) { m.add('Wechsel im Schlagmuster'); return; }
       if (b0) { m.add('Griff ohne leere Saite'); if (s0 === 1) m.add('Griff ab der A-Saite'); }
       if (alt && alt !== G[i]) m.add(b0 && alt.toene[0][1] ? 'Griff verschieben' : 'Akkordwechsel');
     }
@@ -132,7 +141,7 @@ test('Verschlüsselung: nur mit dem richtigen Schlüssel lesbar', async () => {
 });
 test('Filme mit Stimme liegen nur verschlüsselt im öffentlichen Teil', () => {
   for (const s of ['rechts', 'links']) {
-    for (const n of ['tabs', 'greifen', 'saitenwechsel', 'lage', 'ueben', 'wechselschlag', 'akkord', 'powerchord', 'griff5', 'saiteweiter', 'daempfen']) {
+    for (const n of ['tabs', 'greifen', 'saitenwechsel', 'lage', 'ueben', 'wechselschlag', 'akkord', 'powerchord', 'griff5', 'saiteweiter', 'daempfen', 'schlagmuster', 'edur', 'adur', 'ddur', 'amoll', 'gdur', 'ohnepause', 'zwischenbund']) {
       assert.ok(MEDIEN[`${n}-${s}`].geheim, n); assert.ok(!existsSync(ort(`medien/${n}-${s}.mp4`)), n);
       assert.ok(!readFileSync(ort(`medien/${n}-${s}.bin`)).subarray(0, 4000).includes('ftyp'), n);
     }

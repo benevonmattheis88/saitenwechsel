@@ -24,7 +24,7 @@ for s in (0, 1):
     k = np.linspace(-200, 200, 401); g = [sum(np.interp(n * frequenz(s) * 2 ** (c / 1200), f, F) for n in range(1, 5)) for c in k]
     assert abs(k[int(np.argmax(g))]) < 25, (NAMEN[s], k[int(np.argmax(g))])
 # Verzerrter Powerchord: Grundton und Quinte bilden zusammen einen tieferen gemeinsamen Ton, alle starken Anteile sind Vielfache davon
-for T in ([(0, 0), (1, 2), (2, 2)], [(1, 0), (2, 2), (3, 2)], [(0, 3), (1, 5)], [(1, 5), (2, 7)], [(0, 7), (1, 9)]):
+for T in ([(0, 0), (1, 2), (2, 2)], [(1, 0), (2, 2), (3, 2)], [(0, 3), (1, 5)], [(1, 5), (2, 7)], [(0, 7), (1, 9)], [(0, 2), (1, 4)], [(0, 4), (1, 6)], [(1, 4), (2, 6)]):
     x = akkordton(T, 2.0, True)[int(.2 * SR):int(1.4 * SR)]
     F, f = np.abs(np.fft.rfft(x * np.hanning(len(x)), 1 << 19)), np.fft.rfftfreq(1 << 19, 1 / SR)
     g = frequenz(*T[0]) / 2
@@ -34,7 +34,7 @@ print("Gedämpfte Töne und verzerrte Powerchords in Ordnung")
 
 # Offene Akkorde: Jede gegriffene Saite ist mit ihrem Grundton zu hören, ein Aufschlag klingt wie ein Abschlag mit denselben Saiten
 import rifffilm
-for k in ("Em", "E", "A", "D"):
+for k in ("Em", "E", "A", "D", "Am", "G"):
     T = [q[:2] for q in rifffilm.AKKORDE[k][1]]
     x = akkordton(T, 2.0)[int(.2 * SR):int(1.6 * SR)]
     F, f = np.abs(np.fft.rfft(x * np.hanning(len(x)), 1 << 19)), np.fft.rfftfreq(1 << 19, 1 / SR)
@@ -45,4 +45,9 @@ for k in ("Em", "E", "A", "D"):
 L = rifffilm.gruppen(rifffilm.RIFFS["scheinwerfer"]["toene"])
 assert [len(d) for d in (rifffilm.klang_je(L, i, 1) for i in range(3))] == [6, 6, 3] and rifffilm.griffname(rifffilm.voll(L)[2]) == "Em"
 assert [round(d, 2) for d in rifffilm.klang_je(L, 1, 1)] == [1.02, 1.02, 1.02, 0.52, 0.52, 0.52]
+# Wechsel im Schlagmuster: Beim letzten Aufschlag vor dem neuen Griff liegen nur noch die gemeinsamen Finger
+L = rifffilm.gruppen(rifffilm.RIFFS["rueckenwind"]["toene"]); V = rifffilm.voll(L)
+frei = [i for i, a in enumerate(L) if a[0] % 4 == 3.5]
+assert len(frei) == 4 and all({q[1] for q in L[i][2]} == {0} for i in frei)
+assert [rifffilm.gegriffen(V[i]) for i in frei][:2] == [{2: (1, 2)}] * 2 and all(len(rifffilm.gegriffen(V[i - 1])) >= 2 for i in frei)
 print("Offene Akkorde und Schlagmuster in Ordnung")

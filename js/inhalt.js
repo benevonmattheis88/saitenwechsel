@@ -825,7 +825,153 @@ export const ETAPPEN = [
       },
     ],
   },
-  { etappen: [7, 8], titel: 'Mehr Akkorde', ziel: '„About a Girl“ und „Sweater Weather“', inhalt: 'A-Moll, G und C, Akkorde flüssig wechseln' },
+  {
+    etappen: [7], titel: 'Mehr Akkorde', ziel: '„About a Girl“ mit Strophe und Refrain',
+    lektionen: [
+      {
+        id: '7-1', titel: 'A-Moll', minuten: 15, film: 'amoll',
+        kurz: 'Diesen Griff hast du schon in den Fingern: A-Moll ist wie E-Dur, nur eine Saite weiter.',
+        basis: [['6-2', 'E-Dur greifen'], ['4-4', 'Einen Griff eine Saite weiter setzen'], ['6-3', 'Erst ab der A-Saite anschlagen']],
+        neu: [
+          { titel: 'Von E zu Am', schritte: [
+            'Greif E-Dur.',
+            'Heb alle drei Finger ein kleines Stück ab und behalt die Form in der Luft.',
+            'Setz sie eine Saite weiter wieder auf: Zeigefinger auf die H-Saite im ersten Bund, Mittelfinger auf die D-Saite und Ringfinger auf die G-Saite, beide im zweiten.',
+            'Schlag ab der A-Saite an. Das ist A-Moll, kurz Am.'] },
+          { titel: 'Zwei Geschwister', schritte: [
+            'Tippe unten erst auf A und dann auf Am. Welcher Akkord klingt dunkler?',
+            'Nur ein Ton ist anders: Auf der H-Saite greifst du bei A den zweiten Bund und bei Am den ersten.'] },
+        ],
+        griffe: ['E', 'Am', 'A'],
+        spielen: { text: 'In „Mondlicht“ gehst du zwischen Am und E hin und her. Die Form deiner Hand bleibt immer gleich.', riff: 'mondlicht', eigenes: 'Fang „Mondlicht“ ganz leise an und werde bis zum Schluss immer lauter.' },
+        ziel: 'Alle fünf Saiten von A-Moll klingen klar.',
+        hilfe: [
+          ['Die dünne E-Saite ist dumpf.', 'Der Zeigefinger liegt zu flach und berührt sie. Stell ihn steiler auf, dicht an das Bundstäbchen.'],
+          ['Meine Finger verlieren in der Luft die Form.', 'Heb sie nur so weit ab, dass ein Blatt Papier darunter passt. Üb es erst ohne Anschlag.'],
+          ['Die tiefe E-Saite brummt mit.', 'Fang den Abschlag bei der A-Saite an. Rutscht dir das E ab und zu dazwischen, ist das nicht schlimm. Der Ton passt zu A-Moll.'],
+        ],
+        youtube: [
+          { id: '6NLQBDtTJbo', titel: 'Der Akkord A-Moll', kanal: 'Gitarren.Academy', dauer: '3 min' },
+          { id: 'NPPcCvZURgU', titel: 'A-Moll greifen, mit drei Tipps', kanal: 'Matthias Koop', dauer: '4 min' },
+        ],
+      },
+      {
+        id: '7-2', titel: 'G-Dur', minuten: 20, film: 'gdur',
+        kurz: 'Von E-Moll ist es nicht weit bis G-Dur, denn der Mittelfinger bleibt einfach liegen.',
+        basis: [['4-3', 'E-Moll greifen'], ['2-3', 'Den kleinen Finger einsetzen'], ['7-1', 'A-Moll greifen']],
+        neu: [
+          { titel: 'Ein Finger bleibt liegen', schritte: [
+            'Greif E-Moll. Der Mittelfinger liegt auf der A-Saite im zweiten Bund, und da bleibt er auch.',
+            'Setz den Ringfinger auf die tiefe E-Saite in den dritten Bund.',
+            'Der kleine Finger kommt auf die dünne E-Saite, auch in den dritten Bund. Das ist G-Dur, kurz G.',
+            'Hier darfst du alle sechs Saiten anschlagen.'] },
+          { titel: 'Hin und zurück', schritte: [
+            'Wechsle ohne Anschlag zwischen Em und G. Der Mittelfinger rührt sich dabei nicht.',
+            'Klappt das fünfmal, dann schlag nach jedem Wechsel einmal an.'] },
+        ],
+        griffe: ['Em', 'G', 'Am'],
+        spielen: { text: 'In „Leuchtturm“ kommen G, Em und Am vor. Jeder Akkord bekommt einen ganzen Takt.', riff: 'leuchtturm', eigenes: 'Vertausch die Reihenfolge der drei Akkorde und such dir aus, welcher den Schluss macht.' },
+        ziel: 'Ich wechsle viermal zwischen Em und G, und der Mittelfinger bleibt liegen.',
+        hilfe: [
+          ['Meine Hand ist zu klein für den Griff.', 'Lass den kleinen Finger erst einmal weg. Das klingt fast gleich. Nach ein paar Tagen nimmst du ihn dazu.'],
+          ['Die A-Saite oder die D-Saite ist dumpf.', 'Stell Ringfinger und Mittelfinger steiler auf. Dabei hilft es, das Handgelenk ein wenig nach vorn zu schieben.'],
+          ['Der kleine Finger drückt nicht fest genug.', 'Setz ihn auf die Fingerspitze und dicht an das Bundstäbchen. Dort braucht er am wenigsten Kraft.'],
+          ['Im Video liegen die Finger anders.', 'Für G gibt es mehrere Möglichkeiten. Bleib bei deiner, denn damit ist der Weg von und zu E-Moll am kürzesten.'],
+        ],
+        youtube: [
+          { id: 'hVUoKPQFR_g', titel: 'Der Akkord G-Dur', kanal: 'Gitarren.Academy', dauer: '4 min' },
+          { id: 'RGwiEhZqh20', titel: 'Von E-Moll zu G-Dur wechseln', kanal: 'Gitarren.Academy', dauer: '4 min' },
+        ],
+      },
+      {
+        id: '7-3', titel: 'Wechseln ohne Pause', minuten: 20, film: 'ohnepause',
+        kurz: 'Bisher durfte die Schlaghand beim Umgreifen warten. Heute schwingt sie einfach weiter.',
+        basis: [['6-1', 'Dein Schlagmuster'], ['7-2', 'Zwischen Em und G wechseln'], ['7-1', 'A-Moll greifen']],
+        neu: [
+          { titel: 'Beim letzten „und“ loslassen', schritte: [
+            'Spiel dein Schlagmuster mit Em und zähl „eins, zwei und, drei, vier und“.',
+            'Beim letzten „und“ hebt die Greifhand schon ab. Die Schlaghand streift dabei die leeren dünnen Saiten.',
+            'Auf „eins“ sitzt der neue Griff. So gewinnst du einen halben Schlag Zeit.'] },
+          { titel: 'Nur die eine Stelle', schritte: [
+            'Üb nur „vier und eins“: zehnmal von Em nach G, dann zehnmal zurück.',
+            'Kommt der Griff zu spät, schlag trotzdem weiter. Die Schlaghand macht den Takt, die Greifhand holt auf.'] },
+        ],
+        griffe: ['Em', 'G', 'Am'],
+        spielen: { text: 'In „Rückenwind“ wechselt der Akkord in jedem Takt, und dein Muster läuft durch. Fang ruhig bei Tempo 45 an.', riff: 'rueckenwind', eigenes: 'Nimm dein Schlagmuster mit zu „Leuchtturm“ und spiel die Akkorde von dort damit.' },
+        ziel: 'Ich spiele vier Takte mit Akkordwechsel, ohne dass meine Schlaghand stehen bleibt.',
+        hilfe: [
+          ['Meine Schlaghand bleibt beim Wechsel stehen.', 'Lass die Greifhand erst einmal weg. Spiel das Muster auf den leeren Saiten und sag bei jeder Eins den nächsten Akkord laut. Dann nimmst du die Griffe dazu.'],
+          ['Das „und“ mit den leeren Saiten klingt komisch.', 'Langsam hört man es deutlich, im Tempo kaum noch. Viele Gitarristen machen es genauso.'],
+          ['Von G zurück zu Em verhake ich mich.', 'Achte nur auf den Mittelfinger. Er bleibt liegen, und die anderen richten sich nach ihm.'],
+          ['Es ist alles zu viel auf einmal.', 'Spiel in jedem Takt nur den ersten Abschlag und lass die Hand danach ohne Ton weiterschwingen. Die anderen Schläge kommen nach und nach dazu.'],
+        ],
+        youtube: [
+          { id: 'HwbwyfwjirE', titel: 'Akkorde schnell wechseln, mit Übung', kanal: 'Gitarre lernen (werdemusiker.de)', dauer: '7 min' },
+          { id: 'hfs795MZpFM', titel: 'Acht Tipps für schnelle Wechsel', kanal: 'Fingerfux', dauer: '10 min' },
+        ],
+      },
+      {
+        id: '7-4', titel: 'Zwischen den Bünden', minuten: 20, film: 'zwischenbund',
+        kurz: 'Den Griff kennst du, und verschieben kannst du ihn auch. Heute landest du in zwei neuen Bünden.',
+        basis: [['5-2', 'Den Powerchord verschieben'], ['5-3', 'Eine Saite weiter und zurück']],
+        neu: [
+          { titel: 'Im vierten Bund', schritte: [
+            'Greif G5 im dritten Bund und rutsch einen Bund höher. Das ist G#5, gesprochen „Gis fünf“.',
+            'Das Zeichen # heißt: einen Bund höher als der Ton ohne Zeichen.',
+            'Setz den Griff eine Saite weiter, der Zeigefinger bleibt im vierten Bund. Das ist C#5, gesprochen „Cis fünf“.'] },
+          { titel: 'Im zweiten Bund', schritte: [
+            'Geh zurück zu G#5 und rutsch zwei Bünde in Richtung Sattel. Das ist F#5, gesprochen „Fis fünf“.',
+            'Hier sind die Bünde breiter. Stell den Daumen hinten an den Hals, dann reichen die Finger weiter.',
+            'Zieht es in der Hand, mach eine Pause und üb zuerst nur im vierten Bund.'] },
+        ],
+        griffe: ['G5', 'Gis5', 'Cis5', 'Fis5'],
+        spielen: { text: 'In „Zwischenstopp“ kommen alle drei neuen Akkorde vor. Fang mit Takt 1 und 2 an, dort bleibst du im vierten Bund.', riff: 'zwischenstopp', eigenes: 'Bau G5 oder A5 mit ein. Welche Reihenfolge klingt am gefährlichsten?' },
+        ziel: 'Ich spiele „Zwischenstopp“ einmal durch.',
+        hilfe: [
+          ['Im zweiten Bund reicht mein Ringfinger nicht weit genug.', 'Nimm stattdessen den kleinen Finger. Bei kleinen Händen ist das oft sogar besser.'],
+          ['Ich lande im falschen Bund.', 'Schau schon vor dem Rutschen dorthin, wo der Zeigefinger landen soll. Der Punkt auf dem Griffbrett zeigt dir den dritten Bund: Einer davor ist der zweite, einer dahinter der vierte.'],
+          ['In einem Tab steht Ab5 oder Gb5.', 'Das sind andere Namen für G#5 und F#5. Du greifst genau dasselbe.'],
+        ],
+        youtube: [
+          { id: 'bCFicjJY61Y', titel: 'Alles Wichtige über Powerchords', kanal: 'Guitar Master Plan', dauer: '8 min' },
+          { id: 'h6a4M2JCQ5k', titel: 'Powerchords aufbauen und verschieben', kanal: 'Gitarre spielen lernen online', dauer: '8 min' },
+        ],
+      },
+      {
+        id: '7-5', titel: 'About a Girl', minuten: 20, film: 'zweiteile', warm: '7-4',
+        kurz: 'Ein früher Song von Nirvana. Die Strophe spielst du mit offenen Akkorden, den Refrain mit Powerchords. Nimm dir dafür zwei Tage.',
+        basis: [['7-3', 'Em und G ohne Pause wechseln'], ['7-4', 'G#5, C#5 und F#5'], ['5-5', 'Powerchords in einem Song'], ['3-4', 'So gehst du an einen neuen Song heran']],
+        neu: [
+          { titel: 'Erster Tag: die Strophe', schritte: [
+            'Hör dir den Song zweimal an und klopf den Puls mit.',
+            'Für die Strophe brauchst du nur Em und G. Gib jedem Akkord zuerst einen ganzen Takt, wie in „Rückenwind“.',
+            'Im Song geht es doppelt so schnell hin und her: „eins, zwei und“ für den einen Akkord, „drei, vier und“ für den anderen. Das ist die Zugabe.'] },
+          { titel: 'Zweiter Tag: der Refrain', schritte: [
+            'Jetzt kommen die Powerchords. Du kennst sie alle. Schau dir im Video die Reihenfolge an und schreib sie dir auf.',
+            'Steht dort nur C# oder G#, nimmst du einfach deinen Powerchord C#5 oder G#5.',
+            'Üb zuerst die zwei schwersten Wechsel, so wie im Film.',
+            'Dann hängst du alles aneinander, mit einem Abschlag für jeden Akkord.'] },
+        ],
+        achtung: 'Zum Mitspielen brauchst du die Fassung vom Album, sie ist unten verlinkt. Bei der bekannten Unplugged-Fassung sind die Gitarren tiefer gestimmt als deine.',
+        griffe: ['Em', 'G', 'E5', 'A5', 'C5', 'Fis5', 'Gis5', 'Cis5'],
+        spielen: { text: 'Spiel die Strophe zum Schlagzeug, immer im Kreis. Fang bei 60 an. Der Refrain kommt dazu, wenn du beide Teile einzeln kannst.', trommel: 60, eigenes: 'Spiel die Strophe leise und den Refrain laut. So bekommt der Song richtig Wucht.' },
+        ziel: 'Ich spiele Strophe und Refrain je einmal durch, egal wie langsam.',
+        hilfe: [
+          ['Der Refrain geht mir zu schnell.', 'Bleib bei Tempo 60. Das Original ist mehr als doppelt so schnell, dahin musst du nicht.'],
+          ['Zwischen Strophe und Refrain komme ich raus.', 'Üb nur den letzten Akkord der Strophe und den ersten vom Refrain, immer hin und her. Eine kleine Pause dazwischen ist erlaubt.'],
+          ['Die Videos sind auf Englisch.', 'Du brauchst nur die Bilder. Halt das Video an, schau auf die Greifhand und vergleiche mit deinen Griffbildern hier.'],
+          ['Im Video werden andere Griffe gezeigt.', 'Manche spielen den Refrain mit großen Griffen über alle Saiten. Deine Powerchords sind die kurze Fassung davon und passen genauso.'],
+        ],
+        youtube: [
+          { id: '9FRCidANxPc', titel: '„About a Girl“ Schritt für Schritt', kanal: 'Andy Guitar', dauer: '7 min', sprache: 'en' },
+          { id: 'Vc8PkSiA9Ds', titel: '„About a Girl“ ausführlich erklärt', kanal: 'JustinGuitar Songs', dauer: '12 min', sprache: 'en' },
+          { id: 'R44ENb5G5j4', titel: 'Auf der E-Gitarre, mit Tab zum Mitlesen', kanal: 'Mr. Tabs', dauer: '3 min', sprache: 'en' },
+          { id: 'JIx2H-plXdU', titel: 'Zum Mitspielen: der Song vom Album', kanal: 'Nirvana - Topic', dauer: '3 min' },
+        ],
+      },
+    ],
+  },
+  { etappen: [8], titel: 'Akkorde im Fluss', ziel: '„Sweater Weather“ in einer leichten Fassung', inhalt: 'C-Dur, Wechsel zwischen G und C, Kapodaster' },
   { etappen: [9, 10], titel: 'Solo', ziel: 'Über Musik improvisieren', inhalt: 'Moll-Pentatonik, schneller Wechselschlag, Hammer-on' },
   { etappen: [11, 12], titel: 'Auftritt', ziel: 'Dein Lieblingssong vor Publikum', inhalt: 'Üben, verfeinern, vorspielen' },
 ];
@@ -856,7 +1002,7 @@ export const ELTERN = [
   ['So bleibt die Lust erhalten', [
     '15 bis 20 Minuten reichen. Lieber oft und kurz als selten und lang.',
     'Eine Etappe hat fünf Lektionen. Wer fast jeden Tag übt, braucht etwa eine Woche. Zwei oder drei Wochen sind genauso gut.',
-    'Etappe 5 mit den Powerchords und Etappe 6 mit den ersten vollen Akkorden sind anstrengender als alles davor. Rechnet dafür jeweils ruhig mit zwei bis drei Wochen.',
+    'Etappe 5 mit den Powerchords und die Etappen 6 und 7 mit den vollen Akkorden sind anstrengender als alles davor. Rechnet dafür jeweils ruhig mit zwei bis drei Wochen.',
     'Dein Kind entscheidet, wann geübt wird und welche Songs drankommen. Wer selbst bestimmt, bleibt eher dabei.',
     'Lob das Dranbleiben und nicht das Talent: „Das klang heute viel gleichmäßiger.“',
     'Pausentage gehören dazu. Die App zählt keine Serien und nichts geht verloren.',

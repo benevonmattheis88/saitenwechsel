@@ -15,7 +15,9 @@ async function pruefe(v) {
   return { ...v, titelJetzt: title, kanalJetzt: author_name, sek: Number(f(/"lengthSeconds":"(\d+)"/)), datum: f(/"publishDate":"([\d-]{10})/), jugendfrei: f(/"isFamilySafe":(true|false)/),
     status: f(/"playabilityStatus":\{"status":"(\w+)"/), aufrufe: Number(f(/"viewCount":"(\d+)"/)), text: (f(/"shortDescription":"((?:[^"\\]|\\.)*)"/) ?? '').replace(/\\n/g, ' ').slice(0, args.length ? 330 : 0) };
 }
-const erg = await Promise.all(liste.map(v => pruefe(v).catch(e => ({ ...v, fehler: String(e) }))));
+// Nur acht auf einmal, sonst brechen Verbindungen ab und gute Links sehen kaputt aus. Bei einem Abbruch noch ein Versuch.
+const erg = [];
+for (let i = 0; i < liste.length; i += 8) erg.push(...await Promise.all(liste.slice(i, i + 8).map(v => pruefe(v).catch(() => pruefe(v)).catch(e => ({ ...v, fehler: String(e) })))));
 let schlecht = 0;
 for (const e of erg) {
   const ok = !e.fehler && e.jugendfrei !== 'false' && (!e.titel || e.kanal === e.kanalJetzt);

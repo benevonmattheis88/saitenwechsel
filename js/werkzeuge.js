@@ -157,7 +157,7 @@ function band(k, wann, dauer) {
 }
 function toeneAb(toene, k, wann, dauer, verzerrt = false) { const L = anschlaege(toene), D = klangdauer(L); L.forEach((a, i) => { if (Math.floor(a.ab) === k) akkord(a.toene.map(q => q.slice(2, 4)), { wann: wann + (a.ab - k) * dauer, dauer: D[i].map(d => d * dauer + 0.02), gedaempft: a.gedaempft, verzerrt }); }); }
 // Griffbilder zum Antippen: ein Tipp spielt den Akkord
-export const griffbilder = ({ namen, seite, verzerrt = false }) => ({ ende() {}, bild: el('div.instrument.griffbilder', namen.map(n => { const a = AKKORDE[n]; return el('button', { 'aria-label': `${a.lang} anhören`, onclick: () => { allesAus(); akkord(a.toene, { dauer: 2.6, verzerrt }); } }, el('b', a.name), griffbild({ akkord: a, seite }), el('small', a.lang)); })) });
+export const griffbilder = ({ namen, seite, verzerrt = false }) => ({ ende() {}, bild: el('div.instrument.griffbilder', namen.map(n => { const a = AKKORDE[n]; return el('button', { 'aria-label': `${a.lang} anhören`, onclick: () => { allesAus(); akkord(a.toene, { dauer: 2.6, verzerrt: verzerrt && /5/.test(n) }); } }, el('b', a.name), griffbild({ akkord: a, seite }), el('small', a.lang)); })) });
 
 // ------------------------------------------------------------------ Riff-Spieler: Tab, Griffbrett, Schlagzeug
 export function riffspieler({ id, seite, mitGitarre = true, mitTrommel = true }) {
