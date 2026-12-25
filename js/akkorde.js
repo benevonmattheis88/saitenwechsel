@@ -21,10 +21,10 @@ export const AKKORDE = {
 const MUSTER = Object.values(AKKORDE).map(a => [a.toene.map(t => `${t[0]}-${t[1]}`).join(), a.name]);
 // Name des Griffs aus gleichzeitig klingenden Tönen (wie in riffs.js), '' bei Einzeltönen
 export const griffname = toene => MUSTER.find(m => m[0] === toene.map(t => `${t[2]}-${t[3]}`).join())?.[1] ?? '';
-// Töne, die zusammen angeschlagen werden, zu einem Anschlag zusammenfassen: [{ ab, dauer, toene, gedaempft }]
+// Töne, die zusammen angeschlagen werden, zu einem Anschlag zusammenfassen: [{ ab, dauer, toene, gedaempft, hammer }]
 export function anschlaege(toene) {
   const L = [];
-  for (const t of toene) { const a = L.at(-1); if (a && a.ab === t[0]) a.toene.push(t); else L.push({ ab: t[0], dauer: t[1], toene: [t], gedaempft: Boolean(t[5]) }); }
+  for (const t of toene) { const a = L.at(-1); if (a && a.ab === t[0]) a.toene.push(t); else L.push({ ab: t[0], dauer: t[1], toene: [t], gedaempft: t[5] === 1, hammer: t[5] === 2 }); }
   return L;
 }
 // Der Griff hinter jedem Anschlag, null bei Einzeltönen. Ein Aufschlag trifft nur die dünnen Saiten, die Hand hält aber weiter den ganzen Griff.

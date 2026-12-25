@@ -15,7 +15,8 @@ const FILME = { teile: { bild: 8.2 }, stimmen: { bild: 17.5 }, anschlag: { bild:
   schlagmuster: { bild: 45.0, geheim: true }, edur: { bild: 21.0, geheim: true }, adur: { bild: 25.7, geheim: true }, ddur: { bild: 16.6, geheim: true }, dreiakkorde: { bild: 4.6 },
   amoll: { bild: 14.0, geheim: true }, gdur: { bild: 22.0, geheim: true }, ohnepause: { bild: 23.9, geheim: true }, zwischenbund: { bild: 17.0, geheim: true }, zweiteile: { bild: 26.0 },
   cdur: { bild: 17.6, geheim: true }, gnachc: { bild: 15.8, geheim: true }, tonfuerton: { bild: 9.55, geheim: true }, kapodaster: { bild: 24.4, geheim: true }, leiselaut: { bild: 33.6 },
-  hohesaiten: { bild: 26.0, geheim: true }, frageantwort: { bild: 18.2, geheim: true }, fuenftoene: { bild: 29.0, geheim: true }, nachhause: { bild: 50.5, geheim: true }, erstessolo: { bild: 12.5 } };
+  hohesaiten: { bild: 26.0, geheim: true }, frageantwort: { bild: 18.2, geheim: true }, fuenftoene: { bild: 29.0, geheim: true }, nachhause: { bild: 50.5, geheim: true }, erstessolo: { bild: 12.5 },
+  tiefesaiten: { bild: 23.0, geheim: true }, ganzeleiter: { bild: 18.0 }, hammeron: { bild: 16.0, geheim: true }, eineidee: { bild: 31.0, geheim: true }, grossessolo: { bild: 20.0, geheim: true } };
 const hash = p => createHash('sha256').update(readFileSync(p)).digest('hex').slice(0, 10);
 
 // Der Schlüssel liegt nur auf diesem Mac (geheim/ steht in .gitignore)

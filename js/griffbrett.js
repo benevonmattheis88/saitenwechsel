@@ -39,6 +39,7 @@ export function griffbrett({ seite, buende = 5, beiTipp } = {}) {
       const schraeg = p => { const L = punkte.filter(q => q.b && q.b === p.b && q.zeichen && !q.blass === !p.blass); return L.length === 3 ? 8 * (L.filter(q => q.s > p.s).length) : 0; };
       ebene.replaceChildren(...punkte.map(p => {
         const { s, b, zeichen, blass, farbe, ziel, an } = p, x = X(fingerX(b, buende) - schraeg(p)), y = saiteY(s), f = farbe ?? FARBEN[s];
+        if (ziel && b) return svg('g', { opacity: blass ? 0.55 : 1 }, svg('circle.zielring', { cx: x, cy: y, r: 13, fill: 'var(--buehne)', stroke: 'var(--hell)', 'stroke-width': 2.6 }), svg('circle', { cx: x, cy: y, r: 10, fill: f }), zeichen ? svg('text.finger', { x, y: y + 5 }, zeichen) : null);
         if (ziel) return svg('g', { opacity: blass ? 0.55 : 1 }, svg('circle.zielring', { cx: x, cy: y, r: 12, fill: 'var(--buehne)', stroke: 'var(--hell)', 'stroke-width': 2.6 }), svg('circle', { cx: x, cy: y, r: 6.8, fill: f }));
         return b === 0 ? svg('circle', { cx: x, cy: y, r: 8.5, fill: an ? f : 'var(--buehne)', stroke: f, 'stroke-width': 3.5, opacity: blass ? 0.35 : 1 })
           : svg('g', { opacity: blass ? 0.35 : 1 }, svg('circle', { cx: x, cy: y, r: 12.5, fill: f, stroke: 'var(--buehne)', 'stroke-width': 2.5 }), zeichen ? svg('text.finger', { x, y: y + 5 }, zeichen) : null);
@@ -62,14 +63,15 @@ export function griffbild({ akkord, seite }) {
     [0, 1, 2, 3].map(n => svg('text.bundzahl', { x: X0 + DX * 5 + 22, y: y(n + 0.5) + 5 }, ab + n)));
 }
 
-// Zeichen über dem Tab, wie in echten Tabs: Abschlag, Aufschlag, Name des Griffs, P.M. für abgedämpft
+// Zeichen über dem Tab, wie in echten Tabs: Abschlag, Aufschlag, Name des Griffs, P.M. für abgedämpft, h für Hammer-on
 const HOCH = 22;
 function kopfzeile(gruppen, x, wechsel, unter) {
   const g = [];
   let name = '', pm = null;
   for (const a of gruppen) {
     const X = x(a.ab % 8), n = a.griff?.name ?? '';
-    if (wechsel) g.push(svg('path.schlag', { d: a.ab % 1 ? `M${X - 5} ${6 + unter}l5 11l5-11` : `M${X - 5} ${17 + unter}v-10h10v10`, 'stroke-width': 2.4 }));
+    if (a.hammer) g.push(svg('text.griffname', { x: X, y: 17 + unter }, 'h'));
+    else if (wechsel) g.push(svg('path.schlag', { d: a.ab % 1 ? `M${X - 5} ${6 + unter}l5 11l5-11` : `M${X - 5} ${17 + unter}v-10h10v10`, 'stroke-width': 2.4 }));
     if (n && n !== name) g.push(svg('text.griffname', { x: X, y: 17 }, n));
     if (a.gedaempft) { pm ??= X; g.pm = X; }
     name = n;
@@ -81,7 +83,7 @@ function kopfzeile(gruppen, x, wechsel, unter) {
 // Tab mit zwei Takten je Zeile. toene wie in riffs.js
 export function tab({ toene, schlaege, halten, wechsel = false, zaehler = true, beschreibung = 'Tab' }) {
   const L = anschlaege(toene), G = griffe(L, halten), gruppen = L.map((a, i) => ({ ...a, griff: G[i] })), mehrere = G.some(Boolean), unter = wechsel && mehrere ? HOCH : 0;   // Namen über den Schlagzeichen
-  const oben = unter + (wechsel || mehrere || gruppen.some(a => a.gedaempft) ? HOCH : 0);
+  const oben = unter + (wechsel || mehrere || gruppen.some(a => a.gedaempft || a.hammer) ? HOCH : 0);
   const D = 15, Y0 = 14 + oben, zeilen = [], marken = [], laeufer = [], halb = toene.some(t => t[0] % 1), gross = mehrere ? 7.6 : halb ? 8.8 : 9.5;
   const y = s => Y0 + (5 - s) * D;
   for (let z = 0; z * 8 < schlaege; z++) {
@@ -91,6 +93,8 @@ export function tab({ toene, schlaege, halten, wechsel = false, zaehler = true, 
     zeilen.push(svg('svg.tab', { viewBox: `0 0 ${B} ${(zaehler ? 114 : 98) + oben}`, role: 'img', 'aria-label': `${beschreibung}, Takt ${z * 2 + 1} und ${z * 2 + 2}` },
       NAMEN.map((n, s) => [svg('line', { x1: 24, x2: B - 6, y1: y(s), y2: y(s), stroke: 'var(--linie)', 'stroke-width': 1.6 }), svg('text.saitenname.klein', { x: 11, y: y(s) + 4.5, fill: FARBEN[s] }, n)]),
       n > 4 ? svg('line', { x1: x(halb ? 3.75 : 3.5), x2: x(halb ? 3.75 : 3.5), y1: y(5), y2: y(0), stroke: 'var(--linie)', 'stroke-width': 2 }) : null, svg('line', { x1: B - 6, x2: B - 6, y1: y(5), y2: y(0), stroke: 'var(--linie)', 'stroke-width': 2 }), oben ? kopfzeile(gruppen.filter(a => Math.floor(a.ab / 8) === z), x, wechsel, unter) : null, lauf,
+      // Bogen vom angeschlagenen Ton zum Hammer-on
+      gruppen.map((a, i) => { if (!a.hammer || Math.floor(a.ab / 8) !== z) return null; const u = x(gruppen[i - 1].ab % 8), v = x(a.ab % 8), h = y(a.toene[0][2]) - gross; return svg('path.schlag', { d: `M${u} ${h}Q${(u + v) / 2} ${h - 9} ${v} ${h}`, 'stroke-width': 2 }); }),
       toene.filter(t => Math.floor(t[0] / 8) === z).map(t => {
         const g = svg('g.zahl', { style: { '--f': FARBEN[t[2]] } }, svg('circle', { cx: x(t[0] % 8), cy: y(t[2]), r: gross }), svg('text', { x: x(t[0] % 8), y: y(t[2]) + 5.5 }, t[3]));
         marken.push({ t, g });

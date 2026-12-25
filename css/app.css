@@ -135,6 +135,9 @@ input[type=range] { width: 100%; height: 30px; accent-color: var(--lack); }
 .kreis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; } .kreis span { display: flex; justify-content: center; align-items: center; gap: 5px; min-height: 48px; border-radius: 10px; background: #252b37; font-size: 21px; } .kreis b { font-weight: 800; } .kreis .an { background: var(--hell); color: var(--buehne); }
 .solo .rat { min-height: 48px; } .zweites { margin-top: 26px; } .zielring { transform-box: fill-box; transform-origin: center; } .ruft .zielring { animation: rufen .5s ease-in-out infinite alternate; } @keyframes rufen { to { transform: scale(1.32); } }
 
+.wahl.eng button { padding: 0 3px; font-size: 14px; letter-spacing: -0.01em; }
+.instrument details { border-color: #333a48; } .karten ul { padding-bottom: 12px; } .karten li { padding: 5px 0; font-size: 15px; line-height: 1.45; color: var(--hellleise); } .karten li b { color: var(--hell); }
+
 /* Filme */
 .film { position: relative; margin: 12px -16px 6px; background: var(--buehne); aspect-ratio: 4 / 5; overflow: hidden; } .film img, .film video { display: block; width: 100%; height: 100%; object-fit: contain; }
 .filmstart { position: absolute; inset: 0; width: 100%; display: grid; place-content: center; justify-items: center; gap: 12px; color: #fff; background: rgb(23 26 33 / .42); } .filmstart .knopf { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: var(--rot); } .filmstart .laenge { font-weight: 650; padding: 3px 12px; border-radius: 14px; background: var(--buehne); }

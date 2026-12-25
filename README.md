@@ -1,6 +1,6 @@
 # Saitenwechsel
 
-Eine Web-App zum E-Gitarrelernen für Anfängerinnen und Anfänger, auf Deutsch und ohne Vorkenntnisse. Zwölf Etappen, 15 bis 20 Minuten am Tag. Eine Etappe dauert etwa eine Woche oder so lange, wie es eben braucht. Fertig sind bisher die Etappen 1 bis 9.
+Eine Web-App zum E-Gitarrelernen für Anfängerinnen und Anfänger, auf Deutsch und ohne Vorkenntnisse. Zwölf Etappen, 15 bis 20 Minuten am Tag. Eine Etappe dauert etwa eine Woche oder so lange, wie es eben braucht. Fertig sind bisher die Etappen 1 bis 10.
 
 - kurze Filme, Übungen und ein kleines Ziel je Lektion
 - Griffbrett, Tabs, Schlagzeug zum Mitspielen, Metronom, Stimmgerät und Referenztöne

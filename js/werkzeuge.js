@@ -1,4 +1,4 @@
-// Metronom, Stimmhilfe, Riff-Spieler, Riff-Mischung, Hör-Echo, Tab-Quiz, Tonbild, Begleitband und „Frage und Antwort“. Jedes Werkzeug ist { bild, ende } und räumt mit ende() auf.
+// Metronom, Stimmhilfe, Riff-Spieler, Riff-Mischung, Hör-Echo, Tab-Quiz, Tonbild, Begleitband, „Frage und Antwort“ und „Eine Idee, viele Gesichter“. Jedes Werkzeug ist { bild, ende } und räumt mit ende() auf.
 import { el, zeichen } from './html.js';
 import { stand, merke } from './speicher.js';
 import { NAMEN, LANG, FARBEN, frequenz } from './saiten.js';
@@ -9,7 +9,7 @@ import { AKKORDE, anschlaege, griffe, klangdauer } from './akkorde.js';
 import { RIFFS } from './riffs.js';
 import { ECHOS, echoAufgabe } from './echo.js';
 import { hoereAb, vergleiche, rueckmeldung } from './nachhoeren.js';
-import { TOENE, VIER, ZUHAUSE, KREIS, mischeFragen } from './solo.js';
+import { TOENE, VIER, ALLE, HEIM, KREIS, KREIS2, BAUPLAN, IDEEN, KARTEN, tiefer, mischeFragen } from './solo.js';
 
 // Nur ein Werkzeug macht gleichzeitig Musik
 let laufend = null;
@@ -160,10 +160,10 @@ function band(k, wann, dauer) {
   if (k % 2 === 0) trommle('kick', wann, 0.75); else trommle('snare', wann, 0.5);
   trommle('hihat', wann, 0.22); trommle('hihat', wann + dauer / 2, 0.14);
 }
-function toeneAb(toene, k, wann, dauer, { verzerrt = false, halten, kapo = false } = {}) { const L = anschlaege(toene), D = klangdauer(L, halten); L.forEach((a, i) => { if (Math.floor(a.ab) === k) akkord(a.toene.map(q => [q[2], q[3] + hoch(kapo)]), { wann: wann + (a.ab - k) * dauer, dauer: D[i].map(d => d * dauer + 0.02), gedaempft: a.gedaempft, verzerrt }); }); }
+function toeneAb(toene, k, wann, dauer, { verzerrt = false, halten, kapo = false } = {}) { const L = anschlaege(toene), D = klangdauer(L, halten); L.forEach((a, i) => { if (Math.floor(a.ab) === k) akkord(a.toene.map(q => [q[2], q[3] + hoch(kapo)]), { wann: wann + (a.ab - k) * dauer, dauer: D[i].map(d => d * dauer + 0.02), gedaempft: a.gedaempft, hammer: a.hammer, verzerrt }); }); }
 // Die Band spielt einen Akkord, leise und nur auf den vier tiefsten Saiten des Griffs. So bleibt oben Platz für die Melodie.
-const begleite = (name, wann, dauer) => akkord(AKKORDE[name].toene.slice(0, 4), { wann, dauer, pegel: 0.42 });
-const bandakkord = (riff, k, wann, dauer) => { if (riff.begleitung && k % 2 === 0) begleite(riff.begleitung.findLast(b => b[0] <= k)[1], wann, 2 * dauer); };
+const begleite = (name, wann, dauer, kapo) => akkord(AKKORDE[name].toene.slice(0, 4).map(([s, b]) => [s, b + hoch(kapo)]), { wann, dauer, pegel: 0.42 });
+const bandakkord = (riff, k, wann, dauer, kapo) => { if (riff.begleitung && k % 2 === 0) begleite(riff.begleitung.findLast(b => b[0] <= k)[1], wann, 2 * dauer, kapo); };
 // Griffbilder zum Antippen: ein Tipp spielt den Akkord
 export const griffbilder = ({ namen, seite, verzerrt = false, kapo }) => ({ ende() {}, bild: el('div.instrument.griffbilder', namen.map(n => { const a = AKKORDE[n]; return el('button', { 'aria-label': `${a.lang} anhören`, onclick: () => { allesAus(); akkord(a.toene.map(([s, b]) => [s, b + hoch(kapo)]), { dauer: 2.6, verzerrt: verzerrt && /5/.test(n) }); } }, el('b', a.name), griffbild({ akkord: a, seite }), el('small', a.lang)); }), kapo == null ? null : kapoSchalter(kapo, v => { kapo = v; })) });
 
@@ -172,6 +172,10 @@ export function riffspieler({ id, seite, mitGitarre = true, mitTrommel = true, k
   const riff = RIFFS.find(r => r.id === id), merk = `riff-${id}`, bild = notenbild(riff, seite), n = riff.schlaege;
   let von = 0, bis = n, mitBand = true;
   const zahl = el('div.vorzaehlen', { 'aria-hidden': 'true' });
+  // Lange Stücke zeigen nur zwei Zeilen: die, die gerade läuft, und darunter die nächste
+  const lang = n > 32;
+  let oben = -1;
+  function zeigeZeilen(z) { if (!lang || z === oben) return; oben = z; const a = von / 8, m = (bis - von) / 8, unten = a + (z - a + 1) % m; bild.tab.forEach((t, i) => { t.style.display = i === z || i === unten ? '' : 'none'; t.style.order = i === z ? 0 : 1; }); }
   const stelle = n => n < 4 ? null : von + (n - 4) % (bis - von);
   const takt = new Taktgeber({
     tempo: stand.tempo[merk] ?? riff.tempo,
@@ -179,22 +183,24 @@ export function riffspieler({ id, seite, mitGitarre = true, mitTrommel = true, k
       const k = stelle(n);
       if (k == null) return klicke(n === 0, wann, 0.5);
       if (mitTrommel) band(k, wann, dauer); else klicke(k % 4 === 0, wann, 0.45);
-      if (mitBand) bandakkord(riff, k, wann, dauer);
+      if (mitBand) bandakkord(riff, k, wann, dauer, kapo);
       if (mitGitarre) toeneAb(riff.toene, k, wann, dauer, { ...riff, kapo });
     },
     beiBild(n, q) {
       const k = stelle(n);
       zahl.textContent = k == null ? n + 1 : '';
       zahl.classList.toggle('da', k == null);
+      zeigeZeilen((k ?? von) >> 3);
       bild.zeige(k == null ? null : k + q, von, bis);
     },
   });
-  const aus = () => { takt.stop(); s.zeige(false); bild.zeige(null); zahl.classList.remove('da'); if (laufend === aus) laufend = null; };
+  const aus = () => { takt.stop(); s.zeige(false); bild.zeige(null); zeigeZeilen(von >> 3); zahl.classList.remove('da'); if (laufend === aus) laufend = null; };
   const an = () => { nurIch(aus); takt.start(); s.zeige(true); };
   const s = startknopf(an, aus), neu = () => { if (takt.laeuft) { takt.stop(); bild.zeige(null); takt.start(); } };
   const r = regler({ name: 'Tempo', wert: takt.tempo, min: 40, max: 130, beiWert: v => { takt.tempo = v; merke({ tempo: { ...stand.tempo, [merk]: v } }); } });
-  const teile = el('div.wahl', { role: 'group', 'aria-label': 'Welche Takte?' }, [[`Takt 1–${n / 8}`, 0, n / 2], [`Takt ${n / 8 + 1}–${n / 4}`, n / 2, n], ['Alles', 0, n]].map(([name, a, b]) => el('button', { 'aria-pressed': b - a === n, onclick: e => { von = a; bis = b; for (const k of teile.children) k.setAttribute('aria-pressed', k === e.currentTarget); if (n > 16) bild.tab.forEach((z, i) => { z.style.display = i * 8 >= a && i * 8 < b ? '' : 'none'; }); neu(); } }, name)));
-  bild.kapo(kapo);
+  const stuecke = riff.teile ? [...riff.teile.map((t, i) => [t, 16 * i, 16 * i + 16]), ['Alles', 0, n]] : [[`Takt 1–${n / 8}`, 0, n / 2], [`Takt ${n / 8 + 1}–${n / 4}`, n / 2, n], ['Alles', 0, n]];
+  const teile = el('div.wahl', { class: `wahl${riff.teile ? ' eng' : ''}`, role: 'group', 'aria-label': 'Welche Takte?' }, stuecke.map(([name, a, b]) => el('button', { 'aria-pressed': b - a === n, onclick: e => { von = a; bis = b; for (const k of teile.children) k.setAttribute('aria-pressed', k === e.currentTarget); if (lang) { oben = -1; zeigeZeilen(a / 8); } else if (n > 16) bild.tab.forEach((z, i) => { z.style.display = i * 8 >= a && i * 8 < b ? '' : 'none'; }); neu(); } }, name)));
+  bild.kapo(kapo); zeigeZeilen(0);
   return { bild: el('div.instrument.riff', el('div.tabs', bild.tab, zahl), bild.griff, r.bild, s.k, bild.griff ? teile : null, el('div.schalterzeile', kapo == null ? null : kapoSchalter(kapo, v => { kapo = v; bild.kapo(v); }), schalter('Schlagzeug', mitTrommel, v => { mitTrommel = v; }), riff.begleitung ? schalter('Akkorde von der Band', mitBand, v => { mitBand = v; }) : null, schalter('Gitarre aus dem Handy', mitGitarre, v => { mitGitarre = v; }))), ende: aus };
 }
 
@@ -370,49 +376,57 @@ export function quiz({ seite, noetig = 5, beiFertig }) {
 }
 
 // ------------------------------------------------------------------ Tonbild: alle erlaubten Töne auf einmal, antippen spielt sie
-export function tonbild({ seite, toene = TOENE, mitZiel = false }) {
-  const g = griffbrett({ seite, beiTipp: (s, b) => { if (!toene.some(t => t[0] === s && t[1] === b)) return; gitarre(s, b, { pegel: 0.6 }); zeige([s, b]); clearTimeout(uhr); uhr = setTimeout(zeige, 700); } });
+export function tonbild({ seite, toene = TOENE, mitZiel = false, kapo = false }) {
+  const g = griffbrett({ seite, beiTipp: (s, b) => { if (!toene.some(t => t[0] === s && t[1] === b)) return; gitarre(s, b + hoch(kapo), { pegel: 0.6 }); zeige([s, b]); clearTimeout(uhr); uhr = setTimeout(zeige, 700); } });
   let uhr = 0;
-  // an: [Saite, Bund] klingt gerade, dann treten die anderen Töne zurück
-  function zeige(an) {
-    g.zeige(toene.map(([s, b, f]) => { const ja = an && an[0] === s && an[1] === b; return { s, b, zeichen: f || '', blass: Boolean(an) && !ja, an: ja, ziel: mitZiel && s === ZUHAUSE[0] && b === ZUHAUSE[1] }; }));
+  // an: [Saite, Bund] klingt gerade, dann treten die anderen Töne zurück. nur: [[Saite, Bund], …] hebt ein paar Töne als Tipp hervor
+  function zeige(an, nur) {
+    g.zeige(toene.map(([s, b, f]) => { const ja = an && an[0] === s && an[1] === b; return { s, b, zeichen: f || '', blass: an ? !ja : Boolean(nur) && !nur.some(q => q[0] === s && q[1] === b), an: ja, ziel: mitZiel && HEIM.some(q => q[0] === s && q[1] === b) }; }));
     if (an) g.schwinge(an[0]);
   }
-  zeige();
-  return { bild: g.bild, zeige, leuchte: ja => g.bild.classList.toggle('ruft', ja), ende() { clearTimeout(uhr); } };
+  zeige(); g.kapo(kapo);
+  return { bild: g.bild, zeige, kapo(v) { kapo = v; g.kapo(v); }, leuchte: ja => g.bild.classList.toggle('ruft', ja), ende() { clearTimeout(uhr); } };
 }
 export const tonkarte = o => { const t = tonbild(o); return { ende: t.ende, bild: el('div.instrument', t.bild, el('p.echotext', 'Tippe auf einen Ton, um ihn zu hören.')) }; };
 
 // ------------------------------------------------------------------ Begleitband: vier Akkorde im Kreis, dazu spielst du deine Töne
-export function begleitband({ seite }) {
-  const n = KREIS.length * 4, karte = tonbild({ seite, mitZiel: true });
-  let mitAkkorden = true;
-  const kreis = el('div.kreis', { 'aria-hidden': 'true' }, KREIS.map((k, i) => el('span', el('b', AKKORDE[k].name), i ? null : zeichen('haus', 18)))), punkte = el('div.schlagpunkte', { 'aria-hidden': 'true' }, [1, 2, 3, 4].map(i => el('span.schlagpunkt', i)));
-  const gross = el('div.erkannt'), rat = el('p.rat', { 'aria-live': 'polite' });
+// weit: alle sechs Saiten, zweiter Kreis und Bauplan (ab Etappe 10). plan: Der Bauplan ist gleich eingeschaltet. kapo: undefined = noch unbekannt
+export function begleitband({ seite, weit = false, plan = false, kapo }) {
+  let kreisname = KREIS, mitAkkorden = true;
+  const n = KREIS.length * 4, karte = tonbild({ seite, toene: weit ? ALLE : TOENE, mitZiel: true, kapo });
+  const kreis = el('div.kreis', { 'aria-hidden': 'true' }), punkte = el('div.schlagpunkte', { 'aria-hidden': 'true' }, [1, 2, 3, 4].map(i => el('span.schlagpunkt', i)));
+  const zeigeKreis = () => kreis.replaceChildren(...kreisname.map((k, i) => el('span', el('b', AKKORDE[k].name), i ? null : zeichen('haus', 18))));
+  const gross = el('div.erkannt'), rat = el('p.rat', { 'aria-live': 'polite' }), runden = el('div.quizpunkte');
   let letzte = '';
   const sage = (a, b) => { if (a + b === letzte) return; letzte = a + b; gross.textContent = a; rat.textContent = b; };
-  const bereit = () => { sage('Bist du bereit?', 'Alle fünf Töne passen. Der helle Ring zeigt dein Zuhause.'); };
+  const zeigeRunden = r => runden.replaceChildren(...(plan ? [...BAUPLAN.map((_, i) => el('span', { class: i < r ? 'voll' : '' })), el('span.sr', `${r} von ${BAUPLAN.length} Teilen gespielt`)] : []));
+  const bereit = () => { zeigeRunden(0); if (plan) sage('16 Takte, vier Teile', BAUPLAN.map(b => b[0].replace('Deine ', '')).join(', ') + '. Danach hört die Band auf.'); else sage('Bist du bereit?', weit ? 'Alle Töne passen. Die hellen Ringe zeigen dein Zuhause.' : 'Alle fünf Töne passen. Der helle Ring zeigt dein Zuhause.'); };
   const takt = new Taktgeber({
     tempo: stand.tempo.band ?? 70,
     beiSchlag(m, wann, dauer) {
       if (m < 4) return klicke(m === 0, wann, 0.5);
-      const k = (m - 4) % n;
+      const j = m - 4, k = j % n;
+      if (plan && j >= n * BAUPLAN.length) { if (j === n * BAUPLAN.length) { trommle('kick', wann, 0.75); if (mitAkkorden) begleite(kreisname[0], wann, 4 * dauer, kapo); } return; }
       band(k, wann, dauer);
-      if (mitAkkorden && k % 2 === 0) begleite(KREIS[k >> 2], wann, 2 * dauer);
+      if (mitAkkorden && k % 2 === 0) begleite(kreisname[k >> 2], wann, 2 * dauer, kapo);
     },
     beiBild(m) {
-      const k = m < 4 ? -1 : (m - 4) % n, heim = k >= 0 && k < 2, gleich = k >= n - 4;
+      const j = m - 4, k = j < 0 ? -1 : j % n, r = Math.floor(j / n), ende = plan && r >= BAUPLAN.length, letzteRunde = !plan || r === BAUPLAN.length - 1, heim = plan ? ende : k >= 0 && k < 2, gleich = k >= n - 4 && letzteRunde;
+      if (ende && j >= n * BAUPLAN.length + 4) { aus(); zeigeRunden(BAUPLAN.length); return sage('16 Takte geschafft!', 'Das war ein ganzes Solo. Spiel es noch einmal oder nimm dich dabei auf.'); }
       [...punkte.children].forEach((p, i) => p.classList.toggle('an', i === m % 4));
       [...kreis.children].forEach((p, i) => p.classList.toggle('an', k >= 0 && i === k >> 2));
       wurzel.classList.toggle('du', heim); karte.leuchte(heim || gleich);
-      if (k < 0) sage('Gleich geht es los', 'Hör beim ersten Mal nur zu.'); else if (heim) sage('Zu Hause: E', 'Lass den Ton klingen.'); else if (gleich) sage('Gleich nach Hause …', 'Auf die nächste Eins kommt dein leeres E.'); else sage('Dein Solo', 'Such dir Töne aus. Pausen gehören dazu.');
+      if (plan && k >= 0 && runden.dataset.r !== String(r)) { runden.dataset.r = r; zeigeRunden(Math.min(r, BAUPLAN.length)); }
+      if (k < 0) sage('Gleich geht es los', plan ? `Zuerst: ${BAUPLAN[0][0]}` : 'Hör beim ersten Mal nur zu.'); else if (heim) sage('Zu Hause: E', 'Lass den Ton klingen.'); else if (gleich) sage('Gleich nach Hause …', weit ? 'Auf die nächste Eins kommt ein E.' : 'Auf die nächste Eins kommt dein leeres E.'); else if (plan) sage(...(k >= n - 4 ? [BAUPLAN[r][0], `Gleich kommt: ${BAUPLAN[r + 1][0]}`] : BAUPLAN[r])); else sage('Dein Solo', 'Such dir Töne aus. Pausen gehören dazu.');
     },
   });
-  const aus = () => { takt.stop(); s.zeige(false); wurzel.classList.remove('du'); karte.leuchte(false); for (const p of [...punkte.children, ...kreis.children]) p.classList.remove('an'); bereit(); if (laufend === aus) laufend = null; };
-  const s = startknopf(() => { nurIch(aus); takt.start(); s.zeige(true); }, aus);
+  const aus = () => { takt.stop(); s.zeige(false); wurzel.classList.remove('du'); karte.leuchte(false); delete runden.dataset.r; for (const p of [...punkte.children, ...kreis.children]) p.classList.remove('an'); bereit(); if (laufend === aus) laufend = null; };
+  const s = startknopf(() => { nurIch(aus); bereit(); takt.start(); s.zeige(true); }, aus);
   const r = regler({ name: 'Tempo', wert: takt.tempo, min: 40, max: 130, beiWert: v => { takt.tempo = v; merke({ tempo: { ...stand.tempo, band: v } }); } });
-  const wurzel = el('div.instrument.echo.solo', kreis, punkte, gross, rat, karte.bild, r.bild, s.k, schalter('Akkorde', mitAkkorden, v => { mitAkkorden = v; }));
-  bereit();
+  const wahl = weit ? el('div.wahl', { role: 'group', 'aria-label': 'Welche Akkorde?' }, [KREIS, KREIS2].map(L => el('button', { 'aria-pressed': L === kreisname, onclick: e => { if (takt.laeuft) aus(); kreisname = L; zeigeKreis(); for (const k of wahl.children) k.setAttribute('aria-pressed', k === e.currentTarget); } }, L.join(' ')))) : null;
+  const wurzel = el('div.instrument.echo.solo', wahl, kreis, punkte, runden, gross, rat, karte.bild, r.bild, s.k, el('div.schalterzeile',
+    weit ? schalter('Bauplan mit 16 Takten', plan, v => { if (takt.laeuft) aus(); plan = v; bereit(); }) : null, schalter('Akkorde', mitAkkorden, v => { mitAkkorden = v; }), kapo == null ? null : kapoSchalter(kapo, v => { kapo = v; karte.kapo(v); })));
+  zeigeKreis(); bereit();
   return { bild: wurzel, ende() { aus(); karte.ende(); } };
 }
 
@@ -454,4 +468,45 @@ export function frage({ seite, fuenf = false }) {
   const wurzel = el('div.instrument.echo.solo', art, punkte, gross, rat, schlaege, karte.bild, r.bild, s.k);
   zeigePunkte(); bereit();
   return { bild: wurzel, ende() { aus(); karte.ende(); } };
+}
+
+// ------------------------------------------------------------------ Eine Idee, viele Gesichter: fünf Runden mit derselben Idee, jede Karte ändert eine Sache. Nichts wird bewertet.
+export function ideen({ seite }) {
+  const n = KARTEN.length, karte = tonbild({ seite, toene: ALLE });
+  let idee = IDEEN[0], eigene = false, da = 0, klingt = '', letzte = '';
+  const punkte = el('div.quizpunkte'), schlaege = el('div.schlagpunkte', { 'aria-hidden': 'true' }, [1, 2, 3, 4].map(i => el('span.schlagpunkt', i))), gross = el('div.erkannt'), rat = el('p.rat', { 'aria-live': 'polite' });
+  const sage = (a, b) => { if (a + b === letzte) return; letzte = a + b; gross.textContent = a; rat.textContent = b; };
+  const zeigePunkte = () => punkte.replaceChildren(...KARTEN.map((_, i) => el('span', { class: i < da ? 'voll' : '' })), el('span.sr', `${da} von ${n} Karten gespielt`));
+  const bereit = () => sage('Bist du bereit?', eigene ? 'Denk dir eine kurze Idee aus, höchstens vier Töne. Spiel sie in jeder Runde zuerst.' : 'Du hörst eine Idee. Danach spielst du sie, jedes Mal ein bisschen anders.');
+  const takt = new Taktgeber({
+    tempo: stand.tempo.ideen ?? 60,
+    beiSchlag(m, wann, dauer) {
+      if (m >= 4 + 8 * n) return m === 4 + 8 * n ? trommle('kick', wann, 0.6) : null;
+      if (m < 4) return klicke(m === 0, wann, 0.5);
+      const k = (m - 4) % 8;
+      trommle('hihat', wann, 0.18);
+      if (k < 4 && !eigene) return toeneAb(idee, k, wann, dauer);
+      trommle('kick', wann, k % 4 === 0 ? 0.65 : 0.35);
+    },
+    beiBild(m, q) {
+      if (m >= 4 + 8 * n) { aus(); da = n; zeigePunkte(); return sage('Eine Idee, fünf Gesichter!', 'Welches hat dir am besten gefallen? Spiel es gleich noch einmal.'); }
+      const j = m - 4, k = j < 0 ? -1 : j % 8, r = Math.max(0, j >> 3), K = KARTEN[r], du = k >= 4, i = k < 0 || du || eigene ? -1 : idee.findIndex(t => k + q >= t[0] && k + q < t[0] + t[1]);
+      // Bei „Tiefer“ zeigt das Griffbrett als Tipp, wo dieselben Töne auf den dicken Saiten liegen
+      const tipp = !eigene && K.id === 'tief' && du, lage = tipp ? 'tipp' : String(i);
+      if (lage !== klingt) { klingt = lage; if (tipp) karte.zeige(null, tiefer(idee).map(t => t.slice(2, 4))); else karte.zeige(i < 0 ? null : idee[i].slice(2, 4)); }
+      if (r !== da) { da = r; zeigePunkte(); }
+      wurzel.classList.toggle('du', du);
+      [...schlaege.children].forEach((p, x) => p.classList.toggle('an', x === m % 4));
+      if (k < 0) sage('Gleich geht es los', 'Leg die Finger bereit.'); else if (du) sage(K.name, K.text); else sage(eigene ? 'Deine Idee' : 'Die Idee', `Gleich: ${K.name}`);
+    },
+  });
+  const aus = () => { takt.stop(); s.zeige(false); wurzel.classList.remove('du'); klingt = ''; karte.zeige(); for (const p of schlaege.children) p.classList.remove('an'); if (laufend === halt) laufend = null; };
+  const halt = () => { aus(); da = 0; zeigePunkte(); bereit(); };
+  const s = startknopf(() => { nurIch(halt); const L = IDEEN.filter(f => f !== idee); idee = L[Math.floor(Math.random() * L.length)]; da = 0; zeigePunkte(); takt.start(); s.zeige(true); }, halt);
+  const r = regler({ name: 'Tempo', wert: takt.tempo, min: 40, max: 110, beiWert: v => { takt.tempo = v; merke({ tempo: { ...stand.tempo, ideen: v } }); } });
+  const art = el('div.wahl', { role: 'group', 'aria-label': 'Wessen Idee?' }, [['Idee der App', false], ['Meine Idee', true]].map(([name, v]) => el('button', { 'aria-pressed': v === eigene, onclick: e => { if (takt.laeuft) halt(); eigene = v; bereit(); for (const b of art.children) b.setAttribute('aria-pressed', b === e.currentTarget); } }, name)));
+  const liste = el('details.karten', el('summary', 'Alle fünf Karten'), el('ul', KARTEN.map(k => el('li', el('b', `${k.name}: `), k.text))));
+  const wurzel = el('div.instrument.echo.solo', art, punkte, gross, rat, schlaege, karte.bild, r.bild, s.k, liste);
+  zeigePunkte(); bereit();
+  return { bild: wurzel, ende() { aus(); karte.ende(); }, idee: () => idee };
 }

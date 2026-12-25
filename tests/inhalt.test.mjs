@@ -7,19 +7,19 @@ import { MEDIEN } from '../js/medien.js';
 import { ECHOS, echoAufgabe } from '../js/echo.js';
 import { riffsZumAufwaermen } from '../js/aufwaermen.js';
 import { AKKORDE, anschlaege, griffe, griffname, klangdauer } from '../js/akkorde.js';
-import { TOENE, VIER, ZUHAUSE, KREIS, FRAGEN, mischeFragen } from '../js/solo.js';
+import { TOENE, VIER, TIEF, ALLE, ZUHAUSE, HEIM, KREIS, KREIS2, BAUPLAN, FRAGEN, IDEEN, KARTEN, tiefer, springt, mischeFragen } from '../js/solo.js';
 import { MIDI } from '../js/saiten.js';
 import { packe, oeffne, ausLink, alsText } from '../js/krypto.js';
-const ort = p => new URL(`../${p}`, import.meta.url);
+const ort = p => new URL(`../${p}`, import.meta.url), etappe = l => Number(l.id.split('-')[0]);
 
 test('Zwölf Etappen, lückenlos', () => assert.deepEqual(ETAPPEN.flatMap(e => e.etappen), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]));
 test('Jede Lektion ist vollständig, 15 bis 20 Minuten, Film in beiden Spielrichtungen', () => {
-  assert.equal(LEKTIONEN.length, 45); assert.equal(new Set(LEKTIONEN.map(l => l.id)).size, 45);
+  assert.equal(LEKTIONEN.length, 50); assert.equal(new Set(LEKTIONEN.map(l => l.id)).size, 50);
   for (const l of LEKTIONEN) {
     for (const k of ['id', 'titel', 'kurz', 'ziel']) assert.ok(l[k], `${l.id} ${k}`);
     assert.ok(l.minuten >= 15 && l.minuten <= 20);
     assert.ok(l.neu.length && l.hilfe.length >= 3 && l.youtube.length >= 1);
-    assert.ok(RIFFS.some(r => r.id === l.spielen.riff) || l.spielen.trommel || l.spielen.auswahl || l.spielen.frage || l.spielen.band, l.id);
+    assert.ok(RIFFS.some(r => r.id === l.spielen.riff) || l.spielen.trommel || l.spielen.auswahl || l.spielen.frage || l.spielen.ideen || l.spielen.band, l.id);
     if (l.warm) assert.ok(LEKTIONEN.findIndex(m => m.id === l.warm) < LEKTIONEN.indexOf(l));
     for (const s of ['rechts', 'links']) { const m = MEDIEN[`${l.film}-${s}`]; assert.ok(m.sekunden >= 20 && m.sekunden <= 60, `${l.film} ${m.sekunden} s`); assert.ok(existsSync(ort(m.datei.split('?')[0])) && existsSync(ort(m.bild))); }
   }
@@ -71,7 +71,7 @@ test('Ton für Ton: Jeder Ton gehört zum gehaltenen Griff, der erste im Takt is
 // Jeder Wechsel in einem Riff wurde vorher einzeln geübt, auch der vom letzten Takt zurück zum ersten
 test('Offene Akkorde: Etappe 8 benutzt nur geübte Wechsel', () => {
   const kann = new Set(['Em G', 'Am Em', 'Am C', 'C G']);
-  for (const l of LEKTIONEN.filter(l => l.id[0] === '8' && l.spielen.riff)) { const r = RIFFS.find(r => r.id === l.spielen.riff), F = griffe(anschlaege(r.toene), r.halten).filter(g => g?.name).map(g => g.name); F.forEach((n, i) => { const w = F[(i + 1) % F.length]; assert.ok(n === w || kann.has([n, w].sort().join(' ')), `${r.id}: ${n} ${w}`); }); }
+  for (const l of LEKTIONEN.filter(l => etappe(l) === 8 && l.spielen.riff)) { const r = RIFFS.find(r => r.id === l.spielen.riff), F = griffe(anschlaege(r.toene), r.halten).filter(g => g?.name).map(g => g.name); F.forEach((n, i) => { const w = F[(i + 1) % F.length]; assert.ok(n === w || kann.has([n, w].sort().join(' ')), `${r.id}: ${n} ${w}`); }); }
 });
 test('Jedes Riff kommt im Lernweg vor', () => {
   for (const r of RIFFS) assert.ok(LEKTIONEN.some(l => l.spielen.riff === r.id), r.id);
@@ -82,13 +82,16 @@ const ERKLAERT = { greifen: '1-4', 'Finger 1': '1-5', 'Finger 3': '1-5', Achtel:
   'Akkord im Wechselschlag': '6-1', 'E-Dur': '6-2', 'A-Dur': '6-3', 'D-Dur': '6-4',
   'A-Moll': '7-1', 'G-Dur': '7-2', 'Wechsel im Schlagmuster': '7-3', 'Powerchord mit #': '7-4',
   'C-Dur': '8-1', 'Wechsel zwischen G und C': '8-2', 'Ton für Ton': '8-3',
-  'Saite 5': '9-1', 'Saite 4': '9-1', 'Saite 3': '9-3' };
+  'Saite 5': '9-1', 'Saite 4': '9-1', 'Saite 3': '9-3',
+  'Saite 2': '10-1', 'Wechselschlag über alle Saiten': '10-2', 'Hammer-on': '10-3' };
 function verlangt(toene, wechsel, halten) {
   const m = new Set(), L = anschlaege(toene), G = griffe(L, halten);
   // der Kreis zählt mit: nach dem letzten Takt kommt wieder der erste
   const F = G.filter(g => g?.name).map(g => g.name); F.forEach((n, i) => { if (['C G', 'G C'].includes(`${n} ${F[(i + 1) % F.length]}`)) m.add('Wechsel zwischen G und C'); });
   if (halten) { for (const n of F) m.add('Ton für Ton').add('Akkord').add(n === 'Am' ? 'A-Moll' : n === 'Em' ? 'Akkordwechsel' : `${n}-Dur`); return [...m]; }
   if (wechsel) m.add('Wechselschlag');
+  if (wechsel && new Set(L.filter(a => a.toene.length === 1).map(a => a.toene[0][2])).size > 2) m.add('Wechselschlag über alle Saiten');
+  if (L.some(a => a.hammer)) m.add('Hammer-on');
   L.forEach(({ ab, dauer, toene: T, gedaempft }, i) => {
     const v = L[i - 1], [, , s, b, f] = T[0], einzeln = T.length === 1;
     for (const t of T) if (t[3]) m.add('greifen').add(`Finger ${t[4]}`);
@@ -117,7 +120,7 @@ test('Keine Lektion verlangt etwas, das noch nicht dran war', () => {
 });
 test('Ab Etappe 4 nennt jede Lektion, worauf sie aufbaut, und nur Früheres', () => {
   for (const [i, l] of LEKTIONEN.entries()) {
-    if (Number(l.id[0]) >= 4) assert.ok(l.basis?.length >= 2, l.id);
+    if (etappe(l) >= 4) assert.ok(l.basis?.length >= 2, l.id);
     for (const [id, was] of l.basis ?? []) { const k = LEKTIONEN.findIndex(m => m.id === id); assert.ok(was && k >= 0 && k < i, `${l.id} ${id}`); }
   }
 });
@@ -154,15 +157,39 @@ test('Solo: nur die fünf Töne von E-Moll, Fragen bleiben offen, Schlüsse land
   assert.ok(TOENE.every(([, b, f]) => (b === 0 && f === 0) || (b === 2 && f === 2) || (b === 3 && f === 3)));
   for (const f of FRAGEN) { let z = 0; for (const [a, d, ...q] of f) { assert.equal(a, z); z += d; assert.ok(stelle(...q)); } assert.equal(z, 4); assert.ok(f.length <= 5); assert.notEqual((MIDI[f.at(-1)[2]] + f.at(-1)[3]) % 12, 4); }
   assert.ok(mischeFragen(false).length >= 6 && mischeFragen(false).every(f => f.every(t => t[2] > 3))); assert.equal(mischeFragen(true).length, FRAGEN.length);
-  for (const l of LEKTIONEN.filter(l => l.id[0] === '9' && l.spielen.riff)) { const r = RIFFS.find(r => r.id === l.spielen.riff); assert.ok(r.toene.every(t => stelle(...t.slice(2, 5))), r.id); assert.deepEqual(r.toene.at(-1).slice(2, 4), ZUHAUSE, r.id); }
+  for (const l of LEKTIONEN.filter(l => etappe(l) === 9 && l.spielen.riff)) { const r = RIFFS.find(r => r.id === l.spielen.riff); assert.ok(r.toene.every(t => stelle(...t.slice(2, 5))), r.id); assert.deepEqual(r.toene.at(-1).slice(2, 4), ZUHAUSE, r.id); }
   const spieltSchon = id => { const i = LEKTIONEN.findIndex(l => l.griffe?.includes(id)); return i >= 0 && i < LEKTIONEN.findIndex(l => l.id === '9-4'); };
   for (const k of [...KREIS, ...RIFFS.flatMap(r => (r.begleitung ?? []).map(b => b[1]))]) assert.ok(AKKORDE[k] && spieltSchon(k), k);
   for (const r of RIFFS) (r.begleitung ?? []).forEach(([ab], i, L) => assert.equal(ab, i * r.schlaege / L.length));
 });
+test('Solo auf allen Saiten: dieselben fünf Töne, dreimal E, jedes Riff endet zu Hause', () => {
+  const ton = (s, b) => MIDI[s] + b, klasse = L => [...new Set(L.map(([s, b]) => ton(s, b) % 12))].sort((a, b) => a - b), stelle = t => ALLE.some(q => q.join() === t.slice(2, 5).join());
+  assert.deepEqual(klasse(TIEF), klasse(TOENE)); assert.equal(ALLE.length, 12); assert.ok(ALLE.every((q, i) => !i || ton(q[0], q[1]) > ton(ALLE[i - 1][0], ALLE[i - 1][1])));
+  assert.ok(ALLE.every(([, b, f]) => b === f)); assert.deepEqual(ALLE.filter(([s, b]) => ton(s, b) % 12 === 4).map(q => q.slice(0, 2)), HEIM);
+  for (const l of LEKTIONEN.filter(l => etappe(l) === 10 && l.spielen.riff)) { const r = RIFFS.find(r => r.id === l.spielen.riff); assert.ok(r.toene.every(stelle), r.id); assert.ok(HEIM.some(h => h.join() === r.toene.at(-1).slice(2, 4).join()), r.id); }
+  for (const k of [KREIS, KREIS2]) { assert.equal(k.length, 4); assert.equal(k[0], 'Em'); assert.ok(k.every(n => AKKORDE[n])); }
+  const n = RIFFS.find(r => r.id === 'nordstern'); assert.equal(n.teile.length, BAUPLAN.length); assert.equal(n.schlaege, 16 * n.teile.length);
+  const teil = i => n.toene.filter(t => t[0] >= 16 * i && t[0] < 16 * i + 16); assert.deepEqual(teil(1).map(t => [t[0] - 16, t[1], ton(t[2], t[3]) + 12]), teil(0).map(t => [t[0], t[1], ton(t[2], t[3])]));   // Teil 2 ist Teil 1, genau eine Oktave tiefer
+  assert.equal(new Set(n.toene.map(t => t[2])).size, 6);
+});
+test('Hammer-on: nach einem Anschlag auf derselben Saite, von leer in den zweiten Bund, immer auf „und“', () => {
+  let zahl = 0;
+  for (const r of RIFFS) r.toene.forEach((t, i) => { if (t[5] !== 2) return; zahl++; const v = r.toene[i - 1]; assert.ok(v && v[2] === t[2] && v[3] === 0 && v[5] !== 2 && t[3] === 2 && t[4] === 2 && [1, 2, 3].includes(t[2]) && t[0] % 1 === 0.5 && v[0] + v[1] === t[0], `${r.id} ${t[0]}`); });
+  assert.ok(zahl >= 10); assert.equal(RIFFS.find(r => r.id === 'mausefalle').toene.filter(t => t[5] === 2).length, 7);
+  for (const r of RIFFS) for (const t of r.toene) assert.ok([undefined, 1, 2].includes(t[5]));
+});
+test('Eine Idee, viele Gesichter: jede Idee gibt es auch genau eine Oktave tiefer und ohne springenden Finger', () => {
+  assert.ok(IDEEN.length >= 5); assert.equal(new Set(KARTEN.map(k => k.id)).size, 5);
+  for (const f of IDEEN) { const t = tiefer(f); assert.ok(!springt(f) && !springt(t)); t.forEach((q, i) => { assert.equal(MIDI[q[2]] + q[3], MIDI[f[i][2]] + f[i][3] - 12); assert.ok(q[2] < 4); }); }
+});
+test('Lange Stücke kommen nicht beim Aufwärmen vor', () => {
+  const alle = Object.fromEntries(LEKTIONEN.map(l => [l.id, { zeit: 1, gefuehl: 'wackelig' }]));
+  for (let tag = 0; tag < 40; tag++) assert.ok(!riffsZumAufwaermen(null, alle, tag).includes('nordstern'));
+});
 test('Kein Finger muss direkt nacheinander auf zwei Saiten: Melodien, Fragen und hohes Hör-Echo', () => {
   const frei = (T, wo) => T.forEach((t, i) => { const v = T[i - 1]; assert.ok(!v || !t[4] || t[4] !== v[4] || t[2] === v[2], wo); });
-  for (const l of LEKTIONEN.filter(l => l.id[0] === '9' && l.spielen.riff)) frei(RIFFS.find(r => r.id === l.spielen.riff).toene, l.id);
-  FRAGEN.forEach((f, i) => frei(f, `Frage ${i}`)); for (let i = 0; i < 300; i++) frei(echoAufgabe('hoch', i % 7), 'Echo');
+  for (const l of LEKTIONEN.filter(l => etappe(l) >= 9 && l.spielen.riff)) frei(RIFFS.find(r => r.id === l.spielen.riff).toene, l.id);
+  FRAGEN.forEach((f, i) => frei(f, `Frage ${i}`)); for (let i = 0; i < 300; i++) for (const id of ['hoch', 'mitte']) frei(echoAufgabe(id, i % 7), 'Echo');
 });
 test('Verschlüsselung: nur mit dem richtigen Schlüssel lesbar', async () => {
   const k = alsText(crypto.getRandomValues(new Uint8Array(32))), falsch = alsText(crypto.getRandomValues(new Uint8Array(32))), d = new TextEncoder().encode('Hallo');
@@ -173,7 +200,7 @@ test('Verschlüsselung: nur mit dem richtigen Schlüssel lesbar', async () => {
 });
 test('Filme mit Stimme liegen nur verschlüsselt im öffentlichen Teil', () => {
   for (const s of ['rechts', 'links']) {
-    for (const n of ['tabs', 'greifen', 'saitenwechsel', 'lage', 'ueben', 'wechselschlag', 'akkord', 'powerchord', 'griff5', 'saiteweiter', 'daempfen', 'schlagmuster', 'edur', 'adur', 'ddur', 'amoll', 'gdur', 'ohnepause', 'zwischenbund', 'cdur', 'gnachc', 'tonfuerton', 'kapodaster', 'hohesaiten', 'frageantwort', 'fuenftoene', 'nachhause']) {
+    for (const n of ['tabs', 'greifen', 'saitenwechsel', 'lage', 'ueben', 'wechselschlag', 'akkord', 'powerchord', 'griff5', 'saiteweiter', 'daempfen', 'schlagmuster', 'edur', 'adur', 'ddur', 'amoll', 'gdur', 'ohnepause', 'zwischenbund', 'cdur', 'gnachc', 'tonfuerton', 'kapodaster', 'hohesaiten', 'frageantwort', 'fuenftoene', 'nachhause', 'tiefesaiten', 'hammeron', 'eineidee', 'grossessolo']) {
       assert.ok(MEDIEN[`${n}-${s}`].geheim, n); assert.ok(!existsSync(ort(`medien/${n}-${s}.mp4`)), n);
       assert.ok(!readFileSync(ort(`medien/${n}-${s}.bin`)).subarray(0, 4000).includes('ftyp'), n);
     }

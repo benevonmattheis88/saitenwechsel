@@ -1271,7 +1271,158 @@ export const ETAPPEN = [
       },
     ],
   },
-  { etappen: [10], titel: 'Solo mit Schwung', ziel: 'Ein längeres Solo auf allen sechs Saiten', inhalt: 'Die tiefen Saiten, schneller Wechselschlag, Hammer-on' },
+  {
+    etappen: [10], titel: 'Solo mit Schwung', ziel: 'Ein längeres Solo auf allen sechs Saiten',
+    lektionen: [
+      {
+        id: '10-1', titel: 'Die tiefen Saiten', minuten: 20, film: 'tiefesaiten', warm: '9-3',
+        kurz: 'Deine fünf Töne gibt es auch auf den dicken Saiten. Dort klingen sie tief und kräftig.',
+        basis: [['9-3', 'Fünf Töne auf den dünnen Saiten'], ['7-2', 'Mittelfinger im zweiten und Ringfinger im dritten Bund wie bei G-Dur'], ['9-4', 'Auf E nach Hause kommen']],
+        neu: [
+          { titel: 'Dieselben Töne, nur tiefer', schritte: [
+            'Spiel die dünne E-Saite leer und dann im dritten Bund. Das kennst du: E und G.',
+            'Mach auf der tiefen E-Saite genau dasselbe. Es sind dieselben zwei Töne, nur viel tiefer.',
+            'Auf der A-Saite und der D-Saite spielst du leer und dann den zweiten Bund mit dem Mittelfinger.',
+            'Spiel die sechs tiefen Töne nacheinander, immer mit einem Abschlag.'] },
+          { titel: 'Dreimal zu Hause', schritte: [
+            'Dein Zuhause, das E, gibt es dreimal: die tiefe E-Saite leer, die D-Saite im zweiten Bund und die dünne E-Saite leer.',
+            'Spiel alle drei nacheinander. Es ist immer ein E, nur jedes Mal höher.',
+            'Unten auf dem Griffbrett haben sie einen hellen Ring.'] },
+        ],
+        achtung: 'In „Kellerlicht“ hast du auf den zwei tiefsten Saiten mit anderen Fingern gegriffen. Für deine Soli gilt ab jetzt überall: zweiter Bund Mittelfinger, dritter Bund Ringfinger.',
+        toene: 12,
+        echo: { id: 'mitte', text: 'Hier spielst du auf der A-Saite und der D-Saite nach. Beide zweiten Bünde greift der Mittelfinger.' },
+        spielen: { text: '„Tiefgarage“ bleibt ganz unten und endet auf dem tiefsten E.', riff: 'tiefgarage', eigenes: 'Frag tief und antworte hoch: Spiel ein paar Töne auf den dicken Saiten und danach ein paar auf den dünnen.' },
+        ziel: 'Ich finde alle drei E, ohne lange zu suchen.',
+        hilfe: [
+          ['Ich komme mit dem Ringfinger kaum bis zur tiefen E-Saite.', 'Schieb den Daumen hinter dem Hals etwas nach unten. Dann kommt die Hand weiter herum, genau wie bei G-Dur.'],
+          ['Die dünnen Saiten klingen mit.', 'Leg den Mittelfinger etwas flacher auf. Dann berührt er die dünneren Saiten daneben ganz leicht, und sie bleiben still.'],
+          ['Ich verwechsle zweiten und dritten Bund.', 'Nur die beiden E-Saiten und die H-Saite haben ihren Ton im dritten Bund. Bei A, D und G ist es der zweite.'],
+          ['Im Video liegen die Töne woanders.', 'Dort geht es später den Hals hinauf. Für dich reicht der Anfang.'],
+        ],
+        youtube: [
+          { id: 'n5hlWrAZ3ds', titel: 'Fünf Töne in E-Moll mit nur zwei Fingern', kanal: 'Carsten Finkenberg | Gitarrenhimmel', dauer: '10 min' },
+        ],
+      },
+      {
+        id: '10-2', titel: 'Die ganze Leiter', minuten: 20, film: 'ganzeleiter', warm: '4-2',
+        kurz: 'Zwölf Töne, sechs Saiten, ein Pendel: Heute spielst du die ganze Tonleiter im Wechselschlag. Langsam ist dabei genau richtig.',
+        basis: [['4-1', 'Wechselschlag: runter auf die Zahl, rauf auf das Und'], ['4-2', 'Beim Pendeln die Saite wechseln'], ['10-1', 'Die tiefen Töne'], ['9-3', 'Die hohen Töne']],
+        neu: [
+          { titel: 'Erst nur mit Abschlägen', schritte: [
+            'Spiel von der tiefen E-Saite bis zur dünnen E-Saite. Auf jeder Saite kommen zwei Töne: erst leer, dann gegriffen.',
+            'Geh denselben Weg zurück. Jetzt kommt auf jeder Saite zuerst der gegriffene Ton, dann der leere.',
+            'Mach das so langsam, dass du nie anhalten musst.'] },
+          { titel: 'Dann mit dem Pendel', schritte: [
+            'Zwei Töne auf jeder Saite passen genau zum Pendel: runter und rauf.',
+            'Jede neue Saite fängt also mit einem Abschlag an, auf dem Hinweg und auf dem Rückweg.',
+            'Das Pendel bleibt klein. Nur der Arm rückt von Saite zu Saite ein Stück weiter.',
+            'Fang bei Tempo 50 an. Klappt es zweimal hintereinander, geh fünf Schläge höher.'] },
+        ],
+        spielen: { text: '„Riesenrad“ dreht eine volle Runde über alle sechs Saiten.', riff: 'riesenrad', eigenes: 'Dreh das „Riesenrad“ andersherum: Fang oben an, fahr hinunter und dann wieder hinauf.' },
+        ziel: 'Ich spiele die Leiter einmal rauf und runter, ohne dass mein Pendel stockt.',
+        hilfe: [
+          ['Ich weiß nicht mehr, ob runter oder rauf dran ist.', 'Halt an und zähl laut: „eins und zwei und“. Auf jede Zahl geht es runter, auf jedes „und“ rauf.'],
+          ['Beim Saitenwechsel bleibe ich hängen.', 'Üb nur zwei Saiten, zum Beispiel A und D, viermal hin und zurück. Nimm dann die nächste dazu.'],
+          ['Meine Finger kommen nicht hinterher.', 'Stell das Tempo auf 40. Halt Mittelfinger und Ringfinger dicht über den Saiten, dann ist ihr Weg kurz.'],
+          ['Es klingt wie eine Übung und nicht wie Musik.', 'Spiel nur ein Stück der Leiter und lass den letzten Ton lange klingen. So fangen viele Soli an.'],
+        ],
+        youtube: [
+          { id: 'wqNDw-FKJCo', titel: 'Wechselschlag auf einer Saite, zum Auffrischen', kanal: 'Gitarre lernen (werdemusiker.de)', dauer: '7 min' },
+          { id: '2QhybD9REXo', titel: 'Wechselschlag bei Melodien und Riffs', kanal: 'Fingerfux', dauer: '8 min' },
+        ],
+      },
+      {
+        id: '10-3', titel: 'Hammer-on', minuten: 20, film: 'hammeron', warm: '10-1',
+        kurz: 'Ein Anschlag, zwei Töne. Den zweiten macht dein Finger ganz allein, und das klingt schön weich.',
+        basis: [['10-1', 'Leer und zweiter Bund auf A-Saite und D-Saite'], ['9-3', 'Leer und zweiter Bund auf der G-Saite'], ['2-2', 'Achtel gleichmäßig zählen'], ['4-1', 'Das Pendel der Schlaghand']],
+        neu: [
+          { titel: 'Wie eine Mausefalle', schritte: [
+            'Halt den Mittelfinger dicht über den zweiten Bund der G-Saite.',
+            'Schlag die leere G-Saite an und lass sie klingen.',
+            'Lass den Finger auf die Saite schnellen, dicht vor das Bundstäbchen. Schlag dabei nicht noch einmal an.',
+            'Der Finger bleibt liegen, und du hörst den höheren Ton.'] },
+          { titel: 'Schnell, nicht fest', schritte: [
+            'Setz den Finger zum Vergleich ganz langsam auf. Der Ton ist weg, denn der Finger hat die Saite gebremst.',
+            'Lass ihn jetzt schnell aufkommen. Der Ton klingt weiter, obwohl du kaum Kraft brauchst.',
+            'Üb dasselbe auf der D-Saite und auf der A-Saite.'] },
+          { titel: 'Im Takt', schritte: [
+            'Der Anschlag kommt auf die Zahl, der Hammer-on auf das „und“.',
+            'Die Schlaghand pendelt auf „und“ wie immer nach oben, nur ohne die Saite zu treffen.',
+            'Im Tab steht über dem Hammer-on ein h. Ein Bogen verbindet die beiden Töne.'] },
+        ],
+        spielen: { text: '„Mausefalle“ hat sieben Hammer-ons. Zähl laut mit, dann kommt der Finger genau auf „und“.', riff: 'mausefalle', eigenes: 'Nimm „Achterbahn“ und mach aus den ersten beiden Tönen einen Hammer-on.' },
+        ziel: 'Fünf Hammer-ons hintereinander sind gut zu hören.',
+        hilfe: [
+          ['Der zweite Ton ist kaum zu hören.', 'Der Finger ist zu langsam oder landet zu weit weg vom Bundstäbchen. Hol nur ganz wenig Schwung und triff dicht davor.'],
+          ['Der zweite Ton kommt zu früh.', 'Zähl laut „eins und“. Der Finger kommt erst auf „und“.'],
+          ['Meine Fingerkuppe tut weh.', 'Mach für heute Schluss damit. Zehn Stück am Tag reichen, und du brauchst Tempo, keine Kraft.'],
+          ['Es klappt heute gar nicht.', 'Das ist bei dieser Technik normal. Mach ruhig mit der nächsten Lektion weiter und probier jeden Tag ein paar. Dein Solo geht auch ohne.'],
+          ['Das kann ich schon.', 'Dann nimm den Ringfinger: dünne E-Saite leer, danach der dritte Bund. Das ist deutlich schwerer.'],
+        ],
+        youtube: [
+          { id: 'R8nTSlOsEsI', titel: 'Hammer-ons erklärt, mit Übung', kanal: 'Justin Guitar auf Deutsch', dauer: '5 min' },
+          { id: 'Ot5Htgo-yVk', titel: 'Hammer-on, kurz gezeigt', kanal: 'GitarrenTunes', dauer: '3 min' },
+        ],
+      },
+      {
+        id: '10-4', titel: 'Eine Idee, viele Gesichter', minuten: 20, film: 'eineidee', warm: '9-3',
+        kurz: 'Für ein langes Solo brauchst du nicht viele Ideen. Eine reicht, wenn du sie immer wieder ein bisschen veränderst.',
+        basis: [['9-2', 'Eine kurze Frage erfinden'], ['10-1', 'Dieselben Töne tief und hoch'], ['10-3', 'Hammer-on']],
+        neu: [
+          { titel: 'Merk dir deine Idee', schritte: [
+            'Erfinde eine Idee aus drei oder vier Tönen.',
+            'Spiel sie dreimal genau gleich. Klappt das nicht, mach sie kürzer.',
+            'So eine kleine Idee heißt in der Musik Motiv.'] },
+          { titel: 'Ändere immer nur eine Sache', schritte: [
+            'Langer Schluss: Lass vorn einen Ton weg und den letzten dafür länger klingen.',
+            'Mit Pause: Lass einen Ton in der Mitte weg und bleib dort still.',
+            'Tiefer: Spiel deine Idee auf den dicken Saiten. Ähnlich reicht.',
+            'Mit Hammer-on: Fang mit der leeren G-Saite an und lass den Mittelfinger in den zweiten Bund schnellen.'] },
+        ],
+        spielen: { text: 'Die App spielt eine Idee und zeigt dir fünf Karten. Jede sagt dir, was du änderst. Niemand bewertet das.', ideen: true, eigenes: 'Stell auf „Meine Idee“ und spiel alle fünf Karten mit deiner eigenen.' },
+        ziel: 'Ich habe eine Idee auf drei Arten gespielt.',
+        hilfe: [
+          ['Ich vergesse meine Idee.', 'Dann ist sie zu lang. Nimm nur zwei oder drei Töne oder schreib sie als Tab auf.'],
+          ['Es geht mir zu schnell.', 'Stell das Tempo auf 50. Oder hör in einer Runde nur zu und steig in der nächsten wieder ein.'],
+          ['Ich finde die tiefe Fassung nicht.', 'Das Griffbrett zeigt dir bei „Tiefer“ die passenden Töne. Achte nur darauf, ob es gerade hinauf oder hinunter geht.'],
+          ['Der Hammer-on klappt noch nicht.', 'Schlag beide Töne einzeln an. Die Idee funktioniert genauso.'],
+        ],
+        youtube: [
+          { id: 'B-YLMaH45q4', titel: 'Ein Solo aus nur drei Tönen, auch mit Hammer-on', kanal: 'GitarrenTunes', dauer: '11 min' },
+        ],
+      },
+      {
+        id: '10-5', titel: 'Dein großes Solo', minuten: 20, film: 'grossessolo', warm: '10-1', klang: true, kapo: false,
+        kurz: 'Heute kommt nichts Neues dazu. Du baust aus einer einzigen Idee ein Solo mit 16 Takten und spielst es am Ende zu „Sweater Weather“. Nimm dir dafür ein paar Tage.',
+        basis: [['10-4', 'Eine Idee verändern'], ['9-5', 'Ein Solo nach Bauplan'], ['10-1', 'Dreimal E als Zuhause'], ['8-4', 'Den Kapodaster ansetzen'], ['8-5', 'Der Song „Sweater Weather“']],
+        neu: [
+          { titel: 'Dein Bauplan: 16 Takte', schritte: [
+            'Takt 1 bis 4: Spiel deine Idee und lass Platz für Pausen.',
+            'Takt 5 bis 8: Spiel dieselbe Idee tiefer, auf den dicken Saiten.',
+            'Takt 9 bis 12: Ändere eine Sache. Nimm eine Karte aus „Eine Idee, viele Gesichter“.',
+            'Takt 13 bis 16: Werde ruhiger und komm auf einem E nach Hause.'] },
+          { titel: 'Zum Original', schritte: [
+            'Setz den Kapodaster in den dritten Bund. Deine Griffe bleiben gleich, und deine fünf Töne passen zum Song.',
+            'Hör dir den Song zuerst einmal an, ohne zu spielen.',
+            'Der Song ist schnell. Nimm wenige, lange Töne, am Anfang nur einen pro Takt.',
+            'Spiel dein eigenes Solo. Es muss nicht so klingen wie etwas aus dem Song.'] },
+        ],
+        spielen: { text: '„Nordstern“ ist nach diesem Bauplan gemacht. Du musst nicht alles nachspielen. Tippe einen Teil an, hör zu und klau dir eine Idee.', riff: 'nordstern', band: 'Und jetzt dein eigenes Solo. Die Band spielt 16 Takte und zeigt dir, welcher Teil gerade dran ist. Danach hört sie von allein auf.', weit: true, eigenes: 'Nimm dich heute auf und in einer Woche noch einmal. Hör dir dann beide Aufnahmen an.' },
+        ziel: 'Ich habe ein Solo mit 16 Takten gespielt oder aufgenommen, egal wie einfach.',
+        hilfe: [
+          ['16 Takte sind mir zu lang.', 'Spiel nur den ersten und den letzten Teil und hör dazwischen der Band zu. Beim nächsten Mal nimmst du einen Teil dazu.'],
+          ['Ich habe keinen Kapodaster.', 'Dann spiel zur Begleitband, das ist genauso gut. Zum Original passen deine Töne nur mit Kapodaster.'],
+          ['Ein Ton reibt sich mit dem Song.', 'Geh einfach zum nächsten Ton weiter. Lange Töne klingen auf E und G meistens am ruhigsten.'],
+          ['Der Wechsel zu den dicken Saiten ist zu weit.', 'Lass den Takt davor mit einem langen Ton ausklingen. Dann hast du Zeit umzugreifen.'],
+        ],
+        youtube: [
+          { id: 'FvL4hWbWZT0', titel: 'Fünf Schritte zu einem Solo', kanal: 'Gitarrenvideounterricht', dauer: '11 min' },
+          { id: 'Ao81ziiXHhs', titel: '„Sweater Weather“ vom Album', kanal: 'The Neighbourhood', dauer: '4 min' },
+        ],
+      },
+    ],
+  },
   { etappen: [11, 12], titel: 'Auftritt', ziel: 'Dein Lieblingssong vor Publikum', inhalt: 'Üben, verfeinern, vorspielen' },
 ];
 export const LEKTIONEN = ETAPPEN.flatMap(e => e.lektionen ?? []);
@@ -1334,7 +1485,7 @@ export const ELTERN = [
   ['So bleibt die Lust erhalten', [
     '15 bis 20 Minuten reichen. Lieber oft und kurz als selten und lang.',
     'Eine Etappe hat fünf Lektionen. Wer fast jeden Tag übt, braucht etwa eine Woche. Zwei oder drei Wochen sind genauso gut.',
-    'Etappe 5 mit den Powerchords und die Etappen 6 bis 8 mit den vollen Akkorden sind anstrengender als alles davor. Rechnet dafür jeweils ruhig mit zwei bis drei Wochen.',
+    'Etappe 5 mit den Powerchords, die Etappen 6 bis 8 mit den vollen Akkorden und Etappe 10 mit dem großen Solo brauchen mehr Zeit. Rechnet dafür jeweils ruhig mit zwei bis drei Wochen.',
     'Dein Kind entscheidet, wann geübt wird und welche Songs drankommen. Wer selbst bestimmt, bleibt eher dabei.',
     'Ab Etappe 9 erfindet dein Kind eigene Melodien. Dabei gibt es kein Richtig und kein Falsch. Frag lieber: „Welche Stelle gefällt dir am besten?“',
     'Lob das Dranbleiben und nicht das Talent: „Das klang heute viel gleichmäßiger.“',

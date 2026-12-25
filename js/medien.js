@@ -104,6 +104,18 @@ export const MEDIEN = {
     "sekunden": 53,
     "geheim": true
   },
+  "eineidee-links": {
+    "datei": "medien/eineidee-links.bin?v=375f4069f4",
+    "bild": "medien/eineidee-links.jpg",
+    "sekunden": 44,
+    "geheim": true
+  },
+  "eineidee-rechts": {
+    "datei": "medien/eineidee-rechts.bin?v=92d1691e0c",
+    "bild": "medien/eineidee-rechts.jpg",
+    "sekunden": 44,
+    "geheim": true
+  },
   "erstessolo-links": {
     "datei": "medien/erstessolo-links.mp4?v=01884e46e2",
     "bild": "medien/erstessolo-links.jpg",
@@ -137,6 +149,16 @@ export const MEDIEN = {
     "bild": "medien/fuenftoene-rechts.jpg",
     "sekunden": 50,
     "geheim": true
+  },
+  "ganzeleiter-links": {
+    "datei": "medien/ganzeleiter-links.mp4?v=9fecdc6cc7",
+    "bild": "medien/ganzeleiter-links.jpg",
+    "sekunden": 56
+  },
+  "ganzeleiter-rechts": {
+    "datei": "medien/ganzeleiter-rechts.mp4?v=787aaaaeea",
+    "bild": "medien/ganzeleiter-rechts.jpg",
+    "sekunden": 56
   },
   "gdur-links": {
     "datei": "medien/gdur-links.bin?v=b9752fc85b",
@@ -184,6 +206,30 @@ export const MEDIEN = {
     "datei": "medien/griff5-rechts.bin?v=9aa3e78781",
     "bild": "medien/griff5-rechts.jpg",
     "sekunden": 45,
+    "geheim": true
+  },
+  "grossessolo-links": {
+    "datei": "medien/grossessolo-links.bin?v=0387633838",
+    "bild": "medien/grossessolo-links.jpg",
+    "sekunden": 48,
+    "geheim": true
+  },
+  "grossessolo-rechts": {
+    "datei": "medien/grossessolo-rechts.bin?v=1fdc476276",
+    "bild": "medien/grossessolo-rechts.jpg",
+    "sekunden": 48,
+    "geheim": true
+  },
+  "hammeron-links": {
+    "datei": "medien/hammeron-links.bin?v=582ec4e04a",
+    "bild": "medien/hammeron-links.jpg",
+    "sekunden": 51,
+    "geheim": true
+  },
+  "hammeron-rechts": {
+    "datei": "medien/hammeron-rechts.bin?v=7f3e7844f5",
+    "bild": "medien/hammeron-rechts.jpg",
+    "sekunden": 51,
     "geheim": true
   },
   "heraushoeren-links": {
@@ -425,6 +471,18 @@ export const MEDIEN = {
     "datei": "medien/teile-rechts.mp4?v=503f3b4af8",
     "bild": "medien/teile-rechts.jpg",
     "sekunden": 33
+  },
+  "tiefesaiten-links": {
+    "datei": "medien/tiefesaiten-links.bin?v=00d2320ece",
+    "bild": "medien/tiefesaiten-links.jpg",
+    "sekunden": 50,
+    "geheim": true
+  },
+  "tiefesaiten-rechts": {
+    "datei": "medien/tiefesaiten-rechts.bin?v=4f215d118b",
+    "bild": "medien/tiefesaiten-rechts.jpg",
+    "sekunden": 50,
+    "geheim": true
   },
   "tonfuerton-links": {
     "datei": "medien/tonfuerton-links.bin?v=f1bd69e1a2",

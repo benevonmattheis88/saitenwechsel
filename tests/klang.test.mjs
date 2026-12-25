@@ -40,6 +40,13 @@ test('Töne sind endlich, laut genug und enden leise', () => {
   }
 });
 
+test('Hammer-on: gleiche Tonhöhe, weicher Beginn, weniger Obertöne', () => {
+  const rate = 48000, hell = x => { let s = 0, e = 0; for (let i = 1; i < 9600; i++) { s += (x[i] - x[i - 1]) ** 2; e += x[i] ** 2; } return s / e; };
+  for (const s of [1, 2, 3]) {
+    const h = gitarrenton(s, 2, 1.5, rate, 0, false, true), n = gitarrenton(s, 2, 1.5, rate), f = tonhoehe(h.subarray(9600, 9600 + 4096), rate);
+    assert.ok(Math.abs(cent(f, frequenz(s, 2))) < 2); assert.ok(hell(h) < 0.8 * hell(n), `${hell(h)} ${hell(n)}`); assert.ok(h.every(Number.isFinite));
+  }
+});
 test('Gedämpfter Ton: gleiche Tonhöhe, aber viel kürzer als der offene', () => {
   const rate = 44100, e = (x, a, b) => x.slice(a * rate, b * rate).reduce((s, v) => s + v * v, 0);
   for (const s of [0, 1]) {
