@@ -1,4 +1,4 @@
-// Der ganze Lernweg in zwölf Etappen, eine je Bund. Etappe 1 bis 9 sind ausgebaut, die übrigen sind als Vorschau angelegt.
+// Der ganze Lernweg in zwölf Etappen, eine je Bund. Etappe 1 bis 10 sind ausgebaut, die übrigen sind als Vorschau angelegt.
 // Eine Etappe ist etwa eine Woche, darf aber länger dauern. Die App nennt deshalb keine Wochen.
 // Jede Lektion hat denselben Ablauf: warm werden, Neues, Musik machen, Ziel. "greif"/"schlag" statt linke/rechte Hand.
 // Grundsatz: Eine Lektion verlangt nur, was schon dran war, und bringt höchstens eine neue Sache. tests/inhalt.test.mjs prüft das an den Riffs.
@@ -24,7 +24,7 @@ export const ETAPPEN = [
             'Hat deine Gitarre einen Hebel am Steg? Lass ihn am Anfang weg. Er verändert die Spannung der Saiten und verstimmt sie leicht.'] },
         ],
         richtung: true,
-        spielen: { text: 'Schlag auf jede Eins die tiefe E-Saite an. Das ist die dickste. Dein Daumen reicht dafür.', riff: 'einton', eigenes: 'Nimm eine andere Saite, die dir dazu gefällt.' },
+        spielen: { text: 'Greifen musst du heute noch nichts. Schlag nur die dickste Saite an, immer wenn die Eins aufleuchtet. Beim Spielen ist sie ganz oben, am nächsten an deinem Gesicht. Dein Daumen reicht dafür.', riff: 'einton', eigenes: 'Nimm eine andere Saite, die dir dazu gefällt.' },
         ziel: 'Ich sitze bequem und finde fünf Teile an meiner Gitarre.',
         hilfe: [
           ['Die Gitarre rutscht weg.', 'Nimm den Gurt, auch im Sitzen. Stell ihn so ein, dass die Gitarre auf derselben Höhe bleibt.'],
@@ -40,7 +40,7 @@ export const ETAPPEN = [
         id: '1-2', titel: 'Stimmen', minuten: 15, film: 'stimmen',
         kurz: 'Eine gestimmte Gitarre klingt sofort besser. Das Stimmen gehört ab jetzt vor jedes Üben.',
         neu: [
-          { titel: 'Merk dir die Saiten', schritte: ['Von dick nach dünn: E, A, D, G, H, E. Als Merksatz: Eine alte Dame geht heute einkaufen.'] },
+          { titel: 'Merk dir die Saiten', schritte: ['Von dick nach dünn: E, A, D, G, H, E. Als Merksatz: Eine alte Dame geht heute einkaufen.', 'Es gibt also zwei E-Saiten: Die dickste heißt auch tiefes E, die dünnste hohes E.'] },
           { titel: 'Stimm Saite für Saite', schritte: [
             'Mach es im Raum leise und leg das Handy nah an die Gitarre.',
             'Schalte unten das Stimmgerät ein und schlag eine einzelne Saite an.',
@@ -85,7 +85,7 @@ export const ETAPPEN = [
         achtung: 'Laute Kopfhörer schaden den Ohren, und zwar bleibend. Fang immer leise an.',
         klang: true,
         werkzeug: 'metronom', tempo: 60,
-        spielen: { text: 'Lass den Motor laufen: auf jeden Schlag ein Abschlag auf der tiefen E-Saite.', riff: 'motor', eigenes: 'Spiel erst ganz leise und werde immer lauter. Danach umgekehrt.' },
+        spielen: { text: 'Lass den Motor laufen: Bei jeder Zahl schlägst du die dickste Saite einmal nach unten an. Die Greifhand hat noch Pause.', riff: 'motor', eigenes: 'Spiel erst ganz leise und werde immer lauter. Danach umgekehrt.' },
         ziel: 'Ich schaffe 16 gleichmäßige Abschläge mit dem Metronom.',
         hilfe: [
           ['Es kommt kein Ton.', 'Prüf der Reihe nach: Kabel ganz drin? Lautstärke an der Gitarre auf? Lautstärke und Gain am Verstärker auf? Steckt noch ein Kopfhörer? Dann ist der Lautsprecher meist stumm.'],
@@ -99,17 +99,50 @@ export const ETAPPEN = [
         ],
       },
       {
-        id: '1-4', titel: 'Tabs lesen', minuten: 15, film: 'tabs',
-        kurz: 'Mit Tabs kannst du fast jedes Lied nachspielen, ganz ohne Noten.',
+        id: '1-6', titel: 'Dein erster Griff', minuten: 15, film: 'erstergriff',
+        kurz: 'Heute drückst du zum ersten Mal eine Saite herunter. Ein Finger, eine Saite, ein Ton. Mehr nicht.',
         neu: [
-          { titel: 'Greif deinen ersten Ton', schritte: [
-            'Such auf der dicksten Saite den dritten Bund. Zähl vom Sattel aus: eins, zwei, drei.',
-            'Setz die Kuppe des Zeigefingers der Greifhand dicht ans dritte Bundstäbchen, aber nicht darauf.',
-            'Der Daumen liegt locker hinten in der Mitte des Halses.',
-            'Schlag an. Drück nur so fest, dass der Ton klar klingt.'] },
+          { titel: 'Finde die Stelle', schritte: [
+            'Beim Spielen ist die dickste Saite ganz oben, am nächsten an deinem Gesicht.',
+            'Die Metallstäbchen teilen den Hals in Felder. Ein Feld heißt Bund.',
+            'Zähl vom Kopf der Gitarre aus: erstes Feld, zweites Feld, drittes Feld. Im dritten sitzt meist ein Punkt.'] },
+          { titel: 'So greifst du', schritte: [
+            'Leg den Daumen der Greifhand hinten an den Hals, etwa in die Mitte. Er drückt nur leicht dagegen.',
+            'Die Finger kommen von unten um den Hals herum nach vorn. Zwischen Hals und Handfläche bleibt Luft.',
+            'Setz den Zeigefinger mit der Kuppe auf die dickste Saite, ins dritte Feld. Er macht einen Bogen und liegt nicht flach.',
+            'Rück ihn dicht an das Stäbchen, das näher am Korpus ist. Aber nicht darauf.',
+            'Drück die Saite herunter, bis sie das Stäbchen berührt. Halt sie unten.',
+            'Schlag jetzt mit der anderen Hand nur diese Saite an. Das ist dein erster gegriffener Ton!'] },
+          { titel: 'Leer oder gegriffen', schritte: ['Heb den Finger ab und schlag wieder an. Ohne Finger klingt die Saite tiefer. Das heißt „leere Saite“. Mach es ein paarmal im Wechsel, ganz ohne Takt.'] },
+        ],
+        achtung: 'Die Fingerkuppen tun am Anfang etwas weh. Das ist normal. Mach nach ein paar Minuten eine Pause.',
+        spielen: { text: 'Bei „Ampel“ wechselst du zwischen leer und gegriffen. Geh es zuerst Schritt für Schritt durch und tippe weiter, wenn der Ton geklappt hat. Danach kannst du es im Takt probieren.', riff: 'ersterton', eigenes: 'Such dir ein anderes Feld für den Zeigefinger. Wie klingt es dort?' },
+        ziel: 'Ich greife den dritten Bund auf der dicksten Saite, und der Ton klingt.',
+        hilfe: [
+          ['Ich weiß nicht, ob ich im richtigen Feld bin.', 'Tippe unten auf „Anhören“ und vergleiche. Klingt dein Ton genauso hoch? Dann stimmt es. Sonst zähl noch einmal vom Kopf aus.'],
+          ['Der Ton schnarrt.', 'Rück mit dem Finger näher an das Stäbchen zum Korpus hin. Oft reicht das schon. Sonst drück ein wenig fester.'],
+          ['Der Ton klingt dumpf.', 'Du sitzt vielleicht genau auf dem Stäbchen, oder du drückst noch nicht fest genug.'],
+          ['Ich komme nicht bis zur dicksten Saite.', 'Schieb das Handgelenk etwas nach vorn, vom Hals weg, und den Daumen hinten ein Stück tiefer. Dann reicht der Finger weiter herum.'],
+          ['Welche Hand ist die Greifhand?', 'Die Hand am Hals der Gitarre. Die andere ist die Schlaghand, sie zupft oder schlägt über dem Korpus an.'],
+        ],
+        youtube: [
+          { id: 'VagI1yMPPoo', titel: 'So hältst du die Greifhand, mit echter Hand gezeigt', kanal: 'Sebastian Bluschke', dauer: '9 min' },
+          { id: 'AsrXkC1qsUM', titel: 'Wie die Finger beim Greifen stehen', kanal: 'music2me', dauer: '18 min' },
+        ],
+      },
+      {
+        id: '1-4', titel: 'Tabs lesen', minuten: 15, film: 'tabs',
+        kurz: 'Ein Tab sagt dir, welche Saite du in welchem Bund greifst. Damit kannst du fast jedes Lied nachspielen, ganz ohne Noten.',
+        neu: [
+          { titel: 'So liest du einen Tab', schritte: [
+            'Jede Linie ist eine Saite. Die unterste Linie ist deine dickste Saite.',
+            'Die Zahl nennt den Bund, also das Feld. Sie sagt nicht, welchen Finger du nimmst.',
+            'Eine 3 auf der untersten Linie kennst du schon: dickste Saite, dritter Bund. Das ist der Ton aus „Dein erster Griff“.',
+            'Eine 0 heißt: Kein Finger drückt. Du schlägst die Saite leer an.',
+            'Lies von links nach rechts.'] },
         ],
         werkzeug: 'quiz',
-        spielen: { text: 'Such dir drei Zahlen aus 0, 3 und 5 aus und spiel sie auf der tiefen E-Saite. Wenn dir eine Reihe gefällt, schreib sie als Tab auf.', riff: 'einton', eigenes: 'Spiel dieselben Zahlen auf einer anderen Saite.' },
+        spielen: { text: '„Taschenlampe“ ist dein erstes Riff, also eine kurze Melodie, die sich wiederholt. Du brauchst nur den Zeigefinger und zwei Töne, die du schon kennst: leer und dritter Bund. Geh zuerst Schritt für Schritt.', riff: 'taschenlampe', eigenes: 'Denk dir eine eigene Reihe aus 0 und 3 aus und schreib sie als Tab auf.' },
         ziel: 'Ich habe fünf Tabs richtig gelesen.',
         hilfe: [
           ['Der Ton schnarrt.', 'Rück mit dem Finger näher ans Bundstäbchen. Oft reicht das schon. Sonst drück ein wenig fester.'],
@@ -123,20 +156,25 @@ export const ETAPPEN = [
         ],
       },
       {
-        id: '1-5', titel: 'Dein erstes Riff', minuten: 20, film: 'riff',
-        kurz: 'Das Riff heißt „Nebelmaschine“. Du brauchst nur eine Saite und zwei Finger.',
+        id: '1-5', titel: 'Ein Riff mit zwei Fingern', minuten: 20, film: 'riff',
+        kurz: 'Das Riff heißt „Nebelmaschine“. Du bleibst auf der dicksten Saite, aber ein zweiter Finger kommt dazu.',
         neu: [
+          { titel: 'Der Ringfinger kommt dazu', schritte: [
+            'Greif mit dem Zeigefinger den dritten Bund, wie du es kennst. Schlag an.',
+            'Lass den Zeigefinger liegen. Setz den Ringfinger auf dieselbe Saite in den fünften Bund, wieder dicht ans Stäbchen. Schlag an.',
+            'Heb nur den Ringfinger ab. Jetzt klingt wieder der dritte Bund.',
+            'Wechsle ein paarmal hin und her, ganz ohne Takt.'] },
           { titel: 'Bau es in kleinen Stücken auf', schritte: [
-            'Finger 1 ist dein Zeigefinger. Er greift im dritten Bund. Finger 3 ist dein Ringfinger. Er greift im fünften Bund.',
-            'Spiel zuerst nur Takt 1 und 2, ganz langsam. Wiederhole sie, bis du nicht mehr nachdenken musst.',
+            'Geh das Riff einmal Schritt für Schritt durch. Die App wartet, bis du weitertippst.',
+            'Schalte dann auf „Im Takt“ und spiel nur Takt 1 und 2. Wiederhole sie, bis du nicht mehr nachdenken musst.',
             'Dann kommen Takt 3 und 4 dazu.',
             'Klappt es dreimal hintereinander, stell das Tempo um fünf höher.'] },
         ],
         werkzeug: 'riff',
-        spielen: { text: 'Schalte das Schlagzeug ein und die Gitarre aus dem Handy aus. Jetzt bist du die Gitarre in der Band.', riff: 'nebelmaschine', eigenes: 'Erfinde ein eigenes Riff aus 0, 3 und 5. Gib ihm einen Namen.' },
+        spielen: { text: 'Klappt es im Takt? Dann schalte oben die Gitarre aus dem Handy aus. Jetzt bist du die Gitarre in der Band.', riff: 'nebelmaschine', eigenes: 'Erfinde ein eigenes Riff aus 0, 3 und 5. Gib ihm einen Namen.' },
         ziel: 'Ich spiele „Nebelmaschine“ zweimal hintereinander mit Schlagzeug.',
         hilfe: [
-          ['Ich komme nicht hinterher.', 'Stell das Tempo auf 50. Langsam und richtig bringt mehr als schnell und holprig.'],
+          ['Ich komme nicht hinterher.', 'Geh zurück zu „Schritt für Schritt“. Dort gibt es keinen Takt. Danach stell das Tempo auf 45.'],
           ['Der Ringfinger kommt nicht hin.', 'Lass den Zeigefinger los und rutsch mit der ganzen Hand hoch. Du kannst am Anfang auch beide Töne mit dem Zeigefinger greifen.'],
           ['Andere Saiten klingen mit.', 'Lass die Finger der Greifhand flach und locker auf den dünneren Saiten liegen, ohne zu drücken. Dann bleiben sie still.'],
         ],
@@ -239,6 +277,9 @@ export const ETAPPEN = [
             'Zeigefinger in den fünften Bund, Mittelfinger in den sechsten, Ringfinger in den siebten, kleiner Finger in den achten.',
             'Geh Ton für Ton hoch. Lass dabei die Finger liegen, die schon greifen. Dann ist der kleine Finger nicht allein.',
             'Geh wieder herunter und heb einen Finger nach dem anderen ab. Heb sie nur ein kleines Stück.'] },
+          { titel: 'Zahlen in den Punkten', schritte: [
+            'Ab jetzt stehen in den Punkten auf dem Griffbrett Zahlen. Sie nennen den Finger: 1 Zeigefinger, 2 Mittelfinger, 3 Ringfinger, 4 kleiner Finger.',
+            'Im Tab nennt die Zahl weiter den Bund. Merk dir: Tab gleich Bund, Punkt gleich Finger.'] },
         ],
         achtung: 'Schmerzt die Hand, hör auf und schüttle sie aus. Zwei Minuten am Tag reichen für diese Übung völlig.',
         spielen: { text: '„Treppenhaus“ ist eine Übung und kein Hit. Aber sie macht deine Finger schnell. Stell das Tempo ruhig auf 50.', riff: 'treppenhaus', eigenes: 'Erfinde eine andere Reihenfolge, zum Beispiel 5, 7, 6, 8.' },
@@ -1481,10 +1522,10 @@ export const KLANG = [
     'Zieh erst jetzt die Kabel. Fass dabei am Stecker an, nicht am Kabel.'] },
 ];
 export const ELTERN = [
-  ['Du musst nicht Gitarre spielen können', ['Die App erklärt alles Schritt für Schritt. Am meisten hilfst du mit Interesse: Lass dir etwas vorspielen, frag nach dem Lieblingsriff, hör zu.']],
+  ['Du musst nicht Gitarre spielen können', ['Die App erklärt alles Schritt für Schritt. Weiß dein Kind nicht, wie es greifen soll, tippt beim Riff auf „Schritt für Schritt“. Dann zeigt eine gezeichnete Hand jeden Ton einzeln und wartet. Am meisten hilfst du mit Interesse: Lass dir etwas vorspielen, frag nach dem Lieblingsriff, hör zu.']],
   ['So bleibt die Lust erhalten', [
     '15 bis 20 Minuten reichen. Lieber oft und kurz als selten und lang.',
-    'Eine Etappe hat fünf Lektionen. Wer fast jeden Tag übt, braucht etwa eine Woche. Zwei oder drei Wochen sind genauso gut.',
+    'Eine Etappe hat fünf Lektionen, die erste hat sechs. Wer fast jeden Tag übt, braucht etwa eine Woche. Zwei oder drei Wochen sind genauso gut.',
     'Etappe 5 mit den Powerchords, die Etappen 6 bis 8 mit den vollen Akkorden und Etappe 10 mit dem großen Solo brauchen mehr Zeit. Rechnet dafür jeweils ruhig mit zwei bis drei Wochen.',
     'Dein Kind entscheidet, wann geübt wird und welche Songs drankommen. Wer selbst bestimmt, bleibt eher dabei.',
     'Ab Etappe 9 erfindet dein Kind eigene Melodien. Dabei gibt es kein Richtig und kein Falsch. Frag lieber: „Welche Stelle gefällt dir am besten?“',

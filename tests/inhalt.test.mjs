@@ -10,11 +10,13 @@ import { AKKORDE, anschlaege, griffe, griffname, klangdauer } from '../js/akkord
 import { TOENE, VIER, TIEF, ALLE, ZUHAUSE, HEIM, KREIS, KREIS2, BAUPLAN, FRAGEN, IDEEN, KARTEN, tiefer, springt, mischeFragen } from '../js/solo.js';
 import { MIDI } from '../js/saiten.js';
 import { packe, oeffne, ausLink, alsText } from '../js/krypto.js';
+import { schritte } from '../js/schritte.js';
+import { handform, lageVon } from '../js/hand.js';
 const ort = p => new URL(`../${p}`, import.meta.url), etappe = l => Number(l.id.split('-')[0]);
 
 test('Zwölf Etappen, lückenlos', () => assert.deepEqual(ETAPPEN.flatMap(e => e.etappen), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]));
 test('Jede Lektion ist vollständig, 15 bis 20 Minuten, Film in beiden Spielrichtungen', () => {
-  assert.equal(LEKTIONEN.length, 50); assert.equal(new Set(LEKTIONEN.map(l => l.id)).size, 50);
+  assert.equal(LEKTIONEN.length, 51); assert.equal(new Set(LEKTIONEN.map(l => l.id)).size, 51);
   for (const l of LEKTIONEN) {
     for (const k of ['id', 'titel', 'kurz', 'ziel']) assert.ok(l[k], `${l.id} ${k}`);
     assert.ok(l.minuten >= 15 && l.minuten <= 20);
@@ -77,7 +79,7 @@ test('Jedes Riff kommt im Lernweg vor', () => {
   for (const r of RIFFS) assert.ok(LEKTIONEN.some(l => l.spielen.riff === r.id), r.id);
 });
 // Wo wird was zum ersten Mal erklärt? Neue Techniken hier eintragen, sonst schlägt der Test an.
-const ERKLAERT = { greifen: '1-4', 'Finger 1': '1-5', 'Finger 3': '1-5', Achtel: '2-2', Saitenwechsel: '2-4', 'A-Saite': '2-4', 'Finger 2': '2-3', 'Finger 4': '2-3', rutschen: '3-1', punktiert: '3-2',
+const ERKLAERT = { greifen: '1-6', 'Finger 1': '1-6', 'Finger 3': '1-5', Achtel: '2-2', Saitenwechsel: '2-4', 'A-Saite': '2-4', 'Finger 2': '2-3', 'Finger 4': '2-3', rutschen: '3-1', punktiert: '3-2',
   Wechselschlag: '4-1', 'erster Bund': '4-2', Akkord: '4-3', Akkordwechsel: '4-4', 'Griff ohne leere Saite': '5-1', 'Griff verschieben': '5-2', 'Griff ab der A-Saite': '5-3', gedaempft: '5-4',
   'Akkord im Wechselschlag': '6-1', 'E-Dur': '6-2', 'A-Dur': '6-3', 'D-Dur': '6-4',
   'A-Moll': '7-1', 'G-Dur': '7-2', 'Wechsel im Schlagmuster': '7-3', 'Powerchord mit #': '7-4',
@@ -116,6 +118,36 @@ test('Keine Lektion verlangt etwas, das noch nicht dran war', () => {
   const platz = id => LEKTIONEN.findIndex(l => l.id === id);
   for (const l of LEKTIONEN) for (const { toene, wechsel, halten } of [RIFFS.find(r => r.id === l.spielen.riff), { toene: ECHOS.find(e => e.id === l.echo?.id)?.toene.map((t, i) => [i, 1, ...t]) }].filter(x => x?.toene)) {
     for (const k of verlangt(toene, wechsel, halten)) assert.ok(ERKLAERT[k] && platz(ERKLAERT[k]) <= platz(l.id), `${l.id} ${l.titel} verlangt ${k}, erklärt in ${ERKLAERT[k] ?? 'keiner Lektion'}`);
+  }
+});
+test('Einstieg: erst greifen, dann Tabs, dann ein Riff mit einem Finger, dann mit zweien', () => {
+  assert.deepEqual(LEKTIONEN.slice(0, 6).map(l => l.id), ['1-1', '1-2', '1-3', '1-6', '1-4', '1-5']);
+  const finger = id => new Set(RIFFS.find(r => r.id === id).toene.map(t => t[4]).filter(Boolean)).size;
+  assert.deepEqual(LEKTIONEN.slice(0, 6).map(l => finger(l.spielen.riff)), [0, 0, 0, 1, 1, 2]);
+  // Fingernummern werden in 2-3 erklärt. Gegriffene Riffs davor nennen den Finger beim Namen
+  for (const l of LEKTIONEN.slice(0, LEKTIONEN.findIndex(m => m.id === '2-3'))) { const r = RIFFS.find(r => r.id === l.spielen.riff); if (r?.toene.some(t => t[4])) assert.ok(r.namen, r.id); }
+});
+test('Schritt für Schritt: jeder Anschlag kommt genau einmal dran, jeder Satz nennt Finger, Saite und Bund', () => {
+  for (const r of RIFFS) {
+    const S = schritte(r); let z = 0, n = 0;
+    for (const s of S) {
+      assert.equal(s.ab, z, r.id); z = s.bis; n += s.mal;
+      assert.ok(s.titel && s.text.endsWith('.'), r.id); assert.doesNotMatch(s.titel + s.text + (s.liste ?? []), /undefined|null|  |,,/, `${r.id}: ${s.text}`);
+      for (const [a, b, f] of s.griff) assert.ok(a >= 0 && a < 6 && b > 0 && f > 0, r.id);
+      if (s.griff.length === 1 && !s.liste && !s.hammer && s.titel !== 'Kurz loslassen') { assert.match(s.titel, /finger, (erste|zweite|dritte|vierte|fünfte|sechste|siebte|achte|neunte)r Bund|Dur|Moll/i); }
+    }
+    assert.equal(z, r.schlaege, r.id); assert.equal(n, anschlaege(r.toene).length, r.id);
+  }
+  const N = schritte(RIFFS.find(r => r.id === 'nebelmaschine'));
+  assert.equal(N[0].text, 'Kein Finger drückt. Schlag die dickste Saite zweimal an.');
+  assert.equal(N[3].text, 'Drück mit dem Ringfinger die dickste Saite im fünften Bund. Schlag sie einmal an.');
+});
+test('Gezeichnete Hand: Fingerkuppen sitzen auf dem richtigen Platz, Finger kreuzen sich nicht', () => {
+  const fx = b => 50 + b * 50, sy = s => 137 - s * 22;
+  for (const r of RIFFS) for (const { griff } of schritte(r)) {
+    const F = handform({ griff, lage: lageVon(griff), fx, sy, kante: 6 });
+    for (const [s, b, f] of griff) assert.deepEqual(F[f - 1].spitze, [fx(b), sy(s)], r.id);
+    F.forEach((q, i) => { if (i) assert.ok(q.k[0] > F[i - 1].k[0]); });
   }
 });
 test('Ab Etappe 4 nennt jede Lektion, worauf sie aufbaut, und nur Früheres', () => {
@@ -200,7 +232,7 @@ test('Verschlüsselung: nur mit dem richtigen Schlüssel lesbar', async () => {
 });
 test('Filme mit Stimme liegen nur verschlüsselt im öffentlichen Teil', () => {
   for (const s of ['rechts', 'links']) {
-    for (const n of ['tabs', 'greifen', 'saitenwechsel', 'lage', 'ueben', 'wechselschlag', 'akkord', 'powerchord', 'griff5', 'saiteweiter', 'daempfen', 'schlagmuster', 'edur', 'adur', 'ddur', 'amoll', 'gdur', 'ohnepause', 'zwischenbund', 'cdur', 'gnachc', 'tonfuerton', 'kapodaster', 'hohesaiten', 'frageantwort', 'fuenftoene', 'nachhause', 'tiefesaiten', 'hammeron', 'eineidee', 'grossessolo']) {
+    for (const n of ['erstergriff', 'tabs', 'greifen', 'saitenwechsel', 'lage', 'ueben', 'wechselschlag', 'akkord', 'powerchord', 'griff5', 'saiteweiter', 'daempfen', 'schlagmuster', 'edur', 'adur', 'ddur', 'amoll', 'gdur', 'ohnepause', 'zwischenbund', 'cdur', 'gnachc', 'tonfuerton', 'kapodaster', 'hohesaiten', 'frageantwort', 'fuenftoene', 'nachhause', 'tiefesaiten', 'hammeron', 'eineidee', 'grossessolo']) {
       assert.ok(MEDIEN[`${n}-${s}`].geheim, n); assert.ok(!existsSync(ort(`medien/${n}-${s}.mp4`)), n);
       assert.ok(!readFileSync(ort(`medien/${n}-${s}.bin`)).subarray(0, 4000).includes('ftyp'), n);
     }

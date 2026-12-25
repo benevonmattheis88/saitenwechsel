@@ -3,12 +3,14 @@
 // halten: Riff Ton für Ton, [ab, Griff] sagt, welchen Akkord die Greifhand dabei hält.
 // begleitung: [ab, Griff] sagt, welchen Akkord die Band dazu spielt. Den greift niemand.
 // teile: Namen der Abschnitte zu je vier Takten bei langen Stücken.
+// namen: Fingernamen statt Fingernummern am Griffbrett, weil die Nummern erst in 2-3 erklärt werden.
 // Diese Datei liest auch video/riff.py. Zwischen den Klammern darum reines JSON lassen.
 export const RIFFS = [
   {
     "id": "nebelmaschine",
     "name": "Nebelmaschine",
-    "tempo": 80,
+    "tempo": 60,
+    "namen": true,
     "schlaege": 16,
     "toene": [
       [0, 1, 0, 0, 0], [1, 1, 0, 0, 0], [2, 1, 0, 3, 1], [3, 1, 0, 0, 0],
@@ -35,8 +37,30 @@ export const RIFFS = [
     ]
   },
   {
+    "id": "ersterton",
+    "name": "Ampel",
+    "tempo": 60,
+    "namen": true,
+    "schlaege": 16,
+    "toene": [[0, 4, 0, 0, 0], [4, 4, 0, 3, 1], [8, 4, 0, 0, 0], [12, 4, 0, 3, 1]]
+  },
+  {
+    "id": "taschenlampe",
+    "name": "Taschenlampe",
+    "tempo": 56,
+    "namen": true,
+    "schlaege": 16,
+    "toene": [
+      [0, 1, 0, 0, 0], [1, 1, 0, 0, 0], [2, 2, 0, 3, 1],
+      [4, 1, 0, 0, 0], [5, 1, 0, 0, 0], [6, 2, 0, 3, 1],
+      [8, 2, 0, 3, 1], [10, 2, 0, 0, 0],
+      [12, 2, 0, 3, 1], [14, 2, 0, 0, 0]
+    ]
+  },
+  {
     "id": "riesenschritte",
     "name": "Riesenschritte",
+    "namen": true,
     "tempo": 72,
     "schlaege": 16,
     "toene": [

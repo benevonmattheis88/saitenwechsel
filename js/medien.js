@@ -116,6 +116,18 @@ export const MEDIEN = {
     "sekunden": 44,
     "geheim": true
   },
+  "erstergriff-links": {
+    "datei": "medien/erstergriff-links.bin?v=5d3a25ac5b",
+    "bild": "medien/erstergriff-links.jpg",
+    "sekunden": 53,
+    "geheim": true
+  },
+  "erstergriff-rechts": {
+    "datei": "medien/erstergriff-rechts.bin?v=dba2d1774c",
+    "bild": "medien/erstergriff-rechts.jpg",
+    "sekunden": 53,
+    "geheim": true
+  },
   "erstessolo-links": {
     "datei": "medien/erstessolo-links.mp4?v=01884e46e2",
     "bild": "medien/erstessolo-links.jpg",
@@ -355,14 +367,14 @@ export const MEDIEN = {
     "sekunden": 28
   },
   "riff-links": {
-    "datei": "medien/riff-links.mp4?v=315f869b5d",
+    "datei": "medien/riff-links.mp4?v=1abb5a7e58",
     "bild": "medien/riff-links.jpg",
-    "sekunden": 47
+    "sekunden": 56
   },
   "riff-rechts": {
-    "datei": "medien/riff-rechts.mp4?v=59a312649d",
+    "datei": "medien/riff-rechts.mp4?v=c083beb777",
     "bild": "medien/riff-rechts.jpg",
-    "sekunden": 47
+    "sekunden": 56
   },
   "riff2-links": {
     "datei": "medien/riff2-links.mp4?v=f4d460aada",

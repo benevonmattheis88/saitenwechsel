@@ -2,29 +2,32 @@
 import { svg } from './html.js';
 import { FARBEN, DICKE, NAMEN, LANG } from './saiten.js';
 import { anschlaege, griffe } from './akkorde.js';
+import { handbild, lageVon, PLATZ } from './hand.js';
 
 const B = 360, SATTEL = 50, ENDE = 352, OBEN = 20, ABSTAND = 26, HOLZ_H = ABSTAND * 5 + 28;
 export const bundX = (n, buende = 5) => SATTEL + (ENDE - 6 - SATTEL) * (1 - 2 ** (-n / 12)) / (1 - 2 ** (-buende / 12));
 export const saiteY = s => OBEN + (5 - s) * ABSTAND;
 export const fingerX = (bund, buende = 5) => bund === 0 ? SATTEL - 14 : bundX(bund, buende) - Math.min(16, (bundX(bund, buende) - bundX(bund - 1, buende)) / 2);
 
-export function griffbrett({ seite, buende = 5, beiTipp } = {}) {
+// hand: true zeichnet die Greifhand mit, dann gibt es greife(). blass: Saiten, die gerade keine Rolle spielen
+export function griffbrett({ seite, buende = 5, beiTipp, hand = false, blass = [] } = {}) {
   const X = x => seite === 'links' ? B - x : x;
   const band = (a, b) => ({ x: Math.min(X(a), X(b)), width: Math.abs(b - a) });
-  const saiten = [], ebene = svg('g');
+  const saiten = [], ebene = svg('g'), handebene = svg('g'), zahlen = [];
+  let lage = 1;
   // Mit Kapodaster im dritten Bund zählen die Bünde ab der Klemme neu. Die Punkte auf dem Holz bleiben, wo sie sind, und liegen darum in anderen Bünden.
   const perlen = L => svg('g', L.filter(n => n <= buende).map(n => svg('circle', { cx: X((bundX(n - 1, buende) + bundX(n, buende)) / 2), cy: OBEN + 2.5 * ABSTAND, r: 5, fill: 'var(--perle)' })));
   const ohne = perlen([3, 5, 7, 9]), mit = perlen([2, 4, 6]), klemme = svg('rect', { x: X(SATTEL) - 7, y: OBEN - 19, width: 14, height: HOLZ_H + 10, rx: 7, fill: 'var(--lack)', stroke: 'var(--buehne)', 'stroke-width': 2 });
   const kapo = ja => { ohne.style.display = ja ? 'none' : ''; mit.style.display = klemme.style.display = ja ? '' : 'none'; };
-  const bild = svg('svg.griffbrett', { viewBox: `0 0 ${B} 188`, role: 'img', 'aria-label': `Griffbrett, ${seite === 'links' ? 'Linkshänder-Gitarre, Sattel rechts' : 'rechtsherum, Sattel links'}` },
+  const bild = svg('svg.griffbrett', { viewBox: hand ? `0 ${-PLATZ} ${B} ${188 + PLATZ}` : `0 0 ${B} 188`, role: 'img', 'aria-label': `Griffbrett, ${seite === 'links' ? 'Linkshänder-Gitarre, Sattel rechts' : 'rechtsherum, Sattel links'}` },
     svg('rect', { ...band(SATTEL, ENDE), y: OBEN - 14, height: HOLZ_H, fill: 'var(--holz)' }),
     ohne, mit,
     Array.from({ length: buende }, (_, i) => svg('line', { x1: X(bundX(i + 1, buende)), x2: X(bundX(i + 1, buende)), y1: OBEN - 14, y2: OBEN - 14 + HOLZ_H, stroke: 'var(--draht)', 'stroke-width': 3 })),
     svg('line', { x1: X(SATTEL), x2: X(SATTEL), y1: OBEN - 14, y2: OBEN - 14 + HOLZ_H, stroke: 'var(--perle)', 'stroke-width': 7 }),
-    FARBEN.map((f, s) => saiten[s] = svg('line.saite', { x1: X(28), x2: X(ENDE), y1: saiteY(s), y2: saiteY(s), stroke: f, 'stroke-width': DICKE[s] })),
-    FARBEN.map((f, s) => svg('text.saitenname', { x: X(13), y: saiteY(s) + 5, fill: f }, NAMEN[s])),
-    Array.from({ length: buende }, (_, i) => svg('text.bundzahl', { x: X((bundX(i, buende) + bundX(i + 1, buende)) / 2), y: OBEN + HOLZ_H + 6 }, i + 1)),
-    klemme, ebene);
+    FARBEN.map((f, s) => saiten[s] = svg('line.saite', { x1: X(28), x2: X(ENDE), y1: saiteY(s), y2: saiteY(s), stroke: f, 'stroke-width': DICKE[s], opacity: blass.includes(s) ? 0.3 : 1 })),
+    FARBEN.map((f, s) => svg('text.saitenname', { x: X(13), y: saiteY(s) + 5, fill: f, opacity: blass.includes(s) ? 0.45 : 1 }, NAMEN[s])),
+    Array.from({ length: buende }, (_, i) => zahlen[i + 1] = svg('text.bundzahl', { x: X((bundX(i, buende) + bundX(i + 1, buende)) / 2), y: OBEN + HOLZ_H + 6 }, i + 1)),
+    klemme, handebene, ebene);
   kapo(false);
   if (beiTipp) bild.append(...FARBEN.flatMap((_, s) => Array.from({ length: buende + 1 }, (_, b) => {
     const a = b ? bundX(b - 1, buende) + (b === 1 ? 4 : 0) : 0, e = b ? bundX(b, buende) : SATTEL + 4;
@@ -42,8 +45,15 @@ export function griffbrett({ seite, buende = 5, beiTipp } = {}) {
         if (ziel && b) return svg('g', { opacity: blass ? 0.55 : 1 }, svg('circle.zielring', { cx: x, cy: y, r: 13, fill: 'var(--buehne)', stroke: 'var(--hell)', 'stroke-width': 2.6 }), svg('circle', { cx: x, cy: y, r: 10, fill: f }), zeichen ? svg('text.finger', { x, y: y + 5 }, zeichen) : null);
         if (ziel) return svg('g', { opacity: blass ? 0.55 : 1 }, svg('circle.zielring', { cx: x, cy: y, r: 12, fill: 'var(--buehne)', stroke: 'var(--hell)', 'stroke-width': 2.6 }), svg('circle', { cx: x, cy: y, r: 6.8, fill: f }));
         return b === 0 ? svg('circle', { cx: x, cy: y, r: 8.5, fill: an ? f : 'var(--buehne)', stroke: f, 'stroke-width': 3.5, opacity: blass ? 0.35 : 1 })
-          : svg('g', { opacity: blass ? 0.35 : 1 }, svg('circle', { cx: x, cy: y, r: 12.5, fill: f, stroke: 'var(--buehne)', 'stroke-width': 2.5 }), zeichen ? svg('text.finger', { x, y: y + 5 }, zeichen) : null);
+          : svg('g', { opacity: blass ? 0.35 : 1 }, svg('circle', { cx: x, cy: y, r: hand ? 9 : 12.5, fill: f, stroke: 'var(--buehne)', 'stroke-width': 2.5 }), zeichen ? svg('text.finger', { x, y: y + 5 }, zeichen) : null);
       }));
+    },
+    // Die Hand greift griff: [[Saite, Bund, Finger]], leer = Finger schweben. name steht auf dem Handrücken. neueLage: nur nötig, solange noch nichts gegriffen wurde
+    greife(griff, name = '', neueLage) {
+      lage = lageVon(griff, neueLage ?? lage);
+      const orte = griff.map(([s, b, f]) => { const L = griff.filter(q => q[1] === b); return [s, b, f, L.length === 3 ? -8 * L.filter(q => q[0] > s).length : 0]; });
+      handebene.replaceChildren(handbild({ X, name, griff: orte, lage, fx: b => fingerX(b, buende), sy: saiteY, kante: OBEN - 14 }));
+      zahlen.forEach((z, b) => z.classList.toggle('an', griff.some(q => q[1] === b)));
     },
     schwinge(s) { const l = saiten[s]; l.classList.remove('schwingt'); l.getBoundingClientRect(); l.classList.add('schwingt'); },
   };
@@ -104,6 +114,8 @@ export function tab({ toene, schlaege, halten, wechsel = false, zaehler = true, 
   }
   return {
     bild: zeilen,
+    // ohne Takt: alle Zahlen von ab bis vor bis leuchten
+    markiere(ab, bis) { for (const m of marken) m.g.classList.toggle('an', m.t[0] >= ab && m.t[0] < bis); },
     // zeit in Schlägen, negativ oder null = steht
     zeige(zeit) {
       for (const m of marken) m.g.classList.toggle('an', zeit != null && zeit >= m.t[0] && zeit < m.t[0] + m.t[1]);

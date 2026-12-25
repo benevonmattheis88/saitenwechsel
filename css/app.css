@@ -156,3 +156,11 @@ input[type=range] { width: 100%; height: 30px; accent-color: var(--lack); }
 .willkommen { padding-bottom: 40px; padding-top: calc(28px + env(safe-area-inset-top)); } .willkommen .marke-gross { font-size: 47px; } .willkommen .kurz { margin-top: 10px; } .willkommen details { margin-top: 12px; font-size: 16px; } .willkommen .richtungswahl { margin: 10px 0; }
 .meldung { position: fixed; z-index: 9; inset: auto 12px calc(84px + env(safe-area-inset-bottom)); max-width: 520px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: 12px; background: var(--platte); border: 2px solid var(--tinte); font-weight: 600; } .meldung button { min-height: 44px; padding: 0 14px; border-radius: 10px; background: var(--rot); color: #fff; font-weight: 700; white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+
+/* Schritt für Schritt: die Greifhand und ein Satz je Griff */
+.fingerform { fill: none; stroke: var(--lackdunkel); stroke-width: 23; stroke-linecap: round; } .fingerrand { fill: none; stroke: var(--buehne); stroke-width: 28; stroke-linecap: round; } .fingerform.greift { stroke: var(--lack); }
+.handflaeche { fill: var(--lackdunkel); stroke: var(--lackdunkel); stroke-width: 22; stroke-linejoin: round; } .flaecherand { fill: var(--buehne); stroke: var(--buehne); stroke-width: 27; stroke-linejoin: round; } .nagel { fill: #7fb3c1; } .handname { fill: #fff; font-size: 14.5px; }
+.bundzahl.an { fill: var(--hell); font-size: 21px; font-weight: 850; }
+.weise, .schrittweise { display: grid; gap: 12px; } .instrument p { margin: 0; } .schrittzahl { text-align: center; font-size: 15px; font-weight: 600; color: var(--hellleise); } .schrittweise { gap: 6px; } .schrittweise .erkannt { font-size: 21.5px; } .schrittweise .rat { min-height: 76px; font-size: 17px; } .griffliste { display: grid; gap: 2px; justify-content: center; font-size: 15px; font-weight: 600; } .griffliste:empty, .schrittzahl:empty { display: none; }
+.bildtext { font-size: 14.5px; line-height: 1.4; color: var(--hellleise); text-align: center; text-wrap: balance; }
+.schrittweise .tabs.weg { display: none; }
