@@ -1,6 +1,6 @@
 import { el, svg, zeichen } from './html.js';
 import { stand, merke, istFertig, vonVorn, festhalten } from './speicher.js';
-import { ETAPPEN, LEKTIONEN, lektion, RICHTUNG, RICHTUNG_HINWEIS, RICHTUNG_FINDEN, ELTERN } from './inhalt.js';
+import { ETAPPEN, LEKTIONEN, lektion, RICHTUNG, RICHTUNG_HINWEIS, RICHTUNG_FINDEN, ELTERN, KLANG } from './inhalt.js';
 import { FARBEN, DICKE, LANG } from './saiten.js';
 import { gitarre } from './ton.js';
 import { metronom, stimmen, riffspieler, riffwahl, mischer, echo, quiz, griffbilder, allesAus } from './werkzeuge.js';
@@ -8,6 +8,7 @@ import { riffsZumAufwaermen } from './aufwaermen.js';
 import { RIFFS } from './riffs.js';
 import { film, ladeAlle, wieViele } from './film.js';
 import { ausLink } from './krypto.js';
+import { steckerbild } from './steckerbild.js';
 
 const wurzel = document.getElementById('app');
 const etappeVon = l => ETAPPEN.find(w => w.lektionen?.includes(l));
@@ -105,7 +106,7 @@ function lektionsseite(l) {
   const geraet = { stimmen: () => stimmen({ kapo: l.kapo ? false : undefined }), metronom: () => metronom({ tempo: l.tempo }), quiz: () => quiz({ seite: stand.seite }), riff: () => riffspieler({ id: l.spielen.riff, seite: stand.seite }) }[l.werkzeug];
   const spiel = l.werkzeug === 'riff' ? null : nutze(l.spielen.auswahl ? alleRiffs('kellerlicht') : l.spielen.trommel ? metronom({ tempo: l.spielen.trommel, trommel: true }) : riffspieler({ id: l.spielen.riff, seite: stand.seite, mitGitarre: l.spielen.riff !== 'einton', kapo: l.kapo }));
   return el('main.lektion', kopf(`${etappenname(etappe.etappen)}, Lektion ${nr + 1}`, '#/'), el('h1', l.titel), el('p.kurz', l.kurz), basis, warm,
-    el('section.teil', el('h2', 'Neu'), f, l.neu.map(n => [el('h3', n.titel), liste(n.schritte, n.schritte.length > 1 ? 'ol' : 'ul.ohne')]), l.achtung ? el('p.achtung', l.achtung) : null, l.griffe ? nutze(griffbilder({ namen: l.griffe, seite: stand.seite, verzerrt: l.griffe.some(g => /5/.test(g)), kapo: l.kapo })) : null, geraet ? nutze(geraet()) : null),
+    el('section.teil', el('h2', 'Neu'), f, l.neu.map(n => [el('h3', n.titel), liste(n.schritte, n.schritte.length > 1 ? 'ol' : 'ul.ohne')]), l.achtung ? el('p.achtung', l.achtung) : null, l.griffe ? nutze(griffbilder({ namen: l.griffe, seite: stand.seite, verzerrt: l.griffe.some(g => /5/.test(g)), kapo: l.kapo })) : null, geraet ? nutze(geraet()) : null, l.klang ? el('p', 'Zum Nachlesen: ', el('a', { href: '#/werkzeuge/klang' }, 'Klang und Kopfhörer')) : null),
     l.richtung ? el('section.teil', el('h2', RICHTUNG_FINDEN.titel), RICHTUNG_FINDEN.text.map(t => el('p', t)), liste(RICHTUNG_FINDEN.schritte), el('button.neben', { onclick: waehleRichtung }, 'Spielrichtung einstellen')) : null,
     l.echo ? el('section.teil', el('h2', 'Hör-Echo'), el('p', l.echo.text), nutze(echo({ id: l.echo.id, seite: stand.seite }))) : null,
     el('section.teil', el('h2', 'Musik machen'), el('p', l.spielen.text), spiel, el('p', el('b', 'Oder nach deiner Art: '), l.spielen.eigenes)),
@@ -130,6 +131,7 @@ const GERAETE = {
   mischen: ['Riffs mischen', 'Alte Riffs im Wechsel, gut zum Aufwärmen', () => mischer({ riffe: riffsZumAufwaermen(null, stand.fertig), seite: stand.seite })],
   echo: ['Hör-Echo', 'Zuhören und nachspielen. Wenn du willst, hört das Handy mit.', () => echo({ id: stand.echo, seite: stand.seite, waehlbar: true })],
   quiz: ['Tabs lesen üben', 'Zahl sehen, Stelle finden', () => quiz({ seite: stand.seite })],
+  klang: ['Klang und Kopfhörer', 'Verstärker, Kopfhörer und Schalter erklärt', () => ({ ende() {}, bild: el('div', KLANG.map(k => el('section.teil', el('h2', k.titel), k.bild ? steckerbild() : null, k.schritte ? liste(k.schritte) : liste(k.punkte, 'ul'), k.zusatz ? el('p', k.zusatz) : null, k.achtung ? el('p.achtung', k.achtung) : null))) })],
 };
 const werkzeuge = () => el('main', kopf('Werkzeuge'), el('h1', 'Werkzeuge'), el('ul.geraete', Object.entries(GERAETE).map(([k, [n, t]]) => el('li', el('a', { href: `#/werkzeuge/${k}` }, el('b', n), el('span', t), zeichen('weiter'))))), leiste('#/werkzeuge'));
 const werkzeug = k => el('main', kopf('Werkzeuge', '#/werkzeuge'), el('h1', GERAETE[k][0]), nutze(GERAETE[k][2]()), leiste('#/werkzeuge'));

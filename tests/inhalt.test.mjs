@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { ETAPPEN, LEKTIONEN, ELTERN, RICHTUNG_FINDEN } from '../js/inhalt.js';
+import { ETAPPEN, LEKTIONEN, ELTERN, RICHTUNG_FINDEN, KLANG } from '../js/inhalt.js';
 import { RIFFS } from '../js/riffs.js';
 import { MEDIEN } from '../js/medien.js';
 import { ECHOS, echoAufgabe } from '../js/echo.js';
@@ -166,4 +166,11 @@ test('Offline-Liste nennt jede Datei der App', () => {
   const sw = readFileSync(ort('sw.js'), 'utf8');
   for (const d of readdirSync(ort('js'))) assert.ok(sw.includes(`"js/${d}"`), d);
   for (const [, d] of sw.matchAll(/"([^"]+\.\w+)"/g)) assert.ok(existsSync(ort(d)), d);
+});
+test('Verzerrung: Der Schalter wird erklärt, bevor jemand den Gain aufdrehen soll', () => {
+  const erste = LEKTIONEN.findIndex(l => /Gain (etwas|ein Stück) auf/.test(JSON.stringify(l)));
+  assert.equal(LEKTIONEN[erste].id, '3-4'); assert.match(JSON.stringify(LEKTIONEN[erste].neu), /leiser.*Schalter für Overdrive.*Gain etwas auf/);
+  for (const k of KLANG) assert.ok(k.titel && (k.schritte ?? k.punkte).length >= 3, k.titel);
+  assert.match(JSON.stringify(KLANG[0]), /auf null.*langsam lauter.*erst dann auf/);
+  assert.doesNotMatch(JSON.stringify([KLANG, ELTERN, LEKTIONEN.map(l => [l.neu, l.hilfe])]), /Harley|Thomann|OneOdio|Samsung/i);
 });

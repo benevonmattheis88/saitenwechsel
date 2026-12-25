@@ -4,6 +4,7 @@ Eine Web-App zum E-Gitarrelernen für Anfängerinnen und Anfänger, auf Deutsch 
 
 - kurze Filme, Übungen und ein kleines Ziel je Lektion
 - Griffbrett, Tabs, Schlagzeug zum Mitspielen, Metronom, Stimmgerät und Referenztöne
+- Seite „Klang und Kopfhörer“: Verstärker, Kopfhörer und Schalter an der Gitarre einfach erklärt
 - Hör-Echo: einen Takt nach Gehör nachspielen. Auf Wunsch hört das Handy zu und zeigt, welche Töne stimmen. Der Ton wird nur im Arbeitsspeicher verglichen, nichts wird gespeichert oder verschickt.
 - umschaltbar: rechtsherum oder Linkshänder-Gitarre. Gespiegelt werden Griffbrett und Filme, nie die Tabs.
 - läuft nach dem ersten Besuch ohne Internet, ohne Anmeldung, Werbung und Tracking. Alles bleibt auf dem Gerät.

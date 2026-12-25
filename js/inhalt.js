@@ -1,8 +1,9 @@
-// Der ganze Lernweg in zwölf Etappen, eine je Bund. Etappe 1 bis 6 sind ausgebaut, die übrigen sind als Vorschau angelegt.
+// Der ganze Lernweg in zwölf Etappen, eine je Bund. Etappe 1 bis 8 sind ausgebaut, die übrigen sind als Vorschau angelegt.
 // Eine Etappe ist etwa eine Woche, darf aber länger dauern. Die App nennt deshalb keine Wochen.
 // Jede Lektion hat denselben Ablauf: warm werden, Neues, Musik machen, Ziel. "greif"/"schlag" statt linke/rechte Hand.
 // Grundsatz: Eine Lektion verlangt nur, was schon dran war, und bringt höchstens eine neue Sache. tests/inhalt.test.mjs prüft das an den Riffs.
 // Die id bleibt fest, auch wenn sich die Reihenfolge ändert, sonst gehen Haken verloren. echo: kurze Hörübung aus js/echo.js. youtube: mit werkzeuge/links_pruefen.mjs geprüft. sprache 'en' wird in der App gekennzeichnet.
+// klang: true zeigt den Link zur Seite „Klang und Kopfhörer“ (KLANG weiter unten).
 // basis: [[Lektion, was von dort gebraucht wird]], steht ab Etappe 4 oben. griffe: Griffbilder aus js/akkorde.js
 export const ETAPPEN = [
   {
@@ -18,7 +19,8 @@ export const ETAPPEN = [
             'Leg den Unterarm der Schlaghand locker oben auf den Korpus. Er hält die Gitarre fest.',
             'Nimm die Greifhand kurz weg. Bleibt die Gitarre liegen? Dann sitzt du richtig. Die Greifhand soll nur greifen, nicht tragen.',
             'Rücken gerade, Schultern locker. Der Hals zeigt leicht nach oben.'] },
-          { titel: 'Finde die Teile', schritte: ['Zeig an deiner Gitarre auf Wirbel, Sattel, Bünde, Tonabnehmer, Steg, Regler und Buchse. Deine Gitarre kann etwas anders aussehen als im Video.'] },
+          { titel: 'Finde die Teile', schritte: ['Zeig an deiner Gitarre auf Wirbel, Sattel, Bünde, Tonabnehmer, Steg, Regler und Buchse. Deine Gitarre kann etwas anders aussehen als im Video.',
+            'Hat deine Gitarre einen Hebel am Steg? Lass ihn am Anfang weg. Er verändert die Spannung der Saiten und verstimmt sie leicht.'] },
         ],
         richtung: true,
         spielen: { text: 'Schlag auf jede Eins die tiefe E-Saite an. Das ist die dickste. Dein Daumen reicht dafür.', riff: 'einton', eigenes: 'Nimm eine andere Saite, die dir dazu gefällt.' },
@@ -44,6 +46,7 @@ export const ETAPPEN = [
             'Folge der Saite bis zu ihrem Wirbel. Dreh ihn langsam und nur ein kleines Stück.',
             'Zu tief? Dreh, bis der Ton steigt und die Nadel in der Mitte steht.',
             'Zu hoch? Dreh erst etwas zu tief und dann von unten wieder hoch. So hält die Stimmung länger.'] },
+          { titel: 'Mit einem Stimmgerät zum Anklemmen', schritte: ['Klemm es an den Kopf der Gitarre. Es spürt, wie das Holz schwingt, und klappt deshalb auch, wenn es laut ist. Viele Geräte zeigen für die H-Saite ein B an. Das ist die englische Schreibweise für denselben Ton.'] },
         ],
         achtung: 'Wird der Ton viel zu hoch, dreh sofort zurück. Zu straffe Saiten können reißen. Halt dein Gesicht beim Stimmen nicht direkt über die Saiten.',
         werkzeug: 'stimmen',
@@ -68,8 +71,9 @@ export const ETAPPEN = [
             'Dreh die Lautstärke am Verstärker ganz auf null. Der Regler heißt meist Volume oder Master.',
             'Steck das Kabel in die Buchse deiner Gitarre und in den Eingang des Verstärkers. Er heißt oft Input.',
             'Schalte den Verstärker ein. Dreh den Lautstärkeregler an der Gitarre ganz auf.',
-            'Steck den Kopfhörer ein, aber setz ihn noch nicht auf. Dreh die Lautstärke langsam hoch, bis du die Gitarre leise hörst. Setz ihn erst dann auf.',
-            'Für einen klaren Klang: Gain niedrig, Bass, Middle und Treble auf die Mitte.',
+            'Steck den Kopfhörer in seine Buchse am Verstärker, aber setz ihn noch nicht auf. Dreh die Lautstärke langsam hoch, bis du die Gitarre leise hörst. Setz ihn erst dann auf.',
+            'Für einen klaren Klang: Bass, Middle und Treble auf die Mitte, Gain niedrig. Gibt es einen Schalter für Overdrive, bleibt er aus.',
+            'Hat deine Gitarre einen Schalter für den Klang? Stell ihn zum Steg hin. Das klingt hell und passt gut zu Rock.',
             'Am Ende: Lautstärke auf null, ausschalten, dann erst das Kabel ziehen.'] },
           { titel: 'Plektrum halten', schritte: [
             'Krümm den Zeigefinger deiner Schlaghand. Leg das Plektrum seitlich auf das vorderste Glied, die Spitze zeigt zu den Saiten.',
@@ -78,6 +82,7 @@ export const ETAPPEN = [
             'Schlag nach unten an, Richtung Boden. Die Bewegung kommt aus dem Handgelenk.'] },
         ],
         achtung: 'Laute Kopfhörer schaden den Ohren, und zwar bleibend. Fang immer leise an.',
+        klang: true,
         werkzeug: 'metronom', tempo: 60,
         spielen: { text: 'Lass den Motor laufen: auf jeden Schlag ein Abschlag auf der tiefen E-Saite.', riff: 'motor', eigenes: 'Spiel erst ganz leise und werde immer lauter. Danach umgekehrt.' },
         ziel: 'Ich schaffe 16 gleichmäßige Abschläge mit dem Metronom.',
@@ -85,7 +90,7 @@ export const ETAPPEN = [
           ['Es kommt kein Ton.', 'Prüf der Reihe nach: Kabel ganz drin? Lautstärke an der Gitarre auf? Lautstärke und Gain am Verstärker auf? Steckt noch ein Kopfhörer? Dann ist der Lautsprecher meist stumm.'],
           ['Es brummt.', 'Etwas Brummen ist normal. Geh vom Fernseher und von Ladegeräten weg und dreh den Gain zurück.'],
           ['Das Plektrum dreht sich weg.', 'Das passiert allen. Schieb es zurecht und spiel weiter. Ein dünnes Plektrum ist am Anfang leichter.'],
-          ['Mit Kopfhörer höre ich das Handy nicht.', 'Viele Verstärker haben einen Eingang für Musik, oft AUX genannt, oder Bluetooth. Dann kommt das Handy mit auf den Kopfhörer. Sonst leg ein Ohr frei.'],
+          ['Mit Kopfhörer höre ich das Handy nicht.', 'Viele Verstärker haben einen Eingang für Musik, oft AUX genannt, oder Bluetooth. Dann kommt das Handy mit auf den Kopfhörer. Wie das geht, steht bei den Werkzeugen unter „Klang und Kopfhörer“. Sonst leg ein Ohr frei.'],
         ],
         youtube: [
           { id: 'tzzy1CYEm8s', titel: 'Das Plektrum richtig halten, drei Tipps', kanal: 'Matthias Koop', dauer: '5 min' },
@@ -217,7 +222,7 @@ export const ETAPPEN = [
         hilfe: [
           ['Ich treffe die falsche Saite.', 'Leg den Handballen der Schlaghand ganz leicht auf den Steg. Von dort findest du die Saiten auch ohne hinzuschauen.'],
           ['Das Plektrum bleibt hängen.', 'Nur die Spitze soll die Saite berühren. Halt es etwas kürzer und geh nicht so tief zwischen die Saiten.'],
-          ['Es brummt alles durcheinander.', 'Dreh den Gain am Verstärker herunter und üb zuerst nur das Stoppen, ganz ohne Takt.'],
+          ['Es brummt alles durcheinander.', 'Stell den Verstärker auf klaren Klang, also Overdrive aus und Gain niedrig. Üb dann zuerst nur das Stoppen, ganz ohne Takt.'],
         ],
         youtube: [
           { id: 'XVT7CQ3IQkg', titel: 'Wenn du die Saiten nicht triffst', kanal: 'Bernd Kiltz - Gitarrenvideos', dauer: '8 min' },
@@ -356,9 +361,14 @@ export const ETAPPEN = [
             'Schreib dir das Riff als Tab auf Papier. So merkst du es dir schneller.',
             'Teil es in zwei Hälften. Üb die erste, bis sie dreimal hintereinander klappt. Dann die zweite.',
             'Verbinde beide. Der Rhythmus fängt mit lang und kurz an, das kennst du schon.'] },
-          { titel: 'Der richtige Klang', schritte: ['Dreh am Verstärker den Gain etwas auf. Das Original klingt so tief, weil die Gitarre dort durch einen Effekt läuft. Deine klingt höher, und das ist richtig so.'] },
+          { titel: 'Der richtige Klang', schritte: [
+            'Dreh den Verstärker zuerst leiser. Verzerrt klingt es schnell viel lauter.',
+            'Such am Verstärker den Schalter für Overdrive und schalte ihn ein. Oft sitzt er neben der Buchse für das Gitarrenkabel. Ist er aus, bewirkt der Gain-Regler bei manchen Verstärkern nichts.',
+            'Dreh den Gain etwas auf und dann die Lautstärke langsam wieder hoch.',
+            'Klingt es höher als im Original? Das ist richtig so. Dort läuft die Gitarre durch einen Effekt, der sie tiefer macht.'] },
         ],
         spielen: { text: 'Spiel das Riff zum Schlagzeug. Fang bei 60 an und geh in kleinen Schritten höher. Das Original liegt bei etwa 120, aber das hat Zeit.', trommel: 60, eigenes: 'Spiel das Riff erst leise und beim zweiten Mal laut. Genau so baut auch der Song Spannung auf.' },
+        klang: true,
         ziel: 'Ich spiele das Riff von „Seven Nation Army“ einmal durch, egal wie langsam.',
         hilfe: [
           ['Das Video ist mir zu schnell.', 'Tippe bei YouTube auf das Zahnrad und stell die Geschwindigkeit auf 0,75 oder 0,5.'],
@@ -486,7 +496,7 @@ export const ETAPPEN = [
       {
         id: '4-4', titel: 'Zwei Powerchords', minuten: 20, film: 'powerchord',
         kurz: 'Powerchords sind die Akkorde der Rockmusik. Die ersten zwei sind leicht, denn den Griff hast du schon gelernt.',
-        basis: [['4-3', 'Der Griff von E-Moll'], ['2-4', 'Saiten treffen und still halten'], ['3-4', 'Den Gain etwas aufdrehen']],
+        basis: [['4-3', 'Der Griff von E-Moll'], ['2-4', 'Saiten treffen und still halten'], ['3-4', 'Overdrive und Gain einstellen']],
         neu: [
           { titel: 'E5: die tiefe Hälfte von E-Moll', schritte: [
             'Greif E-Moll wie in der letzten Lektion.',
@@ -496,9 +506,9 @@ export const ETAPPEN = [
             'Setz beide Finger zusammen eine Saite weiter, auf die D-Saite und die G-Saite. Der Bund bleibt gleich.',
             'Fang den Abschlag bei der leeren A-Saite an und hör nach der G-Saite auf.',
             'Üb den Wechsel erst ohne Anschlag, bis beide Finger gleichzeitig landen.'] },
-          { titel: 'Etwas mehr Rock', schritte: ['Mach den Verstärker leiser und dreh dann den Gain ein Stück auf, so wie bei „Seven Nation Army“.'] },
+          { titel: 'Etwas mehr Rock', schritte: ['Mach den Verstärker leiser, schalte Overdrive ein und dreh den Gain ein Stück auf, so wie bei „Seven Nation Army“.'] },
         ],
-        griffe: ['E5', 'A5'],
+        griffe: ['E5', 'A5'], klang: true,
         spielen: { text: 'Bei „Starkstrom“ wechselst du viermal zwischen E5 und A5. Die Akkorde klingen lang, so hast du Zeit zum Umgreifen.', riff: 'starkstrom', eigenes: 'Erfinde eine eigene Reihenfolge aus E5 und A5.' },
         ziel: 'Ich wechsle viermal zwischen E5 und A5, ohne aus dem Takt zu kommen.',
         hilfe: [
@@ -636,7 +646,7 @@ export const ETAPPEN = [
             'Im Tab steht dafür P.M. Das kommt vom englischen „palm mute“, also mit dem Handballen dämpfen.'] },
         ],
         echo: { id: 'rhythmus', text: 'Diese Übung kennst du aus „Der Puls“. Spiel die Töne heute gedämpft nach.' },
-        spielen: { text: 'Bei „Lokomotive“ stampft ein Takt gedämpft, dann klingt der Akkord. Mit etwas mehr Gain hörst du den Unterschied am besten.', riff: 'lokomotive', eigenes: 'Werde im gedämpften Takt immer lauter und lass dann den Akkord krachen.' },
+        spielen: { text: 'Bei „Lokomotive“ stampft ein Takt gedämpft, dann klingt der Akkord. Mit Overdrive und etwas mehr Gain hörst du den Unterschied am besten.', riff: 'lokomotive', eigenes: 'Werde im gedämpften Takt immer lauter und lass dann den Akkord krachen.' },
         ziel: 'Ich spiele einen Takt gedämpft und einen offen, und man hört den Unterschied.',
         hilfe: [
           ['Ich höre nur ein Klopfen.', 'Der Handballen liegt zu weit vorn oder zu schwer auf. Rück näher zum Steg und leg ihn nur ab, ohne zu drücken.'],
@@ -668,7 +678,7 @@ export const ETAPPEN = [
         hilfe: [
           ['Der Wechsel kommt immer zu spät.', 'Lass den letzten Schlag vor dem Wechsel weg. Diese kleine Pause gibt dir Zeit, und kaum jemand merkt sie.'],
           ['Im Video werden andere Griffe gezeigt.', 'Das sind volle Akkorde. Die lernst du ab Etappe 6. Powerchords sind die kurze Fassung davon: derselbe Grundton, weniger Finger.'],
-          ['Es klingt dünn.', 'Dreh den Gain etwas auf und prüf, ob beide Finger wirklich drücken.'],
+          ['Es klingt dünn.', 'Ist Overdrive an? Dann dreh den Gain etwas auf und prüf, ob beide Finger wirklich drücken.'],
           ['Heute klappt es nicht.', 'Dann spiel zum Schluss etwas, das du gut kannst. Morgen fängst du mit nur zwei Akkorden wieder an.'],
         ],
         youtube: [
@@ -809,7 +819,7 @@ export const ETAPPEN = [
             'Zwischendurch wird der Song ruhiger, und zwei Akkorde rutschen hin und her. Dafür passen G5 und A5 aus „Verschieben“. Das ist die Zugabe.'] },
         ],
         griffe: ['A', 'D', 'E'],
-        spielen: { text: 'Spiel die drei Akkorde aus dem Song zum Schlagzeug, immer im Kreis. Fang bei 60 an und werde erst schneller, wenn du nicht mehr hängen bleibst.', trommel: 60, eigenes: 'Spiel den Song einmal ganz sauber und einmal mit viel Gain. Was passt besser?' },
+        spielen: { text: 'Spiel die drei Akkorde aus dem Song zum Schlagzeug, immer im Kreis. Fang bei 60 an und werde erst schneller, wenn du nicht mehr hängen bleibst.', trommel: 60, eigenes: 'Spiel den Song einmal mit klarem Klang und einmal mit Overdrive. Was passt besser?' },
         ziel: 'Ich spiele die Akkorde von „Wild Thing“ viermal im Kreis, egal wie langsam.',
         hilfe: [
           ['Ich bleibe bei einem Wechsel hängen.', 'Üb nur diesen einen, eine Minute lang ohne Anschlag. Danach setzt du ihn wieder in den Song ein.'],
@@ -1143,6 +1153,39 @@ export const RICHTUNG_FINDEN = {
     'Spiel ein bis zwei Wochen rechtsherum auf deiner Gitarre. Wird der Rhythmus leichter, ist das deine Richtung.',
     'Fühlt sich der Rhythmus danach immer noch falsch an? Dann probier in einem Musikgeschäft eine echte Linkshänder-Gitarre aus.'],
 };
+// Seite zum Nachschlagen unter „Werkzeuge“. Bewusst ohne Marken, denn jeder Verstärker ist etwas anders beschriftet.
+export const KLANG = [
+  { titel: 'Kopfhörer anschließen', bild: true, schritte: [
+    'Dreh die Lautstärke am Verstärker ganz auf null.',
+    'Steck den Kopfhörer in die kleine Buchse am Verstärker. Oft steht dort Phones oder Headphones. Der Lautsprecher geht dann meist von selbst aus.',
+    'Hat das Kabel am anderen Ende einen großen Stecker? Der kommt in den Kopfhörer.',
+    'Schlag eine Saite an und dreh langsam lauter, bis du sie leise hörst. Setz den Kopfhörer erst dann auf.'],
+    achtung: 'In die Buchse für das Gitarrenkabel gehört der Kopfhörer nie, auch wenn sein großer Stecker dort hineinpasst.' },
+  { titel: 'Schütz deine Ohren', punkte: [
+    'Stell die Gitarre nur so laut, dass du noch hörst, wenn dich jemand neben dir anspricht.',
+    'Dreh immer erst leiser, bevor du ein Kabel steckst oder ziehst oder den Klang umschaltest. Sonst kann es plötzlich laut knallen.',
+    'Nimm den Kopfhörer nach spätestens einer Stunde ab und mach eine Pause.',
+    'Pfeift oder rauscht es danach in den Ohren? Dann war es zu laut. Sag es deinen Eltern und lass den Kopfhörer erst einmal weg.'] },
+  { titel: 'Klar oder verzerrt', punkte: [
+    'Klar: Der Schalter für Overdrive ist aus. Bass, Middle und Treble stehen auf der Mitte.',
+    'Verzerrt: Dreh leiser, schalte Overdrive ein und dreh den Gain ein Stück auf. Danach langsam wieder lauter.',
+    'Du findest den Schalter nicht? Oft ist er ein kleiner Knopf neben der Buchse für das Gitarrenkabel. Er kann auch Drive oder Channel heißen. Ist er aus, bewirkt der Gain-Regler bei manchen Verstärkern nichts.',
+    'Rauscht es stark, dreh den Gain zurück. Klingt es schrill, dreh Treble zurück. Im Kopfhörer hörst du beides besonders deutlich.'] },
+  { titel: 'App und Gitarre zusammen hören', schritte: [
+    'Such am Verstärker die kleine Buchse mit der Aufschrift AUX. Dort kommt der Ton vom Handy hinein.',
+    'Verbinde sie mit dem Handy. Dafür brauchst du ein Kabel mit zwei kleinen Klinkensteckern. Hat dein Handy keine Kopfhörerbuchse, kommt noch ein Adapter für USB-C dazu.',
+    'Stell das Handy zuerst ganz leise. Wie laut die App ist, regelst du am Handy, die Gitarre am Verstärker.',
+    'Bleibt das Stimmgerät oder das Hör-Echo stumm? Dann zieh das Kabel am Handy kurz ab, damit das Mikrofon wieder zuhört. Leg das Handy nah an die Gitarre.'],
+    zusatz: 'Ohne dieses Kabel geht es auch: Lass ein Ohr frei und stell das Handy laut. Und hat dein Kopfhörer eine zweite Buchse, kann dort oft jemand mit einem eigenen Kopfhörer mithören.' },
+  { titel: 'Schalter und Hebel an der Gitarre', punkte: [
+    'Der Schalter wählt aus, welche Tonabnehmer arbeiten. Zum Steg hin klingt es hell und kräftig, gut für Riffs und Powerchords. Zum Hals hin klingt es weich.',
+    'Spiel denselben Ton in jeder Stellung und hör auf den Unterschied. Kaputt machen kannst du dabei nichts.',
+    'Den Hebel am Steg lässt du am Anfang weg. Er verändert die Spannung aller Saiten und verstimmt sie leicht. Heb ihn gut auf.'] },
+  { titel: 'Wenn du fertig bist', schritte: [
+    'Dreh die Lautstärke am Verstärker auf null und nimm den Kopfhörer ab.',
+    'Schalte den Verstärker aus.',
+    'Zieh erst jetzt die Kabel. Fass dabei am Stecker an, nicht am Kabel.'] },
+];
 export const ELTERN = [
   ['Du musst nicht Gitarre spielen können', ['Die App erklärt alles Schritt für Schritt. Am meisten hilfst du mit Interesse: Lass dir etwas vorspielen, frag nach dem Lieblingsriff, hör zu.']],
   ['So bleibt die Lust erhalten', [
@@ -1157,13 +1200,16 @@ export const ELTERN = [
     'Beim Hör-Echo kann das Handy zuhören und zeigen, welche Töne stimmen. Der Ton bleibt auf dem Handy und wird nicht gespeichert. Es kann sich verhören, dann zählt das eigene Ohr.']],
   ['Was ihr braucht', [
     'Kabel und Gurt.',
+    'Einen Kopfhörer mit Kabel, der in die Kopfhörerbuchse des Verstärkers passt. Ein Kopfhörer nur mit Bluetooth geht an den meisten Verstärkern nicht.',
+    'Wenn App und Gitarre zusammen im Kopfhörer klingen sollen: ein Klinkenkabel für den AUX-Eingang am Verstärker. Hat das Handy keine Kopfhörerbuchse, dazu einen Adapter von USB-C auf Klinke mit eingebautem Wandler. Auf der Packung steht dann „DAC“.',
     'Ein paar Plektren, dünn bis mittel, etwa 0,5 bis 0,7 Millimeter.',
     'Einen Satz Ersatzsaiten. Dünne Saiten, Stärke 9 oder 10, lassen sich leichter drücken.',
     'Ab Etappe 8 einen Kapodaster. Das ist eine Klemme für den Gitarrenhals. Nehmt einen für E- oder Westerngitarre, denn der ist leicht gewölbt. Am besten lässt sich der Druck einstellen.']],
   ['Lohnt sich: einmal einstellen lassen', ['Liegen die Saiten zu hoch über dem Griffbrett, ist das Greifen unnötig schwer. Ein Musikgeschäft kann das prüfen und einstellen. Das macht am Anfang oft mehr aus als eine teurere Gitarre.']],
   ['Rechts- oder linksherum', ['Beides ist richtig. Probiert die vorhandene Gitarre ein bis zwei Wochen aus. Entscheidend ist, mit welcher Hand sich der Rhythmus gut anfühlt. Für linksherum braucht es eine echte Linkshänder-Gitarre. Eine normale Gitarre nur umzubespannen reicht nicht.']],
   ['Darauf bitte achten', [
-    'Kopfhörer am Verstärker: erst leise drehen, dann aufsetzen.',
+    'Kopfhörer am Verstärker: erst leise drehen, dann aufsetzen. Hört ihr die Gitarre daneben noch deutlich aus dem Kopfhörer, ist es zu laut. Alles dazu steht bei den Werkzeugen unter „Klang und Kopfhörer“.',
+    'Pfeift oder rauscht es nach dem Üben in den Ohren, braucht das Gehör eine Pause. Ist es am nächsten Tag nicht weg, geht zum Arzt.',
     'Empfindliche Fingerkuppen sind in den ersten Wochen normal. Schmerzen im Handgelenk, im Arm oder im Rücken sind es nicht. Dann Pause machen und die Haltung prüfen.',
     'Eine App kann die Haltung nicht sehen. Ein oder zwei Stunden bei einer Gitarrenlehrkraft lohnen sich, am besten früh.']],
 ];
