@@ -971,7 +971,153 @@ export const ETAPPEN = [
       },
     ],
   },
-  { etappen: [8], titel: 'Akkorde im Fluss', ziel: '„Sweater Weather“ in einer leichten Fassung', inhalt: 'C-Dur, Wechsel zwischen G und C, Kapodaster' },
+  {
+    etappen: [8], titel: 'Akkorde im Fluss', ziel: '„Sweater Weather“ in einer leichten Fassung',
+    lektionen: [
+      {
+        id: '8-1', titel: 'C-Dur', minuten: 15, film: 'cdur',
+        kurz: 'Von A-Moll zu C-Dur wandert nur ein einziger Finger.',
+        basis: [['7-1', 'A-Moll greifen'], ['7-2', 'Finger beim Wechsel liegen lassen'], ['6-3', 'Erst ab der A-Saite anschlagen']],
+        neu: [
+          { titel: 'Zwei Finger bleiben liegen', schritte: [
+            'Greif A-Moll. Der Zeigefinger liegt auf der H-Saite, der Mittelfinger auf der D-Saite. Beide bleiben, wo sie sind.',
+            'Heb nur den Ringfinger ab und setz ihn auf die A-Saite in den dritten Bund.',
+            'Schlag ab der A-Saite an. Das ist C-Dur, kurz C.'] },
+          { titel: 'Alle Töne zum Klingen bringen', schritte: [
+            'Zupf die fünf Saiten einzeln, von der A-Saite bis zur dünnen E-Saite.',
+            'Klingt die D-Saite dumpf, stell den Ringfinger steiler auf. Klingt die dünne E-Saite dumpf, liegt der Zeigefinger zu flach.'] },
+        ],
+        griffe: ['Am', 'C', 'Em'],
+        spielen: { text: 'In „Heimweg“ wechseln sich Am und C ab, und am Ende kommt Em dazu. Jeder Akkord bekommt einen ganzen Takt.', riff: 'heimweg', eigenes: 'Hör genau hin: Welcher Akkord klingt für dich nach Ankommen? Lass „Heimweg“ mit dem aufhören.' },
+        ziel: 'Ich wechsle viermal zwischen Am und C, und zwei Finger bleiben liegen.',
+        hilfe: [
+          ['Der Ringfinger kommt nicht bis zum dritten Bund.', 'Schieb das Handgelenk ein Stück nach vorn und stell den Daumen hinten an den Hals. Dann reichen die Finger weiter.'],
+          ['Die D-Saite ist dumpf.', 'Der Ringfinger lehnt sich an sie an. Setz ihn auf die Fingerspitze, dicht an das Bundstäbchen.'],
+          ['Die tiefe E-Saite brummt mit.', 'Fang den Abschlag bei der A-Saite an. Oder lass die Spitze vom Ringfinger die tiefe E-Saite ganz leicht berühren, dann bleibt sie still.'],
+          ['Beim Wechsel hebe ich doch alle Finger ab.', 'Üb ohne Anschlag und ganz langsam. Schau dabei nur auf Zeigefinger und Mittelfinger: Sie kleben fest.'],
+        ],
+        youtube: [
+          { id: 'Orn13yHZdA0', titel: 'Der C-Akkord und ein häufiger Fehler', kanal: 'Justin Guitar auf Deutsch', dauer: '6 min' },
+          { id: 'rq0aXmiWdOk', titel: 'C-Dur greifen für Anfänger', kanal: 'Matthias Koop', dauer: '5 min' },
+        ],
+      },
+      {
+        id: '8-2', titel: 'Von G nach C', minuten: 20, film: 'gnachc',
+        kurz: 'Dieser Wechsel kommt in sehr vielen Songs vor. Zwei Finger machen dabei genau dieselbe Bewegung.',
+        basis: [['7-2', 'G-Dur greifen'], ['8-1', 'C-Dur greifen'], ['7-3', 'Beim letzten „und“ loslassen']],
+        neu: [
+          { titel: 'Zwei Finger, eine Bewegung', schritte: [
+            'Greif G. Ringfinger und Mittelfinger liegen schräg nebeneinander.',
+            'Schieb beide zusammen eine Saite weiter: den Ringfinger auf die A-Saite, den Mittelfinger auf die D-Saite. Die Form bleibt gleich.',
+            'Der kleine Finger geht weg, und der Zeigefinger kommt auf die H-Saite in den ersten Bund. Das ist C.'] },
+          { titel: 'Hin und zurück', schritte: [
+            'Wechsle fünfmal ohne Anschlag. Ringfinger und Mittelfinger landen immer gleichzeitig.',
+            'Dann nimmst du dein Schlagmuster dazu und lässt beim letzten „und“ los.'] },
+        ],
+        griffe: ['G', 'C', 'Em'],
+        spielen: { text: 'In „Rolltreppe“ geht es von G nach C und zurück, dann kommt Em. Fang bei Tempo 45 an.', riff: 'rolltreppe', eigenes: 'Spiel jeden Akkord zwei Takte lang. Wie verändert sich die Stimmung?' },
+        ziel: 'Ich wechsle viermal zwischen G und C, ohne dass meine Schlaghand stehen bleibt.',
+        hilfe: [
+          ['Ringfinger und Mittelfinger landen nacheinander.', 'Heb sie nur ganz wenig ab und beweg sie, als wären sie zusammengeklebt. Üb nur diese zwei Finger, ohne Zeigefinger und kleinen Finger.'],
+          ['Der Zeigefinger kommt zu spät.', 'Schlag trotzdem an, sobald Ringfinger und Mittelfinger sitzen. Der Zeigefinger holt mit der Zeit auf.'],
+          ['Von C zurück nach G finde ich die tiefe E-Saite nicht.', 'Achte zuerst auf den Ringfinger. Er geht genau eine Saite in Richtung der dicksten, und der Mittelfinger kommt mit.'],
+          ['Das Schlagmuster ist noch zu viel.', 'Spiel in jedem Takt nur auf „eins“ und lass die Schlaghand danach ohne Ton weiterschwingen.'],
+        ],
+        youtube: [
+          { id: '9tdpKDQFdzU', titel: 'Von G auf C und zurück, mit Tipps', kanal: 'ChristiansHowToPlays', dauer: '6 min' },
+          { id: 'hr9z-wVAC0I', titel: 'Akkorde schnell greifen', kanal: 'Fingerfux', dauer: '10 min' },
+        ],
+      },
+      {
+        id: '8-3', titel: 'Ton für Ton', minuten: 20, film: 'tonfuerton',
+        kurz: 'Du hältst einen Akkord fest und schlägst die Saiten einzeln an. Das klingt ruhig und passt gut zu leisen Strophen.',
+        basis: [['2-4', 'Mit dem Plektrum die Saite wechseln'], ['7-2', 'G und Em greifen'], ['8-1', 'Am und C greifen']],
+        neu: [
+          { titel: 'Der Griff bleibt, die Saiten wechseln', schritte: [
+            'Greif G und halt den Griff die ganze Zeit fest.',
+            'Schlag vier Saiten nacheinander an: tiefe E-Saite, D-Saite, G-Saite, H-Saite. Auf jeden Schlag kommt ein Ton, immer mit einem Abschlag.',
+            'Lass alles weiterklingen. Die Töne fließen ineinander, und du hörst trotzdem den ganzen Akkord.'] },
+          { titel: 'Der erste Ton ist der tiefste', schritte: [
+            'Bei G und Em beginnst du mit der tiefen E-Saite.',
+            'Bei C und Am beginnst du mit der A-Saite. Danach kommen immer D-Saite, G-Saite und H-Saite.',
+            'Musiker nennen das ein Arpeggio. Das Wort kommt von der Harfe.'] },
+        ],
+        griffe: ['G', 'Em', 'Am', 'C'],
+        spielen: { text: 'In „Regentropfen“ spielst du vier Akkorde Ton für Ton. Über dem Tab steht, welchen Griff du gerade hältst.', riff: 'regentropfen', eigenes: 'Such dir eine andere Reihenfolge für die Saiten aus. Nur der erste Ton bleibt der tiefste.' },
+        ziel: 'In „Regentropfen“ klingt jeder Ton einzeln und klar.',
+        hilfe: [
+          ['Ich treffe die falsche Saite.', 'Schau am Anfang auf die Schlaghand und stütz sie leicht am Steg ab. Üb erst mit nur einem Akkord.'],
+          ['Ein Ton ist dumpf.', 'Jetzt hörst du jede Saite einzeln und findest schnell heraus, welcher Finger schuld ist. Stell ihn steiler auf.'],
+          ['Die Töne reißen ab.', 'Die Greifhand lässt zu früh los. Halt den Griff, bis der letzte Ton im Takt gespielt ist, und wechsle erst dann.'],
+        ],
+        youtube: [
+          { id: '6qyRsaYCOvw', titel: 'Mit dem Plektrum die richtige Saite treffen', kanal: 'Fingerfux', dauer: '17 min' },
+          { id: '_3cihOUVblg', titel: 'Was ist ein Arpeggio?', kanal: 'meingitarrenvideokurs', dauer: '9 min' },
+        ],
+      },
+      {
+        id: '8-4', titel: 'Der Kapodaster', minuten: 15, film: 'kapodaster', werkzeug: 'stimmen', kapo: true,
+        kurz: 'Eine Klemme am Hals, und alles klingt höher. Deine Griffe bleiben dieselben.',
+        basis: [['1-2', 'Die Gitarre stimmen'], ['7-2', '„Leuchtturm“ mit G, Em und Am'], ['5-1', 'Dicht am Bundstäbchen greifen']],
+        neu: [
+          { titel: 'Richtig ansetzen', schritte: [
+            'Stimm deine Gitarre zuerst ohne Kapodaster.',
+            'Setz ihn in den dritten Bund, dicht an das Bundstäbchen und gerade über alle sechs Saiten.',
+            'Zupf jede Saite einmal. Schnarrt eine, rück ihn näher an das Bundstäbchen oder stell ihn etwas fester.',
+            'Prüf die Stimmung noch einmal. Schalte dafür unten beim Stimmgerät „Kapodaster im dritten Bund“ ein.'] },
+          { titel: 'Neu zählen', schritte: [
+            'Der Kapodaster ist jetzt dein Sattel. Der Bund direkt daneben ist für dich der erste.',
+            'Greif G wie immer, nur vom Kapodaster aus gezählt. Du greifst dasselbe, und es klingt drei Bünde höher.'] },
+        ],
+        achtung: 'Nimm den Kapodaster nach dem Üben wieder ab. Das schont die Saiten, und die Gitarre bleibt besser gestimmt.',
+        griffe: ['G', 'Em', 'Am', 'C'],
+        spielen: { text: '„Leuchtturm“ kennst du schon. Spiel es mit Kapodaster und danach ohne. Mit dem Schalter klingt auch das Handy passend.', riff: 'leuchtturm', eigenes: 'Setz den Kapodaster in einen anderen Bund und spiel „Leuchtturm“ ohne Handy. Welche Höhe passt am besten zu deiner Stimme?' },
+        ziel: 'Mein Kapodaster sitzt, und alle sechs leeren Saiten klingen klar.',
+        hilfe: [
+          ['Ich habe noch keinen Kapodaster.', 'Dann mach mit der nächsten Lektion weiter. „Sweater Weather“ geht auch ohne, es klingt nur tiefer als im Original.'],
+          ['Eine Saite schnarrt.', 'Der Kapodaster sitzt zu weit weg vom Bundstäbchen oder schief. Setz ihn neu an, das hilft meistens schon.'],
+          ['Alles klingt ein bisschen zu hoch.', 'Der Kapodaster drückt zu fest oder zieht die Saiten zur Seite. Nimm ihn ab und setz ihn gerade und lockerer neu an.'],
+          ['Mit den Punkten auf dem Griffbrett komme ich durcheinander.', 'Zähl nur vom Kapodaster aus. Der Punkt im fünften Bund liegt für dich jetzt im zweiten.'],
+        ],
+        youtube: [
+          { id: 'VtrgIADKWXo', titel: 'Den Kapodaster richtig anwenden', kanal: 'AndiT', dauer: '6 min' },
+          { id: 'DKHBjzHQOM4', titel: 'Der Kapodaster, einfach erklärt', kanal: 'Jamflix', dauer: '6 min' },
+        ],
+      },
+      {
+        id: '8-5', titel: 'Sweater Weather', minuten: 20, film: 'leiselaut', warm: '8-3', kapo: true,
+        kurz: 'Ein Song von The Neighbourhood in einer leichten Fassung: vier Akkorde, erst leise Ton für Ton, dann mit deinem Schlagmuster. Nimm dir dafür zwei Tage.',
+        basis: [['8-2', 'Von G nach C wechseln'], ['8-3', 'Akkorde Ton für Ton'], ['8-4', 'Den Kapodaster ansetzen'], ['3-4', 'So gehst du an einen neuen Song heran']],
+        neu: [
+          { titel: 'Erster Tag: der Kreis', schritte: [
+            'Hör dir den Song zweimal an und klopf den Puls mit.',
+            'Setz den Kapodaster in den dritten Bund.',
+            'Du brauchst C, Am, Em und G. Sie laufen immer im Kreis. Schau dir im Video die Reihenfolge an und schreib sie dir auf.',
+            'Spiel den Kreis mit einem Abschlag pro Akkord. Jeder Akkord bekommt zuerst einen ganzen Takt.'] },
+          { titel: 'Zweiter Tag: leise und laut', schritte: [
+            'Spiel die Strophe leise, Ton für Ton wie in „Regentropfen“.',
+            'Spiel den Refrain mit deinem Schlagmuster und etwas kräftiger.',
+            'Üb den Übergang extra: den letzten Takt leise, den nächsten laut. Genau das zeigt der Film mit anderen Akkorden.'] },
+        ],
+        achtung: 'Im Song gibt es noch einen Zwischenteil mit Am, G und D. Den Wechsel von G nach D hast du noch nicht geübt. Lass ihn erst einmal weg oder nimm ihn als Zugabe.',
+        griffe: ['C', 'Am', 'Em', 'G'],
+        spielen: { text: 'Spiel den Kreis zum Schlagzeug und fang bei 56 an. Zähl beim Hören mit, wie lange jeder Akkord im Song klingt, und mach es dann genauso.', trommel: 56, eigenes: 'Fang ganz allein und leise an und lass das Schlagzeug erst beim Refrain dazukommen.' },
+        ziel: 'Ich spiele eine leise Strophe und einen lauten Refrain, egal wie langsam.',
+        hilfe: [
+          ['Ich habe keinen Kapodaster.', 'Spiel genau dieselben Griffe ohne ihn. Das klingt tiefer, für dich allein passt es trotzdem. Nur zum Original kannst du so nicht mitspielen.'],
+          ['Im Video ist die Reihenfolge in der Strophe anders.', 'Es gibt mehrere Fassungen. Nimm für Strophe und Refrain erst einmal denselben Kreis, das ist am leichtesten.'],
+          ['Der Song ist mir zu schnell.', 'Das Original hat etwa 124 Schläge pro Minute. Spiel erst nur auf „eins“ mit, dann hast du Zeit für den nächsten Griff.'],
+          ['Die Videos sind auf Englisch.', 'Du brauchst nur die Bilder. Halt das Video an und vergleiche die Greifhand mit deinen Griffbildern hier.'],
+        ],
+        youtube: [
+          { id: 'yBZKhaPj6e0', titel: 'Zum Mitspielen, mit Kapodaster im dritten Bund', kanal: 'Planet Guitar', dauer: '4 min', sprache: 'en' },
+          { id: 'zpzqwKDosU8', titel: '„Sweater Weather“ mit leichten Akkorden', kanal: '5 Minute Guitar', dauer: '7 min', sprache: 'en' },
+          { id: 'O0zdis2BSD0', titel: 'Zwischen Schlagen und Zupfen wechseln', kanal: 'GitarrenTunes', dauer: '15 min' },
+          { id: 'Ao81ziiXHhs', titel: 'Der Song vom Album', kanal: 'The Neighbourhood', dauer: '4 min' },
+        ],
+      },
+    ],
+  },
   { etappen: [9, 10], titel: 'Solo', ziel: 'Über Musik improvisieren', inhalt: 'Moll-Pentatonik, schneller Wechselschlag, Hammer-on' },
   { etappen: [11, 12], titel: 'Auftritt', ziel: 'Dein Lieblingssong vor Publikum', inhalt: 'Üben, verfeinern, vorspielen' },
 ];
@@ -1002,7 +1148,7 @@ export const ELTERN = [
   ['So bleibt die Lust erhalten', [
     '15 bis 20 Minuten reichen. Lieber oft und kurz als selten und lang.',
     'Eine Etappe hat fünf Lektionen. Wer fast jeden Tag übt, braucht etwa eine Woche. Zwei oder drei Wochen sind genauso gut.',
-    'Etappe 5 mit den Powerchords und die Etappen 6 und 7 mit den vollen Akkorden sind anstrengender als alles davor. Rechnet dafür jeweils ruhig mit zwei bis drei Wochen.',
+    'Etappe 5 mit den Powerchords und die Etappen 6 bis 8 mit den vollen Akkorden sind anstrengender als alles davor. Rechnet dafür jeweils ruhig mit zwei bis drei Wochen.',
     'Dein Kind entscheidet, wann geübt wird und welche Songs drankommen. Wer selbst bestimmt, bleibt eher dabei.',
     'Lob das Dranbleiben und nicht das Talent: „Das klang heute viel gleichmäßiger.“',
     'Pausentage gehören dazu. Die App zählt keine Serien und nichts geht verloren.',
@@ -1013,7 +1159,7 @@ export const ELTERN = [
     'Kabel und Gurt.',
     'Ein paar Plektren, dünn bis mittel, etwa 0,5 bis 0,7 Millimeter.',
     'Einen Satz Ersatzsaiten. Dünne Saiten, Stärke 9 oder 10, lassen sich leichter drücken.',
-    'Ab Etappe 8 einen Kapodaster. Das ist eine Klemme für den Gitarrenhals.']],
+    'Ab Etappe 8 einen Kapodaster. Das ist eine Klemme für den Gitarrenhals. Nehmt einen für E- oder Westerngitarre, denn der ist leicht gewölbt. Am besten lässt sich der Druck einstellen.']],
   ['Lohnt sich: einmal einstellen lassen', ['Liegen die Saiten zu hoch über dem Griffbrett, ist das Greifen unnötig schwer. Ein Musikgeschäft kann das prüfen und einstellen. Das macht am Anfang oft mehr aus als eine teurere Gitarre.']],
   ['Rechts- oder linksherum', ['Beides ist richtig. Probiert die vorhandene Gitarre ein bis zwei Wochen aus. Entscheidend ist, mit welcher Hand sich der Rhythmus gut anfühlt. Für linksherum braucht es eine echte Linkshänder-Gitarre. Eine normale Gitarre nur umzubespannen reicht nicht.']],
   ['Darauf bitte achten', [

@@ -34,7 +34,7 @@ print("Gedämpfte Töne und verzerrte Powerchords in Ordnung")
 
 # Offene Akkorde: Jede gegriffene Saite ist mit ihrem Grundton zu hören, ein Aufschlag klingt wie ein Abschlag mit denselben Saiten
 import rifffilm
-for k in ("Em", "E", "A", "D", "Am", "G"):
+for k in ("Em", "E", "A", "D", "Am", "G", "C"):
     T = [q[:2] for q in rifffilm.AKKORDE[k][1]]
     x = akkordton(T, 2.0)[int(.2 * SR):int(1.6 * SR)]
     F, f = np.abs(np.fft.rfft(x * np.hanning(len(x)), 1 << 19)), np.fft.rfftfreq(1 << 19, 1 / SR)

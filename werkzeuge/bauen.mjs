@@ -13,7 +13,8 @@ const FILME = { teile: { bild: 8.2 }, stimmen: { bild: 17.5 }, anschlag: { bild:
   wechselschlag: { bild: 14.4, geheim: true }, pendel: { bild: 20.0 }, akkord: { bild: 36.3, geheim: true }, powerchord: { bild: 12.0, geheim: true }, heraushoeren: { bild: 26.0 },
   griff5: { bild: 23.8, geheim: true }, schieben: { bild: 8.6 }, saiteweiter: { bild: 24.0, geheim: true }, daempfen: { bild: 8.2, geheim: true }, wechseln: { bild: 14.0 },
   schlagmuster: { bild: 45.0, geheim: true }, edur: { bild: 21.0, geheim: true }, adur: { bild: 25.7, geheim: true }, ddur: { bild: 16.6, geheim: true }, dreiakkorde: { bild: 4.6 },
-  amoll: { bild: 14.0, geheim: true }, gdur: { bild: 22.0, geheim: true }, ohnepause: { bild: 23.9, geheim: true }, zwischenbund: { bild: 17.0, geheim: true }, zweiteile: { bild: 26.0 } };
+  amoll: { bild: 14.0, geheim: true }, gdur: { bild: 22.0, geheim: true }, ohnepause: { bild: 23.9, geheim: true }, zwischenbund: { bild: 17.0, geheim: true }, zweiteile: { bild: 26.0 },
+  cdur: { bild: 17.6, geheim: true }, gnachc: { bild: 15.8, geheim: true }, tonfuerton: { bild: 9.55, geheim: true }, kapodaster: { bild: 24.4, geheim: true }, leiselaut: { bild: 33.6 } };
 const hash = p => createHash('sha256').update(readFileSync(p)).digest('hex').slice(0, 10);
 
 // Der Schlüssel liegt nur auf diesem Mac (geheim/ steht in .gitignore)

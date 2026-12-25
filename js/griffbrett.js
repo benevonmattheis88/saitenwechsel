@@ -12,22 +12,27 @@ export function griffbrett({ seite, buende = 5, beiTipp } = {}) {
   const X = x => seite === 'links' ? B - x : x;
   const band = (a, b) => ({ x: Math.min(X(a), X(b)), width: Math.abs(b - a) });
   const saiten = [], ebene = svg('g');
+  // Mit Kapodaster im dritten Bund zählen die Bünde ab der Klemme neu. Die Punkte auf dem Holz bleiben, wo sie sind, und liegen darum in anderen Bünden.
+  const perlen = L => svg('g', L.filter(n => n <= buende).map(n => svg('circle', { cx: X((bundX(n - 1, buende) + bundX(n, buende)) / 2), cy: OBEN + 2.5 * ABSTAND, r: 5, fill: 'var(--perle)' })));
+  const ohne = perlen([3, 5, 7, 9]), mit = perlen([2, 4, 6]), klemme = svg('rect', { x: X(SATTEL) - 7, y: OBEN - 19, width: 14, height: HOLZ_H + 10, rx: 7, fill: 'var(--lack)', stroke: 'var(--buehne)', 'stroke-width': 2 });
+  const kapo = ja => { ohne.style.display = ja ? 'none' : ''; mit.style.display = klemme.style.display = ja ? '' : 'none'; };
   const bild = svg('svg.griffbrett', { viewBox: `0 0 ${B} 188`, role: 'img', 'aria-label': `Griffbrett, ${seite === 'links' ? 'Linkshänder-Gitarre, Sattel rechts' : 'rechtsherum, Sattel links'}` },
     svg('rect', { ...band(SATTEL, ENDE), y: OBEN - 14, height: HOLZ_H, fill: 'var(--holz)' }),
-    [3, 5, 7, 9].filter(n => n <= buende).map(n => svg('circle', { cx: X((bundX(n - 1, buende) + bundX(n, buende)) / 2), cy: OBEN + 2.5 * ABSTAND, r: 5, fill: 'var(--perle)' })),
+    ohne, mit,
     Array.from({ length: buende }, (_, i) => svg('line', { x1: X(bundX(i + 1, buende)), x2: X(bundX(i + 1, buende)), y1: OBEN - 14, y2: OBEN - 14 + HOLZ_H, stroke: 'var(--draht)', 'stroke-width': 3 })),
     svg('line', { x1: X(SATTEL), x2: X(SATTEL), y1: OBEN - 14, y2: OBEN - 14 + HOLZ_H, stroke: 'var(--perle)', 'stroke-width': 7 }),
     FARBEN.map((f, s) => saiten[s] = svg('line.saite', { x1: X(28), x2: X(ENDE), y1: saiteY(s), y2: saiteY(s), stroke: f, 'stroke-width': DICKE[s] })),
     FARBEN.map((f, s) => svg('text.saitenname', { x: X(13), y: saiteY(s) + 5, fill: f }, NAMEN[s])),
     Array.from({ length: buende }, (_, i) => svg('text.bundzahl', { x: X((bundX(i, buende) + bundX(i + 1, buende)) / 2), y: OBEN + HOLZ_H + 6 }, i + 1)),
-    ebene);
+    klemme, ebene);
+  kapo(false);
   if (beiTipp) bild.append(...FARBEN.flatMap((_, s) => Array.from({ length: buende + 1 }, (_, b) => {
     const a = b ? bundX(b - 1, buende) + (b === 1 ? 4 : 0) : 0, e = b ? bundX(b, buende) : SATTEL + 4;
     return svg('rect.feld', { ...band(a, e), y: saiteY(s) - ABSTAND / 2, height: ABSTAND, fill: 'transparent', role: 'button', tabindex: 0, 'aria-label': `${LANG[s]}, ${b ? `Bund ${b}` : 'nicht greifen'}`,
       onclick: () => beiTipp(s, b), onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); beiTipp(s, b); } } });
   })));
   return {
-    bild,
+    bild, kapo,
     // punkte: [{ s, b, zeichen, blass, farbe }]
     zeige(punkte) {
       // Drei Finger in einem Bund stehen schräg, wie in echt: je dünner die Saite, desto dichter am Bundstäbchen
@@ -73,8 +78,8 @@ function kopfzeile(gruppen, x, wechsel, unter) {
 }
 
 // Tab mit zwei Takten je Zeile. toene wie in riffs.js
-export function tab({ toene, schlaege, wechsel = false, zaehler = true, beschreibung = 'Tab' }) {
-  const L = anschlaege(toene), G = griffe(L), gruppen = L.map((a, i) => ({ ...a, griff: G[i] })), mehrere = G.some(Boolean), unter = wechsel && mehrere ? HOCH : 0;   // Namen über den Schlagzeichen
+export function tab({ toene, schlaege, halten, wechsel = false, zaehler = true, beschreibung = 'Tab' }) {
+  const L = anschlaege(toene), G = griffe(L, halten), gruppen = L.map((a, i) => ({ ...a, griff: G[i] })), mehrere = G.some(Boolean), unter = wechsel && mehrere ? HOCH : 0;   // Namen über den Schlagzeichen
   const oben = unter + (wechsel || mehrere || gruppen.some(a => a.gedaempft) ? HOCH : 0);
   const D = 15, Y0 = 14 + oben, zeilen = [], marken = [], laeufer = [], halb = toene.some(t => t[0] % 1), gross = mehrere ? 7.6 : halb ? 8.8 : 9.5;
   const y = s => Y0 + (5 - s) * D;

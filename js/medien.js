@@ -46,6 +46,18 @@ export const MEDIEN = {
     "bild": "medien/anschlag-rechts.jpg",
     "sekunden": 21
   },
+  "cdur-links": {
+    "datei": "medien/cdur-links.bin?v=0d2ffb6da2",
+    "bild": "medien/cdur-links.jpg",
+    "sekunden": 51,
+    "geheim": true
+  },
+  "cdur-rechts": {
+    "datei": "medien/cdur-rechts.bin?v=1319539c27",
+    "bild": "medien/cdur-rechts.jpg",
+    "sekunden": 51,
+    "geheim": true
+  },
   "daempfen-links": {
     "datei": "medien/daempfen-links.bin?v=226aef962b",
     "bild": "medien/daempfen-links.jpg",
@@ -104,6 +116,18 @@ export const MEDIEN = {
     "sekunden": 48,
     "geheim": true
   },
+  "gnachc-links": {
+    "datei": "medien/gnachc-links.bin?v=7ec9e25415",
+    "bild": "medien/gnachc-links.jpg",
+    "sekunden": 46,
+    "geheim": true
+  },
+  "gnachc-rechts": {
+    "datei": "medien/gnachc-rechts.bin?v=968414c458",
+    "bild": "medien/gnachc-rechts.jpg",
+    "sekunden": 46,
+    "geheim": true
+  },
   "greifen-links": {
     "datei": "medien/greifen-links.bin?v=3a2a12ee64",
     "bild": "medien/greifen-links.jpg",
@@ -138,6 +162,18 @@ export const MEDIEN = {
     "bild": "medien/heraushoeren-rechts.jpg",
     "sekunden": 44
   },
+  "kapodaster-links": {
+    "datei": "medien/kapodaster-links.bin?v=13869950a6",
+    "bild": "medien/kapodaster-links.jpg",
+    "sekunden": 47,
+    "geheim": true
+  },
+  "kapodaster-rechts": {
+    "datei": "medien/kapodaster-rechts.bin?v=140fbe5a59",
+    "bild": "medien/kapodaster-rechts.jpg",
+    "sekunden": 47,
+    "geheim": true
+  },
   "lage-links": {
     "datei": "medien/lage-links.bin?v=2fa4a169c4",
     "bild": "medien/lage-links.jpg",
@@ -149,6 +185,16 @@ export const MEDIEN = {
     "bild": "medien/lage-rechts.jpg",
     "sekunden": 35,
     "geheim": true
+  },
+  "leiselaut-links": {
+    "datei": "medien/leiselaut-links.mp4?v=a8dbe99aa6",
+    "bild": "medien/leiselaut-links.jpg",
+    "sekunden": 42
+  },
+  "leiselaut-rechts": {
+    "datei": "medien/leiselaut-rechts.mp4?v=e65e4e1eb0",
+    "bild": "medien/leiselaut-rechts.jpg",
+    "sekunden": 42
   },
   "ohnepause-links": {
     "datei": "medien/ohnepause-links.bin?v=0d1e27c77f",
@@ -321,6 +367,18 @@ export const MEDIEN = {
     "datei": "medien/teile-rechts.mp4?v=503f3b4af8",
     "bild": "medien/teile-rechts.jpg",
     "sekunden": 33
+  },
+  "tonfuerton-links": {
+    "datei": "medien/tonfuerton-links.bin?v=f1bd69e1a2",
+    "bild": "medien/tonfuerton-links.jpg",
+    "sekunden": 51,
+    "geheim": true
+  },
+  "tonfuerton-rechts": {
+    "datei": "medien/tonfuerton-rechts.bin?v=1f30e87778",
+    "bild": "medien/tonfuerton-rechts.jpg",
+    "sekunden": 51,
+    "geheim": true
   },
   "ueben-links": {
     "datei": "medien/ueben-links.bin?v=994d8ab07b",

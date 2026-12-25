@@ -21,7 +21,9 @@ const liste = (schritte, art = 'ol') => el(art, schritte.map(s => el('li', s)));
 const etappenname = w => w.length === 1 ? `Etappe ${w[0]}` : `Etappe ${w[0]} bis ${w.at(-1)}`;
 // Riffs in der Reihenfolge, in der sie im Lernweg vorkommen
 const RIFFLISTE = LEKTIONEN.filter((l, i) => l.spielen.riff && LEKTIONEN.findIndex(m => m.spielen.riff === l.spielen.riff) === i).map(l => [l.spielen.riff, etappenname(etappeVon(l).etappen)]);
-const alleRiffs = zuerst => riffwahl({ riffe: RIFFLISTE, seite: stand.seite, zuerst });
+// Der Schalter für den Kapodaster erscheint in den Werkzeugen erst, wenn der Kapodaster dran ist oder war
+const kenntKapo = () => LEKTIONEN.some((l, i) => l.kapo && (istFertig(l.id) || istFertig(LEKTIONEN[i - 1].id)));
+const alleRiffs = zuerst => riffwahl({ riffe: RIFFLISTE, seite: stand.seite, zuerst, mitKapo: kenntKapo() });
 
 function fenster(titel, ...inhalt) {
   const d = el('dialog.fenster', { 'aria-label': titel }, el('div.fensterkopf', el('h2', titel), el('button.schliessen', { onclick: () => d.close(), 'aria-label': 'Schließen' }, zeichen('zu'))), inhalt);
@@ -100,10 +102,10 @@ function lektionsseite(l) {
   }
   const setzeZiel = ja => { const n = { ...stand.fertig }; if (ja) n[l.id] = { zeit: Date.now() }; else delete n[l.id]; merke({ fertig: n }); zeigeZiel(); };
   zeigeZiel();
-  const geraet = { stimmen: () => stimmen(), metronom: () => metronom({ tempo: l.tempo }), quiz: () => quiz({ seite: stand.seite }), riff: () => riffspieler({ id: l.spielen.riff, seite: stand.seite }) }[l.werkzeug];
-  const spiel = l.werkzeug === 'riff' ? null : nutze(l.spielen.auswahl ? alleRiffs('kellerlicht') : l.spielen.trommel ? metronom({ tempo: l.spielen.trommel, trommel: true }) : riffspieler({ id: l.spielen.riff, seite: stand.seite, mitGitarre: l.spielen.riff !== 'einton' }));
+  const geraet = { stimmen: () => stimmen({ kapo: l.kapo ? false : undefined }), metronom: () => metronom({ tempo: l.tempo }), quiz: () => quiz({ seite: stand.seite }), riff: () => riffspieler({ id: l.spielen.riff, seite: stand.seite }) }[l.werkzeug];
+  const spiel = l.werkzeug === 'riff' ? null : nutze(l.spielen.auswahl ? alleRiffs('kellerlicht') : l.spielen.trommel ? metronom({ tempo: l.spielen.trommel, trommel: true }) : riffspieler({ id: l.spielen.riff, seite: stand.seite, mitGitarre: l.spielen.riff !== 'einton', kapo: l.kapo }));
   return el('main.lektion', kopf(`${etappenname(etappe.etappen)}, Lektion ${nr + 1}`, '#/'), el('h1', l.titel), el('p.kurz', l.kurz), basis, warm,
-    el('section.teil', el('h2', 'Neu'), f, l.neu.map(n => [el('h3', n.titel), liste(n.schritte, n.schritte.length > 1 ? 'ol' : 'ul.ohne')]), l.achtung ? el('p.achtung', l.achtung) : null, l.griffe ? nutze(griffbilder({ namen: l.griffe, seite: stand.seite, verzerrt: l.griffe.some(g => /5/.test(g)) })) : null, geraet ? nutze(geraet()) : null),
+    el('section.teil', el('h2', 'Neu'), f, l.neu.map(n => [el('h3', n.titel), liste(n.schritte, n.schritte.length > 1 ? 'ol' : 'ul.ohne')]), l.achtung ? el('p.achtung', l.achtung) : null, l.griffe ? nutze(griffbilder({ namen: l.griffe, seite: stand.seite, verzerrt: l.griffe.some(g => /5/.test(g)), kapo: l.kapo })) : null, geraet ? nutze(geraet()) : null),
     l.richtung ? el('section.teil', el('h2', RICHTUNG_FINDEN.titel), RICHTUNG_FINDEN.text.map(t => el('p', t)), liste(RICHTUNG_FINDEN.schritte), el('button.neben', { onclick: waehleRichtung }, 'Spielrichtung einstellen')) : null,
     l.echo ? el('section.teil', el('h2', 'Hör-Echo'), el('p', l.echo.text), nutze(echo({ id: l.echo.id, seite: stand.seite }))) : null,
     el('section.teil', el('h2', 'Musik machen'), el('p', l.spielen.text), spiel, el('p', el('b', 'Oder nach deiner Art: '), l.spielen.eigenes)),
@@ -122,7 +124,7 @@ const nutzeFilm = l => nutze(film(l.film, l.titel));
 
 // ------------------------------------------------------------------ Werkzeuge
 const GERAETE = {
-  stimmen: ['Stimmen', 'Töne zum Vergleichen und ein Stimmgerät', () => stimmen()],
+  stimmen: ['Stimmen', 'Töne zum Vergleichen und ein Stimmgerät', () => stimmen({ kapo: kenntKapo() ? false : undefined })],
   metronom: ['Metronom', 'Hält den Takt, als Klick oder mit Schlagzeug', () => metronom()],
   riff: ['Riff mit Band', 'Alle Riffs aus den Lektionen, mit Schlagzeug', () => alleRiffs('nebelmaschine')],
   mischen: ['Riffs mischen', 'Alte Riffs im Wechsel, gut zum Aufwärmen', () => mischer({ riffe: riffsZumAufwaermen(null, stand.fertig), seite: stand.seite })],

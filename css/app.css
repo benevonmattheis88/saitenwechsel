@@ -25,7 +25,7 @@ button { border: 0; background: none; cursor: pointer; touch-action: manipulatio
 
 /* Kopf und Menü */
 .kopf, .titelzeile { display: flex; align-items: center; gap: 8px; padding-top: calc(10px + env(safe-area-inset-top)); min-height: 58px; }
-.kopftitel { flex: 1; font-size: 15px; font-weight: 600; color: #21414c; }
+.kopftitel { flex: 1; font-size: 14.5px; line-height: 1.25; letter-spacing: -.01em; text-wrap: balance; font-weight: 600; color: #21414c; }
 .zurueck { display: grid; place-items: center; width: 44px; height: 44px; margin-left: -12px; }
 .richtung { display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px 0 9px; border: 2px solid var(--tinte); border-radius: 20px; font-size: 14px; font-weight: 650; white-space: nowrap; }
 .leiste { position: fixed; z-index: 5; inset: auto 0 0; display: flex; justify-content: center; background: var(--tinte); color: var(--hell); padding-bottom: env(safe-area-inset-bottom); }
@@ -121,7 +121,7 @@ input[type=range] { width: 100%; height: 30px; accent-color: var(--lack); }
 
 /* Akkorde: Zeichen über dem Tab und Griffbilder */
 .schlag { fill: none; stroke: var(--hell); stroke-linecap: round; stroke-linejoin: round; } .griffname { fill: var(--hell); font-size: 15px; } .pm { fill: var(--hell); font-size: 12px; text-anchor: start; }
-.griffbilder { grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 10px; } .griffbilder button { display: grid; justify-items: center; gap: 2px; padding: 10px 4px; border-radius: 12px; background: #252b37; } .griffbilder b { font-size: 24px; font-weight: 800; line-height: 1.1; } .griffbilder small { font-size: 14px; color: var(--hellleise); line-height: 1.3; } .griffbild { width: 100%; max-width: 190px; height: auto; }
+.griffbilder { grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 10px; } .griffbilder .schalter { grid-column: 1 / -1; } .griffbilder button { display: grid; justify-items: center; gap: 2px; padding: 10px 4px; border-radius: 12px; background: #252b37; } .griffbilder b { font-size: 24px; font-weight: 800; line-height: 1.1; } .griffbilder small { font-size: 14px; color: var(--hellleise); line-height: 1.3; } .griffbild { width: 100%; max-width: 190px; height: auto; }
 .basis li { padding: 5px 0 5px 24px; position: relative; } .basis li::before { content: ''; position: absolute; left: 4px; top: 11px; width: 7px; height: 12px; border: solid #1f7a45; border-width: 0 3.5px 3.5px 0; rotate: 42deg; }
 
 /* Riffs mischen und Hör-Echo */
