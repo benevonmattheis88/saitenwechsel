@@ -9,7 +9,8 @@ import { hoereAb, vergleiche, rueckmeldung } from '../js/nachhoeren.js';
 const SCHLAG = 60 / 66, VOR = 0.3, lager = new Map();
 let z = 1;
 const zuf = () => (z = z * 48271 % 2147483647) / 2147483647, norm = () => Math.sqrt(-2 * Math.log(zuf() + 1e-9)) * Math.cos(2 * Math.PI * zuf());
-const probe = (R, m, dumpf) => { const k = `${R}-${m}-${dumpf}`; if (!lager.has(k)) lager.set(k, gitarrenton(m >= 45 ? 1 : 0, m - MIDI[m >= 45 ? 1 : 0], dumpf ? 0.7 : 3, R, 0, dumpf)); return lager.get(k); };
+const saiteFuer = m => MIDI.findLastIndex(x => x <= m);
+const probe = (R, m, dumpf) => { const k = `${R}-${m}-${dumpf}`; if (!lager.has(k)) lager.set(k, gitarrenton(saiteFuer(m), m - MIDI[saiteFuer(m)], dumpf ? 0.7 : 3, R, 0, dumpf)); return lager.get(k); };
 function aufnahme(noten, { R = 48000, latenz = 0.12, streu = 0.035, rauschen = 0.0015, laut = 0.1, dumpf = false, klingt = 0.5, brumm = 0.02 } = {}) {
   const x = new Float32Array(Math.round((VOR + 4 * SCHLAG + 0.55) * R)), n = x.length, start = noten.map(k => Math.round((VOR + latenz + k.ab * SCHLAG + norm() * streu) * R)), takt = tick(R), rest = probe(R, 45, false);
   noten.forEach((k, i) => {
@@ -33,7 +34,7 @@ test('Zuhören: gedämpfte Töne im Rhythmus-Echo', () => { for (let i = 0; i < 
 test('Zuhören: falscher Ton, falscher Bund, fehlender Ton und falscher Rhythmus fallen auf', () => {
   aufgaben(4, (e, t) => {
     const k = 1 + Math.floor(zuf() * (t.length - 1));
-    if (e.toene.length > 1) for (const d of [1, -1]) { const n = noten(t); if (n[k].m + d < 40) continue; n[k].m += d; n[k].saite = n[k].m < 45 ? 0 : 1; const v = pruefe(n, t); assert.ok(!v.gut); assert.equal(v.toene[k].art, 'ton'); assert.equal(v.toene[k].richtung, d); }
+    if (e.toene.length > 1) for (const d of [1, -1]) { const n = noten(t); if (n[k].m + d < 40) continue; n[k].m += d; n[k].saite = saiteFuer(n[k].m); const v = pruefe(n, t); assert.ok(!v.gut); assert.equal(v.toene[k].art, 'ton'); assert.equal(v.toene[k].richtung, d); }
     if (t.length > 2) { const n = noten(t); n.splice(k, 1); assert.ok(!pruefe(n, t).gut); }
   });
   const t = [[0, 1, 0, 0, 0], [1, 1, 0, 0, 0], [2, 2, 0, 0, 0]], n = noten(t);

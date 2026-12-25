@@ -104,6 +104,40 @@ export const MEDIEN = {
     "sekunden": 53,
     "geheim": true
   },
+  "erstessolo-links": {
+    "datei": "medien/erstessolo-links.mp4?v=01884e46e2",
+    "bild": "medien/erstessolo-links.jpg",
+    "sekunden": 39
+  },
+  "erstessolo-rechts": {
+    "datei": "medien/erstessolo-rechts.mp4?v=e840a5c74e",
+    "bild": "medien/erstessolo-rechts.jpg",
+    "sekunden": 39
+  },
+  "frageantwort-links": {
+    "datei": "medien/frageantwort-links.bin?v=8047a64f70",
+    "bild": "medien/frageantwort-links.jpg",
+    "sekunden": 54,
+    "geheim": true
+  },
+  "frageantwort-rechts": {
+    "datei": "medien/frageantwort-rechts.bin?v=259737e73e",
+    "bild": "medien/frageantwort-rechts.jpg",
+    "sekunden": 54,
+    "geheim": true
+  },
+  "fuenftoene-links": {
+    "datei": "medien/fuenftoene-links.bin?v=5b30f2060e",
+    "bild": "medien/fuenftoene-links.jpg",
+    "sekunden": 50,
+    "geheim": true
+  },
+  "fuenftoene-rechts": {
+    "datei": "medien/fuenftoene-rechts.bin?v=be617a742f",
+    "bild": "medien/fuenftoene-rechts.jpg",
+    "sekunden": 50,
+    "geheim": true
+  },
   "gdur-links": {
     "datei": "medien/gdur-links.bin?v=b9752fc85b",
     "bild": "medien/gdur-links.jpg",
@@ -162,6 +196,18 @@ export const MEDIEN = {
     "bild": "medien/heraushoeren-rechts.jpg",
     "sekunden": 44
   },
+  "hohesaiten-links": {
+    "datei": "medien/hohesaiten-links.bin?v=90638c25ae",
+    "bild": "medien/hohesaiten-links.jpg",
+    "sekunden": 47,
+    "geheim": true
+  },
+  "hohesaiten-rechts": {
+    "datei": "medien/hohesaiten-rechts.bin?v=dc7333fbd2",
+    "bild": "medien/hohesaiten-rechts.jpg",
+    "sekunden": 47,
+    "geheim": true
+  },
   "kapodaster-links": {
     "datei": "medien/kapodaster-links.bin?v=13869950a6",
     "bild": "medien/kapodaster-links.jpg",
@@ -195,6 +241,18 @@ export const MEDIEN = {
     "datei": "medien/leiselaut-rechts.mp4?v=e65e4e1eb0",
     "bild": "medien/leiselaut-rechts.jpg",
     "sekunden": 42
+  },
+  "nachhause-links": {
+    "datei": "medien/nachhause-links.bin?v=900c55fd62",
+    "bild": "medien/nachhause-links.jpg",
+    "sekunden": 52,
+    "geheim": true
+  },
+  "nachhause-rechts": {
+    "datei": "medien/nachhause-rechts.bin?v=f4eee5d1ef",
+    "bild": "medien/nachhause-rechts.jpg",
+    "sekunden": 52,
+    "geheim": true
   },
   "ohnepause-links": {
     "datei": "medien/ohnepause-links.bin?v=0d1e27c77f",

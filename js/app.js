@@ -3,7 +3,8 @@ import { stand, merke, istFertig, vonVorn, festhalten } from './speicher.js';
 import { ETAPPEN, LEKTIONEN, lektion, RICHTUNG, RICHTUNG_HINWEIS, RICHTUNG_FINDEN, ELTERN, KLANG } from './inhalt.js';
 import { FARBEN, DICKE, LANG } from './saiten.js';
 import { gitarre } from './ton.js';
-import { metronom, stimmen, riffspieler, riffwahl, mischer, echo, quiz, griffbilder, allesAus } from './werkzeuge.js';
+import { TOENE, VIER } from './solo.js';
+import { metronom, stimmen, riffspieler, riffwahl, mischer, echo, quiz, griffbilder, tonkarte, begleitband, frage, allesAus } from './werkzeuge.js';
 import { riffsZumAufwaermen } from './aufwaermen.js';
 import { RIFFS } from './riffs.js';
 import { film, ladeAlle, wieViele } from './film.js';
@@ -104,12 +105,12 @@ function lektionsseite(l) {
   const setzeZiel = ja => { const n = { ...stand.fertig }; if (ja) n[l.id] = { zeit: Date.now() }; else delete n[l.id]; merke({ fertig: n }); zeigeZiel(); };
   zeigeZiel();
   const geraet = { stimmen: () => stimmen({ kapo: l.kapo ? false : undefined }), metronom: () => metronom({ tempo: l.tempo }), quiz: () => quiz({ seite: stand.seite }), riff: () => riffspieler({ id: l.spielen.riff, seite: stand.seite }) }[l.werkzeug];
-  const spiel = l.werkzeug === 'riff' ? null : nutze(l.spielen.auswahl ? alleRiffs('kellerlicht') : l.spielen.trommel ? metronom({ tempo: l.spielen.trommel, trommel: true }) : riffspieler({ id: l.spielen.riff, seite: stand.seite, mitGitarre: l.spielen.riff !== 'einton', kapo: l.kapo }));
+  const spiel = l.werkzeug === 'riff' ? null : nutze(l.spielen.frage ? frage({ seite: stand.seite }) : l.spielen.band === true ? begleitband({ seite: stand.seite }) : l.spielen.auswahl ? alleRiffs('kellerlicht') : l.spielen.trommel ? metronom({ tempo: l.spielen.trommel, trommel: true }) : riffspieler({ id: l.spielen.riff, seite: stand.seite, mitGitarre: l.spielen.riff !== 'einton', kapo: l.kapo }));
   return el('main.lektion', kopf(`${etappenname(etappe.etappen)}, Lektion ${nr + 1}`, '#/'), el('h1', l.titel), el('p.kurz', l.kurz), basis, warm,
-    el('section.teil', el('h2', 'Neu'), f, l.neu.map(n => [el('h3', n.titel), liste(n.schritte, n.schritte.length > 1 ? 'ol' : 'ul.ohne')]), l.achtung ? el('p.achtung', l.achtung) : null, l.griffe ? nutze(griffbilder({ namen: l.griffe, seite: stand.seite, verzerrt: l.griffe.some(g => /5/.test(g)), kapo: l.kapo })) : null, geraet ? nutze(geraet()) : null, l.klang ? el('p', 'Zum Nachlesen: ', el('a', { href: '#/werkzeuge/klang' }, 'Klang und Kopfhörer')) : null),
+    el('section.teil', el('h2', 'Neu'), f, l.neu.map(n => [el('h3', n.titel), liste(n.schritte, n.schritte.length > 1 ? 'ol' : 'ul.ohne')]), l.achtung ? el('p.achtung', l.achtung) : null, l.griffe ? nutze(griffbilder({ namen: l.griffe, seite: stand.seite, verzerrt: l.griffe.some(g => /5/.test(g)), kapo: l.kapo })) : null, l.toene ? nutze(tonkarte({ seite: stand.seite, toene: l.toene === 4 ? VIER : TOENE })) : null, geraet ? nutze(geraet()) : null, l.klang ? el('p', 'Zum Nachlesen: ', el('a', { href: '#/werkzeuge/klang' }, 'Klang und Kopfhörer')) : null),
     l.richtung ? el('section.teil', el('h2', RICHTUNG_FINDEN.titel), RICHTUNG_FINDEN.text.map(t => el('p', t)), liste(RICHTUNG_FINDEN.schritte), el('button.neben', { onclick: waehleRichtung }, 'Spielrichtung einstellen')) : null,
     l.echo ? el('section.teil', el('h2', 'Hör-Echo'), el('p', l.echo.text), nutze(echo({ id: l.echo.id, seite: stand.seite }))) : null,
-    el('section.teil', el('h2', 'Musik machen'), el('p', l.spielen.text), spiel, el('p', el('b', 'Oder nach deiner Art: '), l.spielen.eigenes)),
+    el('section.teil', el('h2', 'Musik machen'), el('p', l.spielen.text), spiel, typeof l.spielen.band === 'string' ? [el('p.zweites', l.spielen.band), nutze(begleitband({ seite: stand.seite }))] : null, el('p', el('b', 'Oder nach deiner Art: '), l.spielen.eigenes)),
     ziel,
     el('section.teil', el('h2', 'Klappt nicht?'), l.hilfe.map(([q, a]) => el('details', el('summary', q), el('p', a)))),
     el('section.teil', el('h2', 'Dazu auf YouTube'), el('ul.videos', l.youtube.map(v => el('li', el('a', { href: `https://www.youtube.com/watch?v=${v.id}`, target: '_blank', rel: 'noopener noreferrer' }, el('b', v.titel), el('span', `${v.kanal}, ${v.dauer.replace(' ', '\u00a0')}${v.sprache === 'en' ? ', auf Englisch' : ''}`), zeichen('raus', 20)))))),
@@ -130,6 +131,8 @@ const GERAETE = {
   riff: ['Riff mit Band', 'Alle Riffs aus den Lektionen, mit Schlagzeug', () => alleRiffs('nebelmaschine')],
   mischen: ['Riffs mischen', 'Alte Riffs im Wechsel, gut zum Aufwärmen', () => mischer({ riffe: riffsZumAufwaermen(null, stand.fertig), seite: stand.seite })],
   echo: ['Hör-Echo', 'Zuhören und nachspielen. Wenn du willst, hört das Handy mit.', () => echo({ id: stand.echo, seite: stand.seite, waehlbar: true })],
+  frage: ['Frage und Antwort', 'Die App spielt einen Takt, du erfindest den nächsten', () => frage({ seite: stand.seite, fuenf: Boolean(stand.fertig['9-3']) })],
+  band: ['Begleitband', 'Vier Akkorde im Kreis für dein eigenes Solo', () => begleitband({ seite: stand.seite })],
   quiz: ['Tabs lesen üben', 'Zahl sehen, Stelle finden', () => quiz({ seite: stand.seite })],
   klang: ['Klang und Kopfhörer', 'Verstärker, Kopfhörer und Schalter erklärt', () => ({ ende() {}, bild: el('div', KLANG.map(k => el('section.teil', el('h2', k.titel), k.bild ? steckerbild() : null, k.schritte ? liste(k.schritte) : liste(k.punkte, 'ul'), k.zusatz ? el('p', k.zusatz) : null, k.achtung ? el('p.achtung', k.achtung) : null))) })],
 };

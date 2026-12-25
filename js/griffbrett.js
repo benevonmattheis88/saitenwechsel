@@ -33,13 +33,14 @@ export function griffbrett({ seite, buende = 5, beiTipp } = {}) {
   })));
   return {
     bild, kapo,
-    // punkte: [{ s, b, zeichen, blass, farbe }]
+    // punkte: [{ s, b, zeichen, blass, farbe, ziel, an }]. ziel: heller Ring um den Zielton, an: klingt gerade
     zeige(punkte) {
       // Drei Finger in einem Bund stehen schräg, wie in echt: je dünner die Saite, desto dichter am Bundstäbchen
       const schraeg = p => { const L = punkte.filter(q => q.b && q.b === p.b && q.zeichen && !q.blass === !p.blass); return L.length === 3 ? 8 * (L.filter(q => q.s > p.s).length) : 0; };
       ebene.replaceChildren(...punkte.map(p => {
-        const { s, b, zeichen, blass, farbe } = p, x = X(fingerX(b, buende) - schraeg(p)), y = saiteY(s), f = farbe ?? FARBEN[s];
-        return b === 0 ? svg('circle', { cx: x, cy: y, r: 8.5, fill: 'var(--buehne)', stroke: f, 'stroke-width': 3.5, opacity: blass ? 0.35 : 1 })
+        const { s, b, zeichen, blass, farbe, ziel, an } = p, x = X(fingerX(b, buende) - schraeg(p)), y = saiteY(s), f = farbe ?? FARBEN[s];
+        if (ziel) return svg('g', { opacity: blass ? 0.55 : 1 }, svg('circle.zielring', { cx: x, cy: y, r: 12, fill: 'var(--buehne)', stroke: 'var(--hell)', 'stroke-width': 2.6 }), svg('circle', { cx: x, cy: y, r: 6.8, fill: f }));
+        return b === 0 ? svg('circle', { cx: x, cy: y, r: 8.5, fill: an ? f : 'var(--buehne)', stroke: f, 'stroke-width': 3.5, opacity: blass ? 0.35 : 1 })
           : svg('g', { opacity: blass ? 0.35 : 1 }, svg('circle', { cx: x, cy: y, r: 12.5, fill: f, stroke: 'var(--buehne)', 'stroke-width': 2.5 }), zeichen ? svg('text.finger', { x, y: y + 5 }, zeichen) : null);
       }));
     },

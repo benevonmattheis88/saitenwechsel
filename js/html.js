@@ -36,7 +36,7 @@ export function svg(name, ...args) {
 const PFADE = {
   weg: 'M8 3v18M16 3v18M5 8h14M5 14h14', werkzeug: 'M12 3v9M12 12a4 4 0 1 0 .01 0M7 5l-2 3M17 5l2 3', einstellung: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5',
   zurueck: 'M15 5l-7 7 7 7', start: 'M8 5l11 7-11 7z', halt: 'M8 5v14M16 5v14', haken: 'M5 12.5l4.5 4.5L19 7.5', weiter: 'M9 5l7 7-7 7', nochmal: 'M5 12a7 7 0 1 0 2.2-5.1M5 4v4h4',
-  wechsel: 'M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4', raus: 'M13 5h6v6M19 5l-9 9M17 14v5H5V7h5', zu: 'M6 6l12 12M18 6L6 18', mikro: 'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM6 11a6 6 0 0 0 12 0M12 17v4',
+  wechsel: 'M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4', raus: 'M13 5h6v6M19 5l-9 9M17 14v5H5V7h5', zu: 'M6 6l12 12M18 6L6 18', haus: 'M4 11.5l8-7 8 7M6.5 9.5V20h11V9.5', mikro: 'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM6 11a6 6 0 0 0 12 0M12 17v4',
 };
 export function zeichen(n, groesse = 24) {
   return svg('svg.zeichen', { viewBox: '0 0 24 24', width: groesse, height: groesse, 'aria-hidden': 'true' }, svg('path', { d: PFADE[n], fill: n === 'start' ? 'currentColor' : 'none', stroke: 'currentColor', 'stroke-width': 2.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));

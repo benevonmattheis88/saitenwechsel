@@ -7,17 +7,19 @@ import { MEDIEN } from '../js/medien.js';
 import { ECHOS, echoAufgabe } from '../js/echo.js';
 import { riffsZumAufwaermen } from '../js/aufwaermen.js';
 import { AKKORDE, anschlaege, griffe, griffname, klangdauer } from '../js/akkorde.js';
+import { TOENE, VIER, ZUHAUSE, KREIS, FRAGEN, mischeFragen } from '../js/solo.js';
+import { MIDI } from '../js/saiten.js';
 import { packe, oeffne, ausLink, alsText } from '../js/krypto.js';
 const ort = p => new URL(`../${p}`, import.meta.url);
 
 test('Zwölf Etappen, lückenlos', () => assert.deepEqual(ETAPPEN.flatMap(e => e.etappen), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]));
 test('Jede Lektion ist vollständig, 15 bis 20 Minuten, Film in beiden Spielrichtungen', () => {
-  assert.equal(LEKTIONEN.length, 40); assert.equal(new Set(LEKTIONEN.map(l => l.id)).size, 40);
+  assert.equal(LEKTIONEN.length, 45); assert.equal(new Set(LEKTIONEN.map(l => l.id)).size, 45);
   for (const l of LEKTIONEN) {
     for (const k of ['id', 'titel', 'kurz', 'ziel']) assert.ok(l[k], `${l.id} ${k}`);
     assert.ok(l.minuten >= 15 && l.minuten <= 20);
     assert.ok(l.neu.length && l.hilfe.length >= 3 && l.youtube.length >= 1);
-    assert.ok(RIFFS.some(r => r.id === l.spielen.riff) || l.spielen.trommel || l.spielen.auswahl, l.id);
+    assert.ok(RIFFS.some(r => r.id === l.spielen.riff) || l.spielen.trommel || l.spielen.auswahl || l.spielen.frage || l.spielen.band, l.id);
     if (l.warm) assert.ok(LEKTIONEN.findIndex(m => m.id === l.warm) < LEKTIONEN.indexOf(l));
     for (const s of ['rechts', 'links']) { const m = MEDIEN[`${l.film}-${s}`]; assert.ok(m.sekunden >= 20 && m.sekunden <= 60, `${l.film} ${m.sekunden} s`); assert.ok(existsSync(ort(m.datei.split('?')[0])) && existsSync(ort(m.bild))); }
   }
@@ -79,7 +81,8 @@ const ERKLAERT = { greifen: '1-4', 'Finger 1': '1-5', 'Finger 3': '1-5', Achtel:
   Wechselschlag: '4-1', 'erster Bund': '4-2', Akkord: '4-3', Akkordwechsel: '4-4', 'Griff ohne leere Saite': '5-1', 'Griff verschieben': '5-2', 'Griff ab der A-Saite': '5-3', gedaempft: '5-4',
   'Akkord im Wechselschlag': '6-1', 'E-Dur': '6-2', 'A-Dur': '6-3', 'D-Dur': '6-4',
   'A-Moll': '7-1', 'G-Dur': '7-2', 'Wechsel im Schlagmuster': '7-3', 'Powerchord mit #': '7-4',
-  'C-Dur': '8-1', 'Wechsel zwischen G und C': '8-2', 'Ton für Ton': '8-3' };
+  'C-Dur': '8-1', 'Wechsel zwischen G und C': '8-2', 'Ton für Ton': '8-3',
+  'Saite 5': '9-1', 'Saite 4': '9-1', 'Saite 3': '9-3' };
 function verlangt(toene, wechsel, halten) {
   const m = new Set(), L = anschlaege(toene), G = griffe(L, halten);
   // der Kreis zählt mit: nach dem letzten Takt kommt wieder der erste
@@ -145,6 +148,22 @@ test('Hör-Echo: genau ein Takt, beginnt mit dem Startton, höchstens vier versc
     if (e.toene.length > 1) assert.ok(t.length <= 4 && new Set(t.map(x => `${x[2]}-${x[3]}`)).size > 1, e.id);
   } }
 });
+test('Solo: nur die fünf Töne von E-Moll, Fragen bleiben offen, Schlüsse landen auf E', () => {
+  const kommt = L => new Set(L.map(([s, b]) => (MIDI[s] + b) % 12)), FUENF = [2, 4, 7, 9, 11], stelle = (s, b, f) => TOENE.some(t => t.join() === [s, b, f].join());
+  assert.deepEqual([...kommt(TOENE)].sort((a, b) => a - b), FUENF); assert.equal(kommt(VIER).size, 4);
+  assert.ok(TOENE.every(([, b, f]) => (b === 0 && f === 0) || (b === 2 && f === 2) || (b === 3 && f === 3)));
+  for (const f of FRAGEN) { let z = 0; for (const [a, d, ...q] of f) { assert.equal(a, z); z += d; assert.ok(stelle(...q)); } assert.equal(z, 4); assert.ok(f.length <= 5); assert.notEqual((MIDI[f.at(-1)[2]] + f.at(-1)[3]) % 12, 4); }
+  assert.ok(mischeFragen(false).length >= 6 && mischeFragen(false).every(f => f.every(t => t[2] > 3))); assert.equal(mischeFragen(true).length, FRAGEN.length);
+  for (const l of LEKTIONEN.filter(l => l.id[0] === '9' && l.spielen.riff)) { const r = RIFFS.find(r => r.id === l.spielen.riff); assert.ok(r.toene.every(t => stelle(...t.slice(2, 5))), r.id); assert.deepEqual(r.toene.at(-1).slice(2, 4), ZUHAUSE, r.id); }
+  const spieltSchon = id => { const i = LEKTIONEN.findIndex(l => l.griffe?.includes(id)); return i >= 0 && i < LEKTIONEN.findIndex(l => l.id === '9-4'); };
+  for (const k of [...KREIS, ...RIFFS.flatMap(r => (r.begleitung ?? []).map(b => b[1]))]) assert.ok(AKKORDE[k] && spieltSchon(k), k);
+  for (const r of RIFFS) (r.begleitung ?? []).forEach(([ab], i, L) => assert.equal(ab, i * r.schlaege / L.length));
+});
+test('Kein Finger muss direkt nacheinander auf zwei Saiten: Melodien, Fragen und hohes Hör-Echo', () => {
+  const frei = (T, wo) => T.forEach((t, i) => { const v = T[i - 1]; assert.ok(!v || !t[4] || t[4] !== v[4] || t[2] === v[2], wo); });
+  for (const l of LEKTIONEN.filter(l => l.id[0] === '9' && l.spielen.riff)) frei(RIFFS.find(r => r.id === l.spielen.riff).toene, l.id);
+  FRAGEN.forEach((f, i) => frei(f, `Frage ${i}`)); for (let i = 0; i < 300; i++) frei(echoAufgabe('hoch', i % 7), 'Echo');
+});
 test('Verschlüsselung: nur mit dem richtigen Schlüssel lesbar', async () => {
   const k = alsText(crypto.getRandomValues(new Uint8Array(32))), falsch = alsText(crypto.getRandomValues(new Uint8Array(32))), d = new TextEncoder().encode('Hallo');
   const p = await packe(d, k);
@@ -154,7 +173,7 @@ test('Verschlüsselung: nur mit dem richtigen Schlüssel lesbar', async () => {
 });
 test('Filme mit Stimme liegen nur verschlüsselt im öffentlichen Teil', () => {
   for (const s of ['rechts', 'links']) {
-    for (const n of ['tabs', 'greifen', 'saitenwechsel', 'lage', 'ueben', 'wechselschlag', 'akkord', 'powerchord', 'griff5', 'saiteweiter', 'daempfen', 'schlagmuster', 'edur', 'adur', 'ddur', 'amoll', 'gdur', 'ohnepause', 'zwischenbund', 'cdur', 'gnachc', 'tonfuerton', 'kapodaster']) {
+    for (const n of ['tabs', 'greifen', 'saitenwechsel', 'lage', 'ueben', 'wechselschlag', 'akkord', 'powerchord', 'griff5', 'saiteweiter', 'daempfen', 'schlagmuster', 'edur', 'adur', 'ddur', 'amoll', 'gdur', 'ohnepause', 'zwischenbund', 'cdur', 'gnachc', 'tonfuerton', 'kapodaster', 'hohesaiten', 'frageantwort', 'fuenftoene', 'nachhause']) {
       assert.ok(MEDIEN[`${n}-${s}`].geheim, n); assert.ok(!existsSync(ort(`medien/${n}-${s}.mp4`)), n);
       assert.ok(!readFileSync(ort(`medien/${n}-${s}.bin`)).subarray(0, 4000).includes('ftyp'), n);
     }

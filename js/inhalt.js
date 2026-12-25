@@ -1,9 +1,10 @@
-// Der ganze Lernweg in zwölf Etappen, eine je Bund. Etappe 1 bis 8 sind ausgebaut, die übrigen sind als Vorschau angelegt.
+// Der ganze Lernweg in zwölf Etappen, eine je Bund. Etappe 1 bis 9 sind ausgebaut, die übrigen sind als Vorschau angelegt.
 // Eine Etappe ist etwa eine Woche, darf aber länger dauern. Die App nennt deshalb keine Wochen.
 // Jede Lektion hat denselben Ablauf: warm werden, Neues, Musik machen, Ziel. "greif"/"schlag" statt linke/rechte Hand.
 // Grundsatz: Eine Lektion verlangt nur, was schon dran war, und bringt höchstens eine neue Sache. tests/inhalt.test.mjs prüft das an den Riffs.
 // Die id bleibt fest, auch wenn sich die Reihenfolge ändert, sonst gehen Haken verloren. echo: kurze Hörübung aus js/echo.js. youtube: mit werkzeuge/links_pruefen.mjs geprüft. sprache 'en' wird in der App gekennzeichnet.
 // klang: true zeigt den Link zur Seite „Klang und Kopfhörer“ (KLANG weiter unten).
+// toene: 4 oder 5 zeigt das Tonbild zum Antippen. spielen.frage, spielen.band: Werkzeuge fürs Solo aus js/werkzeuge.js
 // basis: [[Lektion, was von dort gebraucht wird]], steht ab Etappe 4 oben. griffe: Griffbilder aus js/akkorde.js
 export const ETAPPEN = [
   {
@@ -1128,7 +1129,149 @@ export const ETAPPEN = [
       },
     ],
   },
-  { etappen: [9, 10], titel: 'Solo', ziel: 'Über Musik improvisieren', inhalt: 'Moll-Pentatonik, schneller Wechselschlag, Hammer-on' },
+  {
+    etappen: [9], titel: 'Dein erstes Solo', ziel: 'Ein eigenes Solo aus fünf Tönen',
+    lektionen: [
+      {
+        id: '9-1', titel: 'Die hohen Saiten', minuten: 15, film: 'hohesaiten',
+        kurz: 'Bisher hast du meistens begleitet. Ab heute spielst du die Melodie, und zwar auf den zwei dünnsten Saiten.',
+        basis: [['8-3', 'Einzelne Saiten treffen'], ['7-2', 'In den dritten Bund greifen'], ['5-4', 'Den Handballen auflegen']],
+        neu: [
+          { titel: 'Vier Töne für eine Melodie', schritte: [
+            'Schlag die dünne E-Saite leer an. Das ist der Ton E.',
+            'Setz den Ringfinger auf derselben Saite in den dritten Bund. Das ist G.',
+            'Mach auf der H-Saite daneben genau dasselbe: leer ist es H, im dritten Bund ist es D.',
+            'Spiel alle vier nacheinander, immer mit einem Abschlag.'] },
+          { titel: 'Die tiefen Saiten bleiben still', schritte: [
+            'Leg den Handballen der Schlaghand locker auf die tiefe E-Saite, die A-Saite und die D-Saite.',
+            'Die dünnen Saiten bleiben frei, denn sie sollen lange klingen.',
+            'Drück mit dem Ringfinger dicht am Bundstäbchen und nur so fest wie nötig.'] },
+        ],
+        toene: 4,
+        spielen: { text: '„Glühwürmchen“ ist deine erste Melodie. Sie kommt mit diesen vier Tönen aus.', riff: 'gluehwuermchen', eigenes: 'Spiel „Glühwürmchen“ rückwärts, vom letzten Ton zum ersten. Klingt das auch nach einer Melodie?' },
+        ziel: 'Jeder Ton klingt klar, und die tiefen Saiten bleiben still.',
+        hilfe: [
+          ['Die Saite rutscht unter dem Finger weg.', 'Setz den Finger auf die Kuppe und nicht auf die Seite. Bei dünnen Saiten hilft es, von oben gerade nach unten zu drücken.'],
+          ['Der gegriffene Ton klingt schief.', 'Du drückst zu fest oder ziehst die Saite zur Seite. Lass so weit locker, bis der Ton gerade noch klar ist.'],
+          ['Meine Melodie ist auch dumpf.', 'Der Handballen liegt zu weit bei den dünnen Saiten. Schieb ihn ein Stück zurück, bis H-Saite und dünne E-Saite frei sind.'],
+          ['Ich treffe die falsche Saite.', 'Stütz den Handballen auf den tiefen Saiten ab. Dann bleibt der Weg zum Plektrum immer gleich lang.'],
+        ],
+        youtube: [
+          { id: 'XVT7CQ3IQkg', titel: 'Einzelne Saiten sicher treffen', kanal: 'Bernd Kiltz - Gitarrenvideos', dauer: '8 min' },
+        ],
+      },
+      {
+        id: '9-2', titel: 'Frage und Antwort', minuten: 15, film: 'frageantwort', warm: '9-1',
+        kurz: 'Ein Solo ist wie ein Gespräch. Die App stellt eine Frage auf der Gitarre, und du erfindest die Antwort.',
+        basis: [['9-1', 'Vier Töne auf den dünnen Saiten'], ['2-2', 'Im Takt bleiben'], ['4-2', 'Im Hör-Echo nachspielen']],
+        neu: [
+          { titel: 'Erst nur der Schluss', schritte: [
+            'Hör dir unten die Frage an. Sie dauert genau einen Takt.',
+            'Spiel im nächsten Takt fast dasselbe. Nur der letzte Ton ist ein anderer.',
+            'Hör hin: Klingt deine Antwort fertig, oder will sie noch weiter?'] },
+          { titel: 'Dann ganz frei', schritte: [
+            'Stell auf „Frei antworten“. Du hast wieder einen Takt.',
+            'Nimm höchstens vier Töne. Ein einziger langer Ton ist auch eine Antwort.',
+            'Lass den letzten Ton klingen und hol Luft. Pausen gehören zur Musik.'] },
+        ],
+        echo: { id: 'hoch', text: 'Zum Einhören spielst du erst einmal nur nach. Es sind die vier Töne aus „Die hohen Saiten“.' },
+        spielen: { text: 'Jetzt fragt die App viermal, und du antwortest viermal. Niemand bewertet das. Falsche Antworten gibt es hier nicht.', frage: true, eigenes: 'Tauscht die Rollen: Jemand summt dir eine kurze Frage vor, und du antwortest auf der Gitarre.' },
+        ziel: 'Ich habe viermal geantwortet, jedes Mal ein bisschen anders.',
+        hilfe: [
+          ['Mir fällt nichts ein.', 'Nimm nur zwei Töne: die leere dünne E-Saite und ihren dritten Bund. Aus zweien lassen sich schon viele Antworten bauen.'],
+          ['Der Takt ist zu schnell vorbei.', 'Stell das Tempo auf 50. Oder spiel nur einen Ton auf die Eins.'],
+          ['Meine Antwort klingt komisch.', 'Mach den letzten Ton länger. Oft klingt eine Antwort erst dadurch nach Absicht.'],
+          ['Im Video liegen die Töne woanders.', 'Das macht nichts. Schau dir die Idee ab und nimm dafür deine eigenen vier Töne.'],
+        ],
+        youtube: [
+          { id: 'WVd_8jpz7-s', titel: 'Ein Solo aus nur vier Tönen', kanal: 'Fingerfux', dauer: '15 min' },
+        ],
+      },
+      {
+        id: '9-3', titel: 'Fünf Töne, die passen', minuten: 20, film: 'fuenftoene', warm: '9-1',
+        kurz: 'Ein neuer Ton kommt dazu. Dann hast du fünf Töne, die immer gut zusammen klingen.',
+        basis: [['9-1', 'Vier Töne auf den dünnen Saiten'], ['4-3', 'Mit dem Mittelfinger in den zweiten Bund'], ['2-4', 'Mit dem Plektrum die Saite wechseln']],
+        neu: [
+          { titel: 'Die G-Saite kommt dazu', schritte: [
+            'Schlag die G-Saite leer an. Das ist wieder ein G, nur tiefer als das auf der dünnen E-Saite.',
+            'Setz den Mittelfinger auf der G-Saite in den zweiten Bund. Das ist A, dein neuer Ton.',
+            'Der Handballen liegt weiter auf den drei tiefen Saiten.'] },
+          { titel: 'Rauf und runter', schritte: [
+            'Spiel von unten nach oben: G-Saite leer und zweiter Bund, H-Saite leer und dritter Bund, dünne E-Saite leer und dritter Bund.',
+            'Geh denselben Weg zurück.',
+            'Merk dir: Zweiter Bund heißt Mittelfinger, dritter Bund heißt Ringfinger. Jeder Finger hat seinen Bund.',
+            'So eine Reihe aus fünf Tönen heißt Pentatonik. „Penta“ ist Griechisch und bedeutet fünf.'] },
+        ],
+        toene: 5,
+        spielen: { text: '„Achterbahn“ fährt alle fünf Töne hinauf und wieder hinunter. Am Ende landest du auf dem leeren E.', riff: 'achterbahn', eigenes: 'Bau eine Kurve ein: Dreh mitten in der „Achterbahn“ um und fahr ein Stück zurück.' },
+        ziel: 'Ich spiele alle fünf Töne einmal rauf und runter, ohne zu stocken.',
+        hilfe: [
+          ['Ich verwechsle zweiten und dritten Bund.', 'Halt den Mittelfinger immer über dem zweiten Bund und den Ringfinger über dem dritten, auch wenn sie gerade Pause haben.'],
+          ['Beim Saitenwechsel stocke ich.', 'Üb nur diese eine Stelle, zum Beispiel vom A auf der G-Saite zur leeren H-Saite. Zehnmal langsam hin und zurück.'],
+          ['Der alte Ton klingt weiter.', 'Heb den Finger erst ab, wenn der neue Ton kommt, und lass die Fingerspitze dabei leicht an der Saite. Dann verstummt sie.'],
+          ['Es klingt wie eine Übung und nicht wie Musik.', 'Lass Töne aus, wiederhole einen oder halte ihn doppelt so lang. Schon ist es eine Melodie.'],
+        ],
+        youtube: [
+          { id: 'Lb_RAdEjUhY', titel: 'Die Pentatonik einfach erklärt', kanal: 'Fingerfux', dauer: '6 min' },
+        ],
+      },
+      {
+        id: '9-4', titel: 'Nach Hause kommen', minuten: 20, film: 'nachhause', warm: '9-3',
+        kurz: 'Jetzt spielt eine Band für dich, und du spielst deine Melodie dazu. Du lernst, wie ein Solo gut aufhört.',
+        basis: [['9-3', 'Alle fünf Töne'], ['9-2', 'Eigene Antworten erfinden'], ['8-2', 'Die Akkorde G und C'], ['6-4', 'Der Akkord D']],
+        neu: [
+          { titel: 'Hör die Band', schritte: [
+            'Die Band spielt vier Akkorde im Kreis: Em, C, G und D. Du kennst sie alle.',
+            'Starte sie unten und hör zwei Runden nur zu.',
+            'Zähl mit. Jeder Akkord dauert einen Takt, dann kommt der nächste.'] },
+          { titel: 'Dein Zuhause heißt E', schritte: [
+            'Fängt der Kreis wieder bei Em an, schlag auf die Eins die leere dünne E-Saite an. Das klingt wie Ankommen.',
+            'Mach das drei Runden lang und spiel sonst nichts.',
+            'Füll danach den Takt davor mit ein paar von deinen fünf Tönen. Auf der Eins bist du wieder zu Hause.'] },
+        ],
+        spielen: { text: 'Der helle Ring zeigt dir dein Zuhause. Kurz bevor es so weit ist, fängt er an zu pulsieren.', band: true, eigenes: 'Such dir ein anderes Zuhause: Hör mit dem leeren H auf. Klingt das fertig oder eher offen?' },
+        ziel: 'Ich bin dreimal auf E gelandet, genau wenn der Kreis neu beginnt.',
+        hilfe: [
+          ['Ich höre nicht, wann der Kreis neu beginnt.', 'Schau auf die vier Kästchen über den Zahlen. Leuchtet D, ist der letzte Takt dran. Danach kommt Em.'],
+          ['Ich komme zu spät auf dem E an.', 'Hör schon auf Schlag drei mit deiner Melodie auf. Dann hast du Zeit und triffst die Eins.'],
+          ['Ein Ton reibt sich mit der Band.', 'Das kommt vor und ist kein Fehler. Geh einfach zum nächsten Ton weiter, dann löst es sich auf.'],
+          ['Ich spiele die ganze Zeit ohne Pause.', 'Sprich einen kurzen Satz und spiel ihn dann. Beim Sprechen holst du von allein Luft.'],
+        ],
+        youtube: [
+          { id: '0CdcBLMLN5c', titel: 'Begleitmusik zum Mitspielen: Em, C, G, D in Tempo 70, ohne Sprache', kanal: 'TGuitar', dauer: '8 min' },
+        ],
+      },
+      {
+        id: '9-5', titel: 'Dein erstes Solo', minuten: 20, film: 'erstessolo', warm: '9-3', klang: true,
+        kurz: 'Heute kommt nichts Neues dazu. Du baust aus allem, was du kannst, ein eigenes Solo. Nimm dir dafür ruhig zwei oder drei Tage.',
+        basis: [['9-2', 'Frage und Antwort'], ['9-3', 'Fünf Töne'], ['9-4', 'Auf E nach Hause kommen'], ['3-4', 'Riff und Klang von „Seven Nation Army“']],
+        neu: [
+          { titel: 'Dein Bauplan: acht Takte', schritte: [
+            'Takt 1 und 2: Erfinde eine kurze Frage.',
+            'Takt 3 und 4: Gib eine Antwort darauf.',
+            'Takt 5 und 6: Spiel deine Frage noch einmal. Dann erkennt man sie wieder.',
+            'Takt 7 und 8: Komm nach Hause und lass das leere E lange klingen.'] },
+          { titel: 'So bleibt es in deinem Kopf', schritte: [
+            'Schreib deine Frage als Tab auf, sobald sie dir gefällt.',
+            'Schalte Overdrive ein, wenn du magst. Verzerrt klingen die Töne länger.',
+            'Nimm dich mit dem Handy auf und hör es dir morgen an. Mit etwas Abstand hörst du, was schon gut ist.'] },
+        ],
+        spielen: { text: '„Polarlicht“ ist nach diesem Bauplan gemacht. Spiel es nach, oder hör nur zu und klau dir eine Idee.', riff: 'polarlicht', band: 'Und jetzt dein eigenes Solo. Die Band spielt vier Takte im Kreis. Zwei Runden sind genau acht Takte.', eigenes: 'Deine fünf Töne passen auch zu „Seven Nation Army“. Spiel erst das Riff und dann dein Solo zum Original. Das ist schnell, also nimm wenige, lange Töne.' },
+        ziel: 'Ich habe ein eigenes Solo gespielt oder aufgenommen, egal wie einfach.',
+        hilfe: [
+          ['Ich weiß nicht, womit ich anfangen soll.', 'Nimm eine Frage aus „Frage und Antwort“, die dir gefallen hat. Klauen ist erlaubt, das machen alle.'],
+          ['Ich verliere mich in den acht Takten.', 'Spiel nur in jedem zweiten Takt und hör dazwischen der Band zu. Das klingt sogar entspannter.'],
+          ['Mein Solo klingt langweilig.', 'Ändere nur den Rhythmus: ein Ton länger, einer doppelt, einmal Pause. Mehr Töne brauchst du dafür nicht.'],
+          ['Mit Overdrive rauscht und brummt es.', 'Leg den Handballen auf die tiefen Saiten und dreh den Gain etwas zurück.'],
+        ],
+        youtube: [
+          { id: '0J2QdDbelmY', titel: '„Seven Nation Army“ im Original', kanal: 'The White Stripes', dauer: '4 min' },
+          { id: '0CdcBLMLN5c', titel: 'Begleitmusik zum Mitspielen, ohne Sprache', kanal: 'TGuitar', dauer: '8 min' },
+        ],
+      },
+    ],
+  },
+  { etappen: [10], titel: 'Solo mit Schwung', ziel: 'Ein längeres Solo auf allen sechs Saiten', inhalt: 'Die tiefen Saiten, schneller Wechselschlag, Hammer-on' },
   { etappen: [11, 12], titel: 'Auftritt', ziel: 'Dein Lieblingssong vor Publikum', inhalt: 'Üben, verfeinern, vorspielen' },
 ];
 export const LEKTIONEN = ETAPPEN.flatMap(e => e.lektionen ?? []);
@@ -1193,6 +1336,7 @@ export const ELTERN = [
     'Eine Etappe hat fünf Lektionen. Wer fast jeden Tag übt, braucht etwa eine Woche. Zwei oder drei Wochen sind genauso gut.',
     'Etappe 5 mit den Powerchords und die Etappen 6 bis 8 mit den vollen Akkorden sind anstrengender als alles davor. Rechnet dafür jeweils ruhig mit zwei bis drei Wochen.',
     'Dein Kind entscheidet, wann geübt wird und welche Songs drankommen. Wer selbst bestimmt, bleibt eher dabei.',
+    'Ab Etappe 9 erfindet dein Kind eigene Melodien. Dabei gibt es kein Richtig und kein Falsch. Frag lieber: „Welche Stelle gefällt dir am besten?“',
     'Lob das Dranbleiben und nicht das Talent: „Das klang heute viel gleichmäßiger.“',
     'Pausentage gehören dazu. Die App zählt keine Serien und nichts geht verloren.',
     'Hinweise zu falschen Tönen sind meist nicht nötig. Sie sind beim Üben zu hören.',

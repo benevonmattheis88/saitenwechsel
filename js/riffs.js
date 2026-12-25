@@ -1,6 +1,7 @@
 // Selbst komponierte Riffs. Töne: [Zählzeit ab 0, Dauer in Schlägen, Saite 0 = tiefes E bis 5 = hohes E, Bund, Finger 0 bis 4, 1 = mit dem Handballen gedämpft]
 // Töne mit gleicher Zählzeit klingen zusammen. wechsel: Achtel im Wechselschlag, Zahl runter, „und“ rauf. verzerrt: Klang mit mehr Gain.
 // halten: Riff Ton für Ton, [ab, Griff] sagt, welchen Akkord die Greifhand dabei hält.
+// begleitung: [ab, Griff] sagt, welchen Akkord die Band dazu spielt. Den greift niemand.
 // Diese Datei liest auch video/riff.py. Zwischen den Klammern darum reines JSON lassen.
 export const RIFFS = [
   {
@@ -362,6 +363,44 @@ export const RIFFS = [
       [4, 1, 0, 0, 0], [5, 1, 2, 2, 3], [6, 1, 3, 0, 0], [7, 1, 4, 0, 0],
       [8, 1, 1, 0, 0], [9, 1, 2, 2, 2], [10, 1, 3, 2, 3], [11, 1, 4, 1, 1],
       [12, 1, 1, 3, 3], [13, 1, 2, 2, 2], [14, 1, 3, 0, 0], [15, 1, 4, 1, 1]
+    ]
+  },
+  {
+    "id": "gluehwuermchen",
+    "name": "Glühwürmchen",
+    "tempo": 60,
+    "schlaege": 16,
+    "toene": [
+      [0, 1, 5, 0, 0], [1, 1, 5, 3, 3], [2, 2, 5, 0, 0],
+      [4, 1, 4, 3, 3], [5, 1, 5, 0, 0], [6, 2, 4, 3, 3],
+      [8, 1, 5, 0, 0], [9, 1, 5, 3, 3], [10, 1, 5, 0, 0], [11, 1, 4, 3, 3],
+      [12, 2, 4, 0, 0], [14, 2, 5, 0, 0]
+    ]
+  },
+  {
+    "id": "achterbahn",
+    "name": "Achterbahn",
+    "tempo": 60,
+    "schlaege": 16,
+    "toene": [
+      [0, 1, 3, 0, 0], [1, 1, 3, 2, 2], [2, 1, 4, 0, 0], [3, 1, 4, 3, 3],
+      [4, 1, 5, 0, 0], [5, 1, 5, 3, 3], [6, 2, 5, 0, 0],
+      [8, 1, 5, 3, 3], [9, 1, 5, 0, 0], [10, 1, 4, 3, 3], [11, 1, 4, 0, 0],
+      [12, 1, 3, 2, 2], [13, 1, 4, 0, 0], [14, 2, 5, 0, 0]
+    ]
+  },
+  {
+    "id": "polarlicht",
+    "name": "Polarlicht",
+    "tempo": 70,
+    "schlaege": 32,
+    "verzerrt": true,
+    "begleitung": [[0, "Em"], [4, "C"], [8, "G"], [12, "D"], [16, "Em"], [20, "C"], [24, "D"], [28, "Em"]],
+    "toene": [
+      [0, 1, 4, 0, 0], [1, 1, 4, 3, 3], [2, 2, 5, 0, 0], [4, 1, 5, 3, 3], [5, 1, 5, 0, 0], [6, 2, 4, 3, 3],
+      [8, 1, 4, 0, 0], [9, 1, 4, 3, 3], [10, 2, 4, 0, 0], [12, 4, 3, 2, 2],
+      [16, 1, 4, 0, 0], [17, 1, 4, 3, 3], [18, 2, 5, 0, 0], [20, 1, 5, 3, 3], [21, 1, 5, 0, 0], [22, 2, 4, 3, 3],
+      [24, 1, 3, 2, 2], [25, 1, 4, 0, 0], [26, 2, 4, 3, 3], [28, 4, 5, 0, 0]
     ]
   }
 ];
