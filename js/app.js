@@ -3,7 +3,7 @@ import { stand, merke, istFertig, vonVorn, festhalten } from './speicher.js';
 import { ETAPPEN, LEKTIONEN, lektion, RICHTUNG, RICHTUNG_HINWEIS, RICHTUNG_FINDEN, ELTERN } from './inhalt.js';
 import { FARBEN, DICKE, LANG } from './saiten.js';
 import { gitarre } from './ton.js';
-import { metronom, stimmen, riffspieler, riffwahl, mischer, echo, quiz, allesAus } from './werkzeuge.js';
+import { metronom, stimmen, riffspieler, riffwahl, mischer, echo, quiz, griffbilder, allesAus } from './werkzeuge.js';
 import { riffsZumAufwaermen } from './aufwaermen.js';
 import { RIFFS } from './riffs.js';
 import { film, ladeAlle, wieViele } from './film.js';
@@ -89,6 +89,7 @@ function lektionsseite(l) {
   const i = LEKTIONEN.indexOf(l), davor = LEKTIONEN.slice(0, i), f = nutzeFilm(l), etappe = etappeVon(l), nr = etappe.lektionen.indexOf(l);
   const wackelig = davor.filter(d => stand.fertig[d.id]?.gefuehl === 'wackelig'), auffrischen = wackelig.at(-1) ?? lektion(l.warm) ?? davor.at(-1), riffe = riffsZumAufwaermen(l, stand.fertig);
   const warm = !davor.length ? null : el('section.teil', el('h2', 'Warm werden'), el('p', i === 1 ? 'Setz dich bequem hin und zupf alle sechs Saiten einmal an.' : ['Stimm zuerst deine Gitarre. ', el('a', { href: '#/werkzeuge/stimmen' }, 'Zum Stimmgerät')]), wackelig.length || riffe.length < 2 || l.warm ? el('p', wackelig.length ? 'Beim letzten Mal noch wackelig: ' : 'Zum Auffrischen: ', el('a', { href: `#/lektion/${auffrischen.id}` }, auffrischen.titel)) : null, riffe.length > 1 ? mischkarte(riffe) : null);
+  const basis = l.basis ? el('section.teil', el('h2', 'Das kannst du schon'), el('ul.basis', l.basis.map(([id, was]) => el('li', was, ' (aus „', el('a', { href: `#/lektion/${id}` }, lektion(id).titel), '“)')))) : null;
   const ziel = el('section.teil.ziel');
   function zeigeZiel() {
     const e = stand.fertig[l.id], folgt = LEKTIONEN[i + 1], letzte = nr === etappe.lektionen.length - 1, geschafft = `${etappenname(etappe.etappen)} ist geschafft. `;
@@ -101,8 +102,8 @@ function lektionsseite(l) {
   zeigeZiel();
   const geraet = { stimmen: () => stimmen(), metronom: () => metronom({ tempo: l.tempo }), quiz: () => quiz({ seite: stand.seite }), riff: () => riffspieler({ id: l.spielen.riff, seite: stand.seite }) }[l.werkzeug];
   const spiel = l.werkzeug === 'riff' ? null : nutze(l.spielen.auswahl ? alleRiffs('kellerlicht') : l.spielen.trommel ? metronom({ tempo: l.spielen.trommel, trommel: true }) : riffspieler({ id: l.spielen.riff, seite: stand.seite, mitGitarre: l.spielen.riff !== 'einton' }));
-  return el('main.lektion', kopf(`${etappenname(etappe.etappen)}, Lektion ${nr + 1}`, '#/'), el('h1', l.titel), el('p.kurz', l.kurz), warm,
-    el('section.teil', el('h2', 'Neu'), f, l.neu.map(n => [el('h3', n.titel), liste(n.schritte, n.schritte.length > 1 ? 'ol' : 'ul.ohne')]), l.achtung ? el('p.achtung', l.achtung) : null, geraet ? nutze(geraet()) : null),
+  return el('main.lektion', kopf(`${etappenname(etappe.etappen)}, Lektion ${nr + 1}`, '#/'), el('h1', l.titel), el('p.kurz', l.kurz), basis, warm,
+    el('section.teil', el('h2', 'Neu'), f, l.neu.map(n => [el('h3', n.titel), liste(n.schritte, n.schritte.length > 1 ? 'ol' : 'ul.ohne')]), l.achtung ? el('p.achtung', l.achtung) : null, l.griffe ? nutze(griffbilder({ namen: l.griffe, seite: stand.seite, verzerrt: l.griffe.some(g => g !== 'Em') })) : null, geraet ? nutze(geraet()) : null),
     l.richtung ? el('section.teil', el('h2', RICHTUNG_FINDEN.titel), RICHTUNG_FINDEN.text.map(t => el('p', t)), liste(RICHTUNG_FINDEN.schritte), el('button.neben', { onclick: waehleRichtung }, 'Spielrichtung einstellen')) : null,
     l.echo ? el('section.teil', el('h2', 'Hör-Echo'), el('p', l.echo.text), nutze(echo({ id: l.echo.id, seite: stand.seite }))) : null,
     el('section.teil', el('h2', 'Musik machen'), el('p', l.spielen.text), spiel, el('p', el('b', 'Oder nach deiner Art: '), l.spielen.eigenes)),

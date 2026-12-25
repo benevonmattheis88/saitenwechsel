@@ -39,3 +39,12 @@ test('Töne sind endlich, laut genug und enden leise', () => {
     assert.ok(Math.abs(x.at(-1)) < 0.02);
   }
 });
+
+test('Gedämpfter Ton: gleiche Tonhöhe, aber viel kürzer als der offene', () => {
+  const rate = 44100, e = (x, a, b) => x.slice(a * rate, b * rate).reduce((s, v) => s + v * v, 0);
+  for (const s of [0, 1]) {
+    const x = gitarrenton(s, 0, 0.7, rate, 0, true), y = gitarrenton(s, 0, 0.7, rate);
+    assert.ok(e(x, 0.25, 0.5) < 0.02 * e(x, 0, 0.25)); assert.ok(e(y, 0.25, 0.5) > 0.2 * e(y, 0, 0.25));
+    assert.ok(x.every(Number.isFinite) && Math.max(...x.map(Math.abs)) <= 1.0001);
+  }
+});

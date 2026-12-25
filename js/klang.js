@@ -1,13 +1,14 @@
 // Berechnete Töne, keine Aufnahmen. Reine Rechnung, läuft auch in den Tests ohne Browser.
 import { frequenz } from './saiten.js';
 // Gezupfte E-Gitarrensaite aus Teiltönen, dieselbe Formel wie video/gitarre.py. cent: absichtlich verstimmt (für Tests)
-export function gitarrenton(saite, bund, dauer, rate, cent = 0) {
+// gedaempft: Handballen am Steg, der Ton ist kurz und dunkel
+export function gitarrenton(saite, bund, dauer, rate, cent = 0, gedaempft = false) {
   const f0 = frequenz(saite, bund) * 2 ** (cent / 1200), n = Math.floor(dauer * rate), x = new Float32Array(n);
   for (let k = 1; k < 40; k++) {
     const f = f0 * k;
     if (f > 7000 || f > rate * 0.45) break;
     const a = Math.sin(Math.PI * k * 0.13) * Math.sin(Math.PI * k * 0.21 + 0.35) / k / Math.sqrt(1 + (f / 2600) ** 4);
-    const d = 0.9 + 0.012 * f0 / 80 * k ** 1.6 + f / 2600, w = 2 * Math.PI * f / rate, r = Math.exp(-d / rate);
+    const d = 0.9 + 0.012 * f0 / 80 * k ** 1.6 + f / 2600 + (gedaempft ? 9 + f / 90 : 0), w = 2 * Math.PI * f / rate, r = Math.exp(-d / rate);
     // schwingende Reihe statt sin() für jeden Punkt: auf dem Handy viel schneller
     const c = 2 * r * Math.cos(w), rr = r * r;
     let y1 = 0, y2 = -a * Math.sin(w) / r;

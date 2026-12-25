@@ -1,7 +1,9 @@
-// Der ganze Lernweg in zwölf Etappen, eine je Bund. Etappe 1 bis 3 sind ausgebaut, die übrigen sind als Vorschau angelegt.
+// Der ganze Lernweg in zwölf Etappen, eine je Bund. Etappe 1 bis 5 sind ausgebaut, die übrigen sind als Vorschau angelegt.
 // Eine Etappe ist etwa eine Woche, darf aber länger dauern. Die App nennt deshalb keine Wochen.
 // Jede Lektion hat denselben Ablauf: warm werden, Neues, Musik machen, Ziel. "greif"/"schlag" statt linke/rechte Hand.
-// echo: kurze Hörübung aus js/echo.js. youtube: mit werkzeuge/links_pruefen.mjs geprüft. sprache 'en' wird in der App gekennzeichnet.
+// Grundsatz: Eine Lektion verlangt nur, was schon dran war, und bringt höchstens eine neue Sache. tests/inhalt.test.mjs prüft das an den Riffs.
+// Die id bleibt fest, auch wenn sich die Reihenfolge ändert, sonst gehen Haken verloren. echo: kurze Hörübung aus js/echo.js. youtube: mit werkzeuge/links_pruefen.mjs geprüft. sprache 'en' wird in der App gekennzeichnet.
+// basis: [[Lektion, was von dort gebraucht wird]], steht ab Etappe 4 oben. griffe: Griffbilder aus js/akkorde.js
 export const ETAPPEN = [
   {
     etappen: [1], titel: 'Start', ziel: 'Dein erstes Riff auf einer Saite',
@@ -197,28 +199,6 @@ export const ETAPPEN = [
         ],
       },
       {
-        id: '2-3', titel: 'Vier Finger', minuten: 15, film: 'vierfinger',
-        kurz: 'Jeder Finger bekommt seinen eigenen Bund. So kommst du an viele Töne, ohne die Hand zu bewegen.',
-        neu: [
-          { titel: 'Ein Finger pro Bund', schritte: [
-            'Such den fünften Bund. Dort sitzt meist ein Punkt. So weit oben liegen die Bünde enger zusammen als am Sattel, das ist leichter.',
-            'Zeigefinger in den fünften Bund, Mittelfinger in den sechsten, Ringfinger in den siebten, kleiner Finger in den achten.',
-            'Geh Ton für Ton hoch. Lass dabei die Finger liegen, die schon greifen. Dann ist der kleine Finger nicht allein.',
-            'Geh wieder herunter und heb einen Finger nach dem anderen ab. Heb sie nur ein kleines Stück.'] },
-        ],
-        achtung: 'Schmerzt die Hand, hör auf und schüttle sie aus. Zwei Minuten am Tag reichen für diese Übung völlig.',
-        spielen: { text: '„Treppenhaus“ ist eine Übung und kein Hit. Aber sie macht deine Finger schnell. Stell das Tempo ruhig auf 50.', riff: 'treppenhaus', eigenes: 'Erfinde eine andere Reihenfolge, zum Beispiel 5, 7, 6, 8.' },
-        ziel: 'Ich spiele die Treppe auf einer Saite hoch und runter, mit allen vier Fingern.',
-        hilfe: [
-          ['Der kleine Finger ist viel zu schwach.', 'Das ist bei allen so. Lass die anderen drei Finger liegen, während er greift. In ein paar Wochen merkst du den Unterschied.'],
-          ['Die Finger kommen nicht so weit auseinander.', 'Setz sie nacheinander und lass den vorherigen Finger los. Du kannst auch erst ab dem siebten Bund üben, da ist es noch enger.'],
-          ['Meine Finger fliegen weit weg von der Saite.', 'Spiel im Zeitlupentempo und schau dabei auf die Finger. Sie sollen knapp über der Saite warten.'],
-        ],
-        youtube: [
-          { id: 'iCbSgpgx0tg', titel: 'Übung für die Greifhand', kanal: 'Fingerstyle Gitarre Lernen', dauer: '8 min' },
-        ],
-      },
-      {
         id: '2-4', titel: 'Saitenwechsel', minuten: 20, film: 'saitenwechsel',
         kurz: 'Der Name der App ist heute dein Thema: von einer Saite zur nächsten, ohne Matsch.',
         neu: [
@@ -242,6 +222,28 @@ export const ETAPPEN = [
         youtube: [
           { id: 'XVT7CQ3IQkg', titel: 'Wenn du die Saiten nicht triffst', kanal: 'Bernd Kiltz - Gitarrenvideos', dauer: '8 min' },
           { id: '6qyRsaYCOvw', titel: 'Die richtigen Saiten treffen', kanal: 'Fingerfux', dauer: '17 min' },
+        ],
+      },
+      {
+        id: '2-3', titel: 'Vier Finger', minuten: 15, film: 'vierfinger',
+        kurz: 'Jeder Finger bekommt seinen eigenen Bund. So kommst du an viele Töne, ohne die Hand zu bewegen.',
+        neu: [
+          { titel: 'Ein Finger pro Bund', schritte: [
+            'Such den fünften Bund. Dort sitzt meist ein Punkt. So weit oben liegen die Bünde enger zusammen als am Sattel, das ist leichter.',
+            'Zeigefinger in den fünften Bund, Mittelfinger in den sechsten, Ringfinger in den siebten, kleiner Finger in den achten.',
+            'Geh Ton für Ton hoch. Lass dabei die Finger liegen, die schon greifen. Dann ist der kleine Finger nicht allein.',
+            'Geh wieder herunter und heb einen Finger nach dem anderen ab. Heb sie nur ein kleines Stück.'] },
+        ],
+        achtung: 'Schmerzt die Hand, hör auf und schüttle sie aus. Zwei Minuten am Tag reichen für diese Übung völlig.',
+        spielen: { text: '„Treppenhaus“ ist eine Übung und kein Hit. Aber sie macht deine Finger schnell. Stell das Tempo ruhig auf 50.', riff: 'treppenhaus', eigenes: 'Erfinde eine andere Reihenfolge, zum Beispiel 5, 7, 6, 8.' },
+        ziel: 'Ich spiele die Treppe auf einer Saite hoch und runter, mit allen vier Fingern.',
+        hilfe: [
+          ['Der kleine Finger ist viel zu schwach.', 'Das ist bei allen so. Lass die anderen drei Finger liegen, während er greift. In ein paar Wochen merkst du den Unterschied.'],
+          ['Die Finger kommen nicht so weit auseinander.', 'Setz sie nacheinander und lass den vorherigen Finger los. Du kannst auch erst ab dem siebten Bund üben, da ist es noch enger.'],
+          ['Meine Finger fliegen weit weg von der Saite.', 'Spiel im Zeitlupentempo und schau dabei auf die Finger. Sie sollen knapp über der Saite warten.'],
+        ],
+        youtube: [
+          { id: 'iCbSgpgx0tg', titel: 'Übung für die Greifhand', kanal: 'Fingerstyle Gitarre Lernen', dauer: '8 min' },
         ],
       },
       {
@@ -281,7 +283,8 @@ export const ETAPPEN = [
             'Schau zum fünften Bund, bevor du dich bewegst.',
             'Nimm den Druck weg, aber bleib leicht auf der Saite. Rutsch hinüber. Der Daumen wandert locker mit.',
             'Drück wieder und schlag an. Dann zurück.',
-            'Nimm nun auch den siebten Bund dazu.'] },
+            'Nimm nun auch den siebten Bund dazu.',
+            'Klappt das? Dann rutsch vom siebten einmal bis in den zehnten Bund, eins über dem Punkt bei neun. Diesen weiten Sprung brauchst du bald.'] },
           { titel: 'Finde die Bünde schneller', schritte: ['Viele Gitarren haben kleine Punkte oben auf der Kante des Halses, genau in deinem Blick. Sie sitzen meist bei 3, 5, 7 und 9. Schau, ob deine auch welche hat.'] },
         ],
         echo: { id: 'drei', text: 'So lernen viele Gitarristen ihre Songs: zuhören, suchen, nachspielen. Falsche Töne gehören beim Suchen dazu.' },
@@ -386,17 +389,295 @@ export const ETAPPEN = [
           ['Ich bin aufgeregt.', 'Das sind die Profis auch. Spiel zuerst dein leichtestes Stück, danach wird es ruhiger.'],
           ['Ich möchte niemandem vorspielen.', 'Dann nimm dich nur für dich auf. Das zählt genauso.'],
           ['Zu Hause klappt es, vor anderen nicht.', 'Vor anderen ist es immer etwas schwerer. Spiel ein bisschen langsamer als beim Üben.'],
-          ['„Come As You Are“ passt nicht zur Aufnahme.', 'Nirvana hat die Gitarren dort tiefer gestimmt. Die Griffe sind gleich, deine Gitarre klingt nur etwas höher. Spiel es einfach ohne die Aufnahme.'],
         ],
         youtube: [
-          { id: 'p8GJ6es24jw', titel: 'Zugabe: „Come As You Are“ von Nirvana', kanal: 'Gitarre lernen (werdemusiker.de)', dauer: '4 min' },
+          { id: 'hh6K47tkNak', titel: 'Zugabe: „Smoke on the Water“ mit ein oder zwei Fingern', kanal: 'Clemens Gronmayer', dauer: '8 min' },
           { id: 'WhTLHAQdSPA', titel: 'Muss man jeden Tag üben?', kanal: 'GitarrenTunes', dauer: '4 min' },
         ],
       },
     ],
   },
-  { etappen: [4], titel: 'Runter und rauf', ziel: 'Das Riff von „Come As You Are“', inhalt: 'Wechselschlag, dein erster Akkord und zwei Powerchords' },
-  { etappen: [5], titel: 'Powerchords', ziel: 'Ein Rocksong mit Begleitung', inhalt: 'Verschieben, abdämpfen, verzerren' },
+  {
+    etappen: [4], titel: 'Runter und rauf', ziel: 'Das Riff von „Come As You Are“',
+    lektionen: [
+      {
+        id: '4-1', titel: 'Runter und rauf', minuten: 15, film: 'wechselschlag',
+        kurz: 'Bisher ging jeder Schlag nach unten. Jetzt nutzt du auch den Rückweg. So spielst du doppelt so viele Töne mit derselben Bewegung.',
+        basis: [['1-3', 'Abschläge mit dem Plektrum'], ['2-2', 'Achtel zählen: eins und zwei und']],
+        neu: [
+          { titel: 'Erst ohne Ton', schritte: [
+            'Halt das Plektrum wie immer und lass die Hand über den Saiten locker pendeln: runter, rauf, runter, rauf.',
+            'Zähl dazu. Bei der Zahl geht die Hand runter, beim „und“ geht sie rauf.'] },
+          { titel: 'Dann auf der tiefen E-Saite', schritte: [
+            'Schlag bei der Zahl nach unten an und beim „und“ nach oben.',
+            'Nur die Spitze des Plektrums streift die Saite. Der Aufschlag fühlt sich am Anfang hakelig an, das ist normal.',
+            'Kommt ein längerer Ton, pendelt die Hand trotzdem weiter. Beim „und“ geht sie dann ohne Ton an der Saite vorbei.'] },
+          { titel: 'Zwei neue Zeichen im Tab', schritte: ['Das eckige Zeichen heißt Abschlag, das spitze heißt Aufschlag. Sie zeigen nur die Richtung. Welcher Ton es ist, sagt dir weiter die Zahl.'] },
+        ],
+        spielen: { text: 'Bei „Nähmaschine“ läuft dein Plektrum gleichmäßig wie eine Nadel. Stell das Tempo auf 50, wenn es holpert.', riff: 'naehmaschine', eigenes: 'Spiel es auf der A-Saite oder greif dazu einen Bund, der dir gefällt.' },
+        ziel: 'Ich spiele zwei Takte im Wechselschlag, ohne dass es holpert.',
+        hilfe: [
+          ['Beim Aufschlag bleibt das Plektrum hängen.', 'Halt es kürzer, sodass nur die Spitze herausschaut. Halt es außerdem locker, dann gibt es beim Streifen ein wenig nach.'],
+          ['Die Töne sind ungleich laut.', 'Schlag nach unten etwas sanfter an, bis beide Richtungen gleich klingen.'],
+          ['Ich komme mit runter und rauf durcheinander.', 'Werde langsamer und sag laut mit: „runter, rauf“. Die Zahl ist immer runter.'],
+          ['Mein Arm wird fest.', 'Mach eine Pause und schüttle ihn aus. Die Bewegung kommt aus dem Handgelenk und ist ganz klein.'],
+        ],
+        youtube: [
+          { id: 'wqNDw-FKJCo', titel: 'Wechselschlag auf einer Saite', kanal: 'Gitarre lernen (werdemusiker.de)', dauer: '7 min' },
+          { id: 'Y3rJ-1a-hew', titel: 'Wechselschlag für Anfänger', kanal: 'Guitar Master Plan', dauer: '11 min' },
+        ],
+      },
+      {
+        id: '4-2', titel: 'Das Pendel', minuten: 20, film: 'pendel',
+        kurz: '„Nachtbus“ verbindet den Wechselschlag mit zwei Saiten. Deine Schlaghand pendelt durch, egal was die Greifhand macht.',
+        basis: [['4-1', 'Wechselschlag'], ['2-4', 'Von Saite zu Saite'], ['2-3', 'Jeder Finger hat seinen eigenen Bund']],
+        neu: [
+          { titel: 'Ganz nah am Sattel', schritte: [
+            'Heute kommt der erste Bund dazu. Zeigefinger in den ersten Bund, Mittelfinger in den zweiten. Das ist wie bei „Vier Finger“, nur dicht am Sattel.',
+            'Im ersten Bund ist die Saite etwas straffer. Setz den Finger ganz nah ans Stäbchen, dann geht es leichter.'] },
+          { titel: 'Erst die Greifhand, dann das Pendel', schritte: [
+            'Spiel Takt 1 nur mit Abschlägen, bis die Finger den Weg kennen.',
+            'Nimm dann den Wechselschlag dazu: bei der Zahl runter, beim „und“ rauf. Das gilt auch, wenn die Saite wechselt.',
+            'Takt 3 ist wie Takt 1. Üb Takt 2 und Takt 4 einzeln.',
+            'Klappt es dreimal hintereinander, stell das Tempo um fünf höher.'] },
+        ],
+        echo: { id: 'beide', text: 'Vier Töne auf zwei Saiten. Du kennst sie alle aus „Kellerlicht“. Spiel den Takt so nach, wie du ihn hörst.' },
+        spielen: { text: 'Schalte die Gitarre aus dem Handy aus und spiel mit dem Schlagzeug. Dein Fuß klopft, deine Hand pendelt.', riff: 'nachtbus', eigenes: 'Erfinde einen anderen Takt 4. Nimm dafür nur Töne, die du schon kennst.' },
+        ziel: 'Ich spiele „Nachtbus“ einmal durch, ohne dass das Pendel stockt.',
+        hilfe: [
+          ['Beim Saitenwechsel bleibe ich hängen.', 'Spiel nur diese zwei Töne, ganz langsam und immer wieder: tiefes E nach oben, dann A-Saite nach unten. Das ist der schwerste Moment im ganzen Riff.'],
+          ['Im ersten Bund schnarrt es.', 'Dort musst du am genauesten sein. Rück ganz dicht ans erste Bundstäbchen. Wird die Hand müde, mach eine Pause.'],
+          ['Ich schlage zweimal nach unten.', 'Das passiert leicht. Spiel eine Minute „Nähmaschine“, danach klappt das Pendel meist wieder.'],
+        ],
+        youtube: [
+          { id: '2QhybD9REXo', titel: 'Wechselschlag bei Melodien und Riffs', kanal: 'Fingerfux', dauer: '8 min' },
+        ],
+      },
+      {
+        id: '4-3', titel: 'Dein erster Akkord', minuten: 20, film: 'akkord',
+        kurz: 'Bisher kam ein Ton nach dem anderen. Jetzt klingen alle sechs Saiten auf einmal, und du brauchst dafür nur zwei Finger.',
+        basis: [['2-1', 'Sauber greifen'], ['2-5', 'Die A-Saite im zweiten Bund'], ['1-3', 'Ein Abschlag durch alle Saiten']],
+        neu: [
+          { titel: 'E-Moll greifen', schritte: [
+            'Mittelfinger auf die A-Saite, zweiter Bund.',
+            'Ringfinger auf die D-Saite, auch zweiter Bund. Die D-Saite ist die dritte von dick nach dünn.',
+            'Zupf jede Saite einzeln. Klingt eine dumpf, stell die Finger steiler auf.',
+            'Streich mit dem Plektrum in einem Zug durch alle Saiten, vom tiefen bis zum hohen E.'] },
+          { titel: 'So liest du ein Griffbild', schritte: [
+            'Stell dir vor, die Gitarre steht aufrecht vor dir. Oben ist der Sattel, die senkrechten Linien sind die Saiten.',
+            'Ein Punkt heißt: hier greifen. Die Zahl nennt den Finger. Zeigefinger ist 1, Mittelfinger 2, Ringfinger 3.',
+            'Ein Kreis über der Saite heißt: leer mitspielen. Ein Kreuz heißt: nicht anschlagen.',
+            'Em ist die Abkürzung für E-Moll. Tippe auf das Bild, dann hörst du den Akkord.'] },
+        ],
+        griffe: ['Em'],
+        spielen: { text: 'Bei „Breitwand“ lässt du den Akkord lange klingen. Erst einmal pro Takt, dann öfter.', riff: 'breitwand', eigenes: 'Spiel den Akkord ganz langsam, Saite für Saite. Und danach einmal schnell und laut.' },
+        ziel: 'Alle sechs Saiten von E-Moll klingen klar.',
+        hilfe: [
+          ['Eine Saite klingt dumpf.', 'Meist berührt sie ein Finger. Zupf die Saiten einzeln, such die dumpfe und stell den Finger daneben steiler auf.'],
+          ['Meine Finger haben nebeneinander keinen Platz.', 'Der Mittelfinger darf ein kleines Stück weiter hinten sitzen als der Ringfinger. Zur Not nimm Zeige- und Mittelfinger.'],
+          ['Es klingt wie sechs einzelne Töne.', 'Zieh das Plektrum zügiger durch, als würdest du Krümel vom Tisch wischen.'],
+          ['Nach dem Loslassen finde ich den Griff nicht wieder.', 'Genau das ist die beste Übung: Finger abheben, ausschütteln, neu aufsetzen. Fünfmal am Tag reicht.'],
+        ],
+        youtube: [
+          { id: 'cDLYenRO_U4', titel: 'Dein erster Akkord: E-Moll', kanal: 'Gitarren.Academy', dauer: '4 min' },
+          { id: 'DWH55ytcnMI', titel: 'Griffbilder richtig lesen', kanal: 'Fingerfux', dauer: '3 min' },
+        ],
+      },
+      {
+        id: '4-4', titel: 'Zwei Powerchords', minuten: 20, film: 'powerchord',
+        kurz: 'Powerchords sind die Akkorde der Rockmusik. Die ersten zwei sind leicht, denn den Griff hast du schon gelernt.',
+        basis: [['4-3', 'Der Griff von E-Moll'], ['2-4', 'Saiten treffen und still halten'], ['3-4', 'Den Gain etwas aufdrehen']],
+        neu: [
+          { titel: 'E5: die tiefe Hälfte von E-Moll', schritte: [
+            'Greif E-Moll wie in der letzten Lektion.',
+            'Schlag nur die drei tiefen Saiten an: E, A und D. Dann hör auf.',
+            'Das ist E5, gesprochen „E fünf“.'] },
+          { titel: 'A5: eine Saite weiter', schritte: [
+            'Setz beide Finger zusammen eine Saite weiter, auf die D-Saite und die G-Saite. Der Bund bleibt gleich.',
+            'Fang den Abschlag bei der leeren A-Saite an und hör nach der G-Saite auf.',
+            'Üb den Wechsel erst ohne Anschlag, bis beide Finger gleichzeitig landen.'] },
+          { titel: 'Etwas mehr Rock', schritte: ['Mach den Verstärker leiser und dreh dann den Gain ein Stück auf, so wie bei „Seven Nation Army“.'] },
+        ],
+        griffe: ['E5', 'A5'],
+        spielen: { text: 'Bei „Starkstrom“ wechselst du viermal zwischen E5 und A5. Die Akkorde klingen lang, so hast du Zeit zum Umgreifen.', riff: 'starkstrom', eigenes: 'Erfinde eine eigene Reihenfolge aus E5 und A5.' },
+        ziel: 'Ich wechsle viermal zwischen E5 und A5, ohne aus dem Takt zu kommen.',
+        hilfe: [
+          ['Ich treffe zu viele Saiten.', 'Mach den Abschlag kürzer. Der Ringfinger darf auch etwas flacher liegen. Dann berührt er die nächste dünne Saite und hält sie still.'],
+          ['Bei A5 brummt die tiefe E-Saite mit.', 'Leg das Plektrum vor dem Schlag auf die A-Saite und starte von dort.'],
+          ['Der Wechsel dauert zu lange.', 'Heb die Finger nur ganz wenig ab und behalte die Form, als wäre deine Hand eingefroren.'],
+        ],
+        youtube: [
+          { id: 'YfpFQ_QHayk', titel: 'Dein erster Powerchord: E5', kanal: 'Gitarren.Academy', dauer: '6 min' },
+        ],
+      },
+      {
+        id: '4-5', titel: 'Come As You Are', minuten: 20, film: 'heraushoeren', warm: '4-2',
+        kurz: 'Ein Riff von Nirvana auf den zwei dicksten Saiten. Die ersten Töne suchst du selbst, mit den Ohren.',
+        basis: [['4-2', 'Wechselschlag auf zwei Saiten und der erste Bund'], ['3-1', 'Töne nach Gehör suchen'], ['3-4', 'Einen Song in Hälften üben']],
+        neu: [
+          { titel: 'Erst die Ohren', schritte: [
+            'Hör dir den Song zweimal an und summ das Riff mit.',
+            'Zupf die leere tiefe E-Saite und summ das Riff von diesem Ton aus.',
+            'Such die ersten vier Töne auf der tiefen E-Saite. Falsche Töne gehören beim Suchen dazu.'] },
+          { titel: 'Dann in Hälften', schritte: [
+            'Öffne das erste Video und schau nach, ob deine Töne stimmen.',
+            'Schreib dir das Riff als Tab auf.',
+            'Üb die erste Hälfte, bis sie dreimal klappt. Dann die zweite. Dann beide zusammen.',
+            'Spiel es im Wechselschlag. Nirvana spielt nur Abschläge, aber das ist anstrengender.'] },
+        ],
+        spielen: { text: 'Spiel das Riff zum Schlagzeug und fang bei 60 an. Das Original liegt bei etwa 120, aber langsam klingt es genauso düster.', trommel: 60, eigenes: 'Lass die Töne einmal lange klingen und einmal ganz kurz. Was gefällt dir besser?' },
+        ziel: 'Ich spiele das Riff von „Come As You Are“ einmal durch, egal wie langsam.',
+        hilfe: [
+          ['Es passt nicht zur Aufnahme.', 'Nirvana hat die Gitarren dort tiefer gestimmt. Die Griffe sind gleich, deine Gitarre klingt nur etwas höher. Spiel es einfach ohne die Aufnahme.'],
+          ['Ich finde die Töne nicht.', 'Dann schau ins Video. Auch so lernst du. Versuch danach, einen einzigen Ton mit geschlossenen Augen wiederzufinden.'],
+          ['Meine Finger verheddern sich.', 'Zeigefinger für den ersten Bund, Mittelfinger für den zweiten, genau wie bei „Nachtbus“. Dann muss die Hand gar nicht wandern.'],
+          ['Das Video ist mir zu schnell.', 'Tippe bei YouTube auf das Zahnrad und stell die Geschwindigkeit auf 0,75 oder 0,5.'],
+        ],
+        youtube: [
+          { id: 'p8GJ6es24jw', titel: '„Come As You Are“ für Anfänger', kanal: 'Gitarre lernen (werdemusiker.de)', dauer: '4 min' },
+          { id: '8z-U59mGPoo', titel: '„Come As You Are“, ausführlich', kanal: 'GitarrenTunes', dauer: '13 min' },
+        ],
+      },
+    ],
+  },
+  {
+    etappen: [5], titel: 'Powerchords', ziel: 'Der Refrain von „Westerland“',
+    lektionen: [
+      {
+        id: '5-1', titel: 'Der Griff', minuten: 15, film: 'griff5',
+        kurz: 'E5 und A5 brauchten eine leere Saite. Dieser Griff kommt ohne aus, darum kannst du ihn bald überall am Hals spielen.',
+        basis: [['2-3', 'Zeigefinger im fünften, Ringfinger im siebten Bund'], ['4-4', 'Powerchords mit leerer Saite']],
+        neu: [
+          { titel: 'Bau den Griff auf', schritte: [
+            'Zeigefinger auf die tiefe E-Saite, fünfter Bund.',
+            'Ringfinger auf die A-Saite, siebter Bund. Mittelfinger und kleiner Finger ruhen sich aus.',
+            'Schlag nur diese beiden Saiten an.',
+            'Leg den Zeigefinger etwas flacher. Dann berührt er die dünnen Saiten und hält sie still.'] },
+          { titel: 'Vergleich mit dem Ohr', schritte: ['Spiel erst das A5 mit der leeren Saite und dann das neue. Es ist derselbe Akkord, nur an einer anderen Stelle am Hals.'] },
+        ],
+        achtung: 'Der Griff ist am Anfang anstrengend. Lass nach jedem Akkord kurz locker. Schmerzt die Hand, mach eine Pause.',
+        griffe: ['A5', 'A5hoch'],
+        spielen: { text: 'Der Rhythmus von „Felsblock“ ist derselbe wie bei „Breitwand“. Neu ist nur der Griff.', riff: 'felsblock', eigenes: 'Nimm einen anderen Rhythmus, den du schon kennst, zum Beispiel den von „Herzschlag“.' },
+        ziel: 'Beide Töne klingen klar zusammen.',
+        hilfe: [
+          ['Mein Ringfinger kommt nicht so weit.', 'Der Daumen gehört hinten in die Mitte des Halses, dann reichen die Finger weiter. Üb auch mal zwei Bünde höher, dort ist es enger.'],
+          ['Nur ein Ton klingt.', 'Zupf beide Saiten einzeln. Rück den Finger, der nicht klingt, dichter an sein Bundstäbchen.'],
+          ['Es rauscht und pfeift.', 'Das macht der Gain, wenn Saiten frei schwingen. Dreh ihn etwas zurück und leg den Zeigefinger flacher.'],
+          ['Muss der kleine Finger mitspielen?', 'Nein. Viele nehmen ihn für einen dritten Ton dazu, aber zwei Töne reichen völlig.'],
+        ],
+        youtube: [
+          { id: 'BDp9pVwQDxg', titel: 'Powerchords in drei Minuten', kanal: 'GitarrenDurchblick | Sebastian Jung', dauer: '3 min' },
+          { id: '16-OzAKfnkw', titel: 'Powerchords für Anfänger', kanal: 'music2me', dauer: '8 min' },
+        ],
+      },
+      {
+        id: '5-2', titel: 'Verschieben', minuten: 20, film: 'schieben',
+        kurz: 'Ein Griff, viele Akkorde: Du behältst die Form und schiebst die ganze Hand.',
+        basis: [['3-1', 'Mit der Hand rutschen'], ['5-1', 'Der Griff ohne leere Saite']],
+        neu: [
+          { titel: 'Die Form bleibt', schritte: [
+            'Greif den Powerchord im fünften Bund.',
+            'Nimm den Druck weg, aber lass beide Finger auf den Saiten.',
+            'Schau zum dritten Bund, rutsch mit dem Zeigefinger dorthin und drück wieder. Der Ringfinger wandert einfach mit.',
+            'Rutsch zurück in den fünften und dann weiter in den siebten Bund.'] },
+          { titel: 'So heißen die Akkorde', schritte: [
+            'Der Ton unter dem Zeigefinger gibt den Namen: im dritten Bund G5, im fünften A5, im siebten H5.',
+            'In englischen Liederbüchern steht B5 statt H5. Gemeint ist derselbe Akkord.'] },
+        ],
+        griffe: ['G5', 'A5hoch', 'H5'],
+        spielen: { text: 'Bei „Gabelstapler“ nimmst du den Griff auf und setzt ihn woanders wieder ab. Die Akkorde klingen lang, du hast also Zeit.', riff: 'gabelstapler', eigenes: 'Such dir drei Bünde aus und bau daraus deinen eigenen Song.' },
+        ziel: 'Ich spiele „Gabelstapler“ einmal durch.',
+        hilfe: [
+          ['Die Finger rutschen auseinander.', 'Lass sie beim Schieben auf den Saiten liegen. Die Saiten sind dann wie Schienen.'],
+          ['Im dritten Bund ist der Griff zu weit.', 'Dort liegen die Bünde weiter auseinander. Üb erst zwischen dem fünften und dem siebten. Der dritte kommt in ein paar Tagen dazu.'],
+          ['Beim Schieben quietscht oder brummt es.', 'Nimm den Druck ganz weg, bevor du losrutschst. Dann ist der Akkord still.'],
+        ],
+        youtube: [
+          { id: 'n-1RbZIKsjU', titel: 'Tipps, um Powerchords schnell zu lernen', kanal: 'Gitarre lernen (werdemusiker.de)', dauer: '10 min' },
+        ],
+      },
+      {
+        id: '5-3', titel: 'Eine Saite weiter', minuten: 20, film: 'saiteweiter',
+        kurz: 'Derselbe Griff, aber ab der A-Saite. So erreichst du viele Akkorde, ohne weit zu rutschen.',
+        basis: [['5-2', 'G5 greifen und verschieben'], ['4-4', 'Einen Griff um eine Saite versetzen'], ['2-4', 'Saiten still halten']],
+        neu: [
+          { titel: 'Von G5 zu C5', schritte: [
+            'Greif G5: Zeigefinger im dritten Bund, Ringfinger im fünften.',
+            'Heb beide Finger ein wenig ab und setz sie eine Saite weiter wieder auf, also auf die A-Saite und die D-Saite. Die Bünde bleiben gleich. Das ist C5.',
+            'Schieb die Spitze des Zeigefingers ein kleines Stück vor, bis sie die tiefe E-Saite berührt. So bleibt sie still.'] },
+          { titel: 'Weiter zu D5', schritte: [
+            'Rutsch mit C5 zwei Bünde höher. Das ist D5.',
+            'Geh von dort zurück zu G5. Erst ohne Anschlag, dann mit.'] },
+        ],
+        griffe: ['G5', 'C5', 'D5'],
+        spielen: { text: 'In „Doppeldecker“ stecken alle drei Akkorde. Takt für Takt, ganz in Ruhe.', riff: 'doppeldecker', eigenes: 'Vertausch die Reihenfolge der drei Akkorde. Welche gefällt dir am besten?' },
+        ziel: 'Ich spiele „Doppeldecker“ einmal durch.',
+        hilfe: [
+          ['Die tiefe E-Saite brummt mit.', 'Fang den Abschlag bei der A-Saite an und prüf, ob die Spitze des Zeigefingers die tiefe E-Saite berührt.'],
+          ['Beim Wechsel verliere ich die Form.', 'Üb ohne Anschlag: aufsetzen, abheben, eine Saite weiter, aufsetzen. Zehnmal langsam hilft mehr als dreißigmal schnell.'],
+          ['Von D5 zurück zu G5 ist es mir zu weit.', 'Geh in zwei Schritten: erst zurück zu C5, dann eine Saite zurück zu G5. Später wird daraus eine einzige Bewegung.'],
+        ],
+        youtube: [
+          { id: 'H-ZIbA5WsT8', titel: 'Powerchords sauber greifen', kanal: 'Gitarrenvideounterricht', dauer: '6 min' },
+          { id: 'pIuIOZ0EINY', titel: 'Powerchords im Überblick', kanal: 'GitarrenTunes', dauer: '7 min' },
+        ],
+      },
+      {
+        id: '5-4', titel: 'Abdämpfen', minuten: 20, film: 'daempfen',
+        kurz: 'Mit dem Handballen der Schlaghand machst du Töne kurz und knackig. Das hörst du in sehr vielen Rocksongs.',
+        basis: [['2-2', 'Der Rhythmus von „Herzschlag“'], ['4-4', 'E5 und A5 mit leerer Saite']],
+        neu: [
+          { titel: 'Finde die Stelle', schritte: [
+            'Leg den Handballen der Schlaghand leicht auf die Saiten, direkt vor dem Steg.',
+            'Schlag die tiefe E-Saite an. Du willst ein kurzes „dugg“ hören, bei dem du den Ton noch erkennst.',
+            'Klopft es nur noch, rück näher zum Steg. Klingt es zu lang, rück ein kleines Stück nach vorn.'] },
+          { titel: 'Zu und auf', schritte: [
+            'Spiel vier gedämpfte Töne. Heb dann den Handballen ein wenig an und lass E5 klingen.',
+            'Im Tab steht dafür P.M. Das kommt vom englischen „palm mute“, also mit dem Handballen dämpfen.'] },
+        ],
+        echo: { id: 'rhythmus', text: 'Diese Übung kennst du aus „Der Puls“. Spiel die Töne heute gedämpft nach.' },
+        spielen: { text: 'Bei „Lokomotive“ stampft ein Takt gedämpft, dann klingt der Akkord. Mit etwas mehr Gain hörst du den Unterschied am besten.', riff: 'lokomotive', eigenes: 'Werde im gedämpften Takt immer lauter und lass dann den Akkord krachen.' },
+        ziel: 'Ich spiele einen Takt gedämpft und einen offen, und man hört den Unterschied.',
+        hilfe: [
+          ['Ich höre nur ein Klopfen.', 'Der Handballen liegt zu weit vorn oder zu schwer auf. Rück näher zum Steg und leg ihn nur ab, ohne zu drücken.'],
+          ['Es klingt gar nicht gedämpft.', 'Du liegst auf dem Steg selbst. Rück ein winziges Stück zu den Tonabnehmern, bis der Ton kürzer wird.'],
+          ['Meine Hand verkrampft.', 'Der Handballen ruht nur, er drückt nicht. Schüttle die Hand aus und fang leise wieder an.'],
+        ],
+        youtube: [
+          { id: 'yTnIk3qkpio', titel: 'Grundlagen: Palm Mute', kanal: 'Bernd Kiltz - Gitarrenvideos', dauer: '8 min' },
+          { id: 'EBKjRaA8A6U', titel: 'Abdämpfen mit der Schlaghand', kanal: 'Gitarrenvideounterricht', dauer: '8 min' },
+        ],
+      },
+      {
+        id: '5-5', titel: 'Westerland', minuten: 20, film: 'wechseln', warm: '5-3',
+        kurz: 'Der Refrain von den Ärzten braucht nur vier Akkorde, und du kannst sie alle.',
+        basis: [['5-3', 'G5, C5 und D5'], ['4-4', 'E5 mit leerer Saite'], ['3-4', 'So gehst du an einen neuen Song heran']],
+        neu: [
+          { titel: 'Hol dir die Griffe zurück', schritte: [
+            'Spiel jeden der vier Akkorde einmal lang. Klingen alle?',
+            'Üb die Wechsel in Paaren: G5 und D5 hin und her, dann D5 und E5, dann E5 und C5.'] },
+          { titel: 'Jetzt der Song', schritte: [
+            'Hör dir den Song zweimal an und klopf den Puls mit. Er ist sehr schnell.',
+            'Schau dir im ersten Video an, in welcher Reihenfolge die Akkorde im Refrain kommen. Dort heißen sie G-Dur, C-Dur, D-Dur und E-Moll. Du spielst dafür G5, C5, D5 und E5, das passt genauso.',
+            'Schreib dir die vier Namen der Reihe nach auf.',
+            'Schlag jeden Akkord nur einmal an und lass ihn klingen. So hast du Zeit für den nächsten Griff.'] },
+        ],
+        griffe: ['G5', 'C5', 'D5', 'E5'],
+        spielen: { text: 'Spiel den Refrain zum Schlagzeug und fang bei 60 an. Das Original ist etwa dreimal so schnell. Das muss nach fünf Etappen noch niemand können.', trommel: 60, eigenes: 'Spiel den Refrain einmal gedämpft und beim zweiten Mal offen. So wird er beim zweiten Mal richtig groß.' },
+        ziel: 'Ich spiele den Refrain von „Westerland“ einmal durch, egal wie langsam.',
+        hilfe: [
+          ['Der Wechsel kommt immer zu spät.', 'Lass den letzten Schlag vor dem Wechsel weg. Diese kleine Pause gibt dir Zeit, und kaum jemand merkt sie.'],
+          ['Im Video werden andere Griffe gezeigt.', 'Das sind volle Akkorde. Die lernst du ab Etappe 6. Powerchords sind die kurze Fassung davon: derselbe Grundton, weniger Finger.'],
+          ['Es klingt dünn.', 'Dreh den Gain etwas auf und prüf, ob beide Finger wirklich drücken.'],
+          ['Heute klappt es nicht.', 'Dann spiel zum Schluss etwas, das du gut kannst. Morgen fängst du mit nur zwei Akkorden wieder an.'],
+        ],
+        youtube: [
+          { id: '2oNrevwuIcw', titel: 'Der Refrain von „Westerland“', kanal: 'Gitarre lernen (werdemusiker.de)', dauer: '8 min' },
+          { id: 'K3uHAngctZ4', titel: '„Westerland“, der ganze Song', kanal: 'GitarrenTunes', dauer: '24 min' },
+        ],
+      },
+    ],
+  },
   { etappen: [6, 7, 8], titel: 'Offene Akkorde', ziel: '„About a Girl“ und „Sweater Weather“', inhalt: 'Erst E, Am, A und D, dann G und C, Akkorde wechseln' },
   { etappen: [9, 10], titel: 'Solo', ziel: 'Über Musik improvisieren', inhalt: 'Moll-Pentatonik, schneller Wechselschlag, Hammer-on' },
   { etappen: [11, 12], titel: 'Auftritt', ziel: 'Dein Lieblingssong vor Publikum', inhalt: 'Üben, verfeinern, vorspielen' },
@@ -428,6 +709,7 @@ export const ELTERN = [
   ['So bleibt die Lust erhalten', [
     '15 bis 20 Minuten reichen. Lieber oft und kurz als selten und lang.',
     'Eine Etappe hat fünf Lektionen. Wer fast jeden Tag übt, braucht etwa eine Woche. Zwei oder drei Wochen sind genauso gut.',
+    'Etappe 5 mit den Powerchords ist anstrengender als alles davor. Rechnet dafür ruhig mit zwei bis drei Wochen.',
     'Dein Kind entscheidet, wann geübt wird und welche Songs drankommen. Wer selbst bestimmt, bleibt eher dabei.',
     'Lob das Dranbleiben und nicht das Talent: „Das klang heute viel gleichmäßiger.“',
     'Pausentage gehören dazu. Die App zählt keine Serien und nichts geht verloren.',

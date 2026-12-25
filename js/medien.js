@@ -1,5 +1,17 @@
 // Von werkzeuge/bauen.mjs erzeugt
 export const MEDIEN = {
+  "akkord-links": {
+    "datei": "medien/akkord-links.bin?v=ce9f68d384",
+    "bild": "medien/akkord-links.jpg",
+    "sekunden": 47,
+    "geheim": true
+  },
+  "akkord-rechts": {
+    "datei": "medien/akkord-rechts.bin?v=e81b51fa8d",
+    "bild": "medien/akkord-rechts.jpg",
+    "sekunden": 47,
+    "geheim": true
+  },
   "anschlag-links": {
     "datei": "medien/anschlag-links.mp4?v=54a60a119f",
     "bild": "medien/anschlag-links.jpg",
@@ -9,6 +21,18 @@ export const MEDIEN = {
     "datei": "medien/anschlag-rechts.mp4?v=128b136910",
     "bild": "medien/anschlag-rechts.jpg",
     "sekunden": 21
+  },
+  "daempfen-links": {
+    "datei": "medien/daempfen-links.bin?v=226aef962b",
+    "bild": "medien/daempfen-links.jpg",
+    "sekunden": 53,
+    "geheim": true
+  },
+  "daempfen-rechts": {
+    "datei": "medien/daempfen-rechts.bin?v=38e7a29caa",
+    "bild": "medien/daempfen-rechts.jpg",
+    "sekunden": 53,
+    "geheim": true
   },
   "greifen-links": {
     "datei": "medien/greifen-links.bin?v=3a2a12ee64",
@@ -22,6 +46,28 @@ export const MEDIEN = {
     "sekunden": 45,
     "geheim": true
   },
+  "griff5-links": {
+    "datei": "medien/griff5-links.bin?v=d8e1df01ff",
+    "bild": "medien/griff5-links.jpg",
+    "sekunden": 45,
+    "geheim": true
+  },
+  "griff5-rechts": {
+    "datei": "medien/griff5-rechts.bin?v=9aa3e78781",
+    "bild": "medien/griff5-rechts.jpg",
+    "sekunden": 45,
+    "geheim": true
+  },
+  "heraushoeren-links": {
+    "datei": "medien/heraushoeren-links.mp4?v=b9ed0d9e06",
+    "bild": "medien/heraushoeren-links.jpg",
+    "sekunden": 44
+  },
+  "heraushoeren-rechts": {
+    "datei": "medien/heraushoeren-rechts.mp4?v=4a07e8ad0b",
+    "bild": "medien/heraushoeren-rechts.jpg",
+    "sekunden": 44
+  },
   "lage-links": {
     "datei": "medien/lage-links.bin?v=2fa4a169c4",
     "bild": "medien/lage-links.jpg",
@@ -32,6 +78,28 @@ export const MEDIEN = {
     "datei": "medien/lage-rechts.bin?v=48bcf052ec",
     "bild": "medien/lage-rechts.jpg",
     "sekunden": 35,
+    "geheim": true
+  },
+  "pendel-links": {
+    "datei": "medien/pendel-links.mp4?v=8bc5b36dd4",
+    "bild": "medien/pendel-links.jpg",
+    "sekunden": 56
+  },
+  "pendel-rechts": {
+    "datei": "medien/pendel-rechts.mp4?v=756a7b6f6d",
+    "bild": "medien/pendel-rechts.jpg",
+    "sekunden": 56
+  },
+  "powerchord-links": {
+    "datei": "medien/powerchord-links.bin?v=7dfffb48a0",
+    "bild": "medien/powerchord-links.jpg",
+    "sekunden": 57,
+    "geheim": true
+  },
+  "powerchord-rechts": {
+    "datei": "medien/powerchord-rechts.bin?v=b1e916d3b9",
+    "bild": "medien/powerchord-rechts.jpg",
+    "sekunden": 57,
     "geheim": true
   },
   "puls-links": {
@@ -96,6 +164,28 @@ export const MEDIEN = {
     "sekunden": 50,
     "geheim": true
   },
+  "saiteweiter-links": {
+    "datei": "medien/saiteweiter-links.bin?v=5f45cd4b10",
+    "bild": "medien/saiteweiter-links.jpg",
+    "sekunden": 55,
+    "geheim": true
+  },
+  "saiteweiter-rechts": {
+    "datei": "medien/saiteweiter-rechts.bin?v=cfca53a29f",
+    "bild": "medien/saiteweiter-rechts.jpg",
+    "sekunden": 55,
+    "geheim": true
+  },
+  "schieben-links": {
+    "datei": "medien/schieben-links.mp4?v=fe7fbd0746",
+    "bild": "medien/schieben-links.jpg",
+    "sekunden": 55
+  },
+  "schieben-rechts": {
+    "datei": "medien/schieben-rechts.mp4?v=5d258f3f11",
+    "bild": "medien/schieben-rechts.jpg",
+    "sekunden": 55
+  },
   "schluss-links": {
     "datei": "medien/schluss-links.mp4?v=45477a6537",
     "bild": "medien/schluss-links.jpg",
@@ -159,5 +249,27 @@ export const MEDIEN = {
     "datei": "medien/vierfinger-rechts.mp4?v=059d736564",
     "bild": "medien/vierfinger-rechts.jpg",
     "sekunden": 53
+  },
+  "wechseln-links": {
+    "datei": "medien/wechseln-links.mp4?v=e113afa5f9",
+    "bild": "medien/wechseln-links.jpg",
+    "sekunden": 46
+  },
+  "wechseln-rechts": {
+    "datei": "medien/wechseln-rechts.mp4?v=53945293f4",
+    "bild": "medien/wechseln-rechts.jpg",
+    "sekunden": 46
+  },
+  "wechselschlag-links": {
+    "datei": "medien/wechselschlag-links.bin?v=a131dd9f38",
+    "bild": "medien/wechselschlag-links.jpg",
+    "sekunden": 47,
+    "geheim": true
+  },
+  "wechselschlag-rechts": {
+    "datei": "medien/wechselschlag-rechts.bin?v=3f22e311d1",
+    "bild": "medien/wechselschlag-rechts.jpg",
+    "sekunden": 47,
+    "geheim": true
   }
 };

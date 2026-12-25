@@ -6,12 +6,13 @@ import { RIFFS } from '../js/riffs.js';
 import { MEDIEN } from '../js/medien.js';
 import { ECHOS, echoAufgabe } from '../js/echo.js';
 import { riffsZumAufwaermen } from '../js/aufwaermen.js';
+import { AKKORDE, anschlaege, griffname } from '../js/akkorde.js';
 import { packe, oeffne, ausLink, alsText } from '../js/krypto.js';
 const ort = p => new URL(`../${p}`, import.meta.url);
 
 test('Zwölf Etappen, lückenlos', () => assert.deepEqual(ETAPPEN.flatMap(e => e.etappen), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]));
 test('Jede Lektion ist vollständig, 15 bis 20 Minuten, Film in beiden Spielrichtungen', () => {
-  assert.equal(LEKTIONEN.length, 15); assert.equal(new Set(LEKTIONEN.map(l => l.id)).size, 15);
+  assert.equal(LEKTIONEN.length, 25); assert.equal(new Set(LEKTIONEN.map(l => l.id)).size, 25);
   for (const l of LEKTIONEN) {
     for (const k of ['id', 'titel', 'kurz', 'ziel']) assert.ok(l[k], `${l.id} ${k}`);
     assert.ok(l.minuten >= 15 && l.minuten <= 20);
@@ -31,15 +32,66 @@ test('Keine persönlichen Angaben in öffentlichen Dateien', { skip: !existsSync
   const texte = [...readdirSync(ort('tests')).map(d => `tests/${d}`), '.gitignore', 'index.html', 'manifest.webmanifest', 'sw.js', ...readdirSync(ort('js')).map(d => `js/${d}`), ...readdirSync(ort('werkzeuge')).map(d => `werkzeuge/${d}`), 'css/app.css'];
   for (const d of texte) assert.doesNotMatch(readFileSync(ort(d), 'utf8'), wort, d);
 });
-test('Riffs: Töne lückenlos, im Takt, passende Finger', () => {
+test('Riffs: Anschläge lückenlos, im Takt, passende Finger, Akkorde sind bekannte Griffe', () => {
   for (const r of RIFFS) {
     let z = 0;
-    for (const [a, d, s, b, f] of r.toene) { assert.equal(a, z, r.id); z += d; assert.ok(s >= 0 && s < 6 && b >= 0 && b <= 9 && (b === 0) === (f === 0)); }
+    for (const { ab, dauer, toene } of anschlaege(r.toene)) {
+      assert.equal(ab, z, r.id); z += dauer;
+      assert.equal(new Set(toene.map(t => t[2])).size, toene.length); if (toene.length > 1) assert.ok(griffname(toene), `${r.id} ${ab}`);
+      for (const [, d, s, b, f] of toene) assert.ok(d === dauer && s >= 0 && s < 6 && b >= 0 && b <= 9 && (b === 0) === (f === 0));
+    }
     assert.equal(z, r.schlaege, r.id);
+    if (r.wechsel) for (const t of r.toene) assert.ok(t[0] % 0.5 === 0, r.id);
   }
+});
+test('Griffe: Powerchords bestehen nur aus Grundton, Quinte und Oktave, der Name nennt den Grundton', () => {
+  const MIDI = [40, 45, 50, 55, 59, 64], TON = { C: 0, D: 2, E: 4, G: 7, A: 9, H: 11 };
+  for (const [k, a] of Object.entries(AKKORDE)) {
+    const h = a.toene.map(([s, b]) => (MIDI[s] + b) % 12), g = TON[a.name[0]], erlaubt = a.name === 'Em' ? [0, 3, 7] : [0, 7];
+    assert.equal(h[0], g, k); for (const x of h) assert.ok(erlaubt.includes((x - g + 12) % 12), `${k} ${x}`);
+    assert.ok(a.toene.every((t, i) => !i || t[0] === a.toene[i - 1][0] + 1), k);
+  }
+  for (const l of LEKTIONEN) for (const g of l.griffe ?? []) assert.ok(AKKORDE[g], l.id);
 });
 test('Jedes Riff kommt im Lernweg vor', () => {
   for (const r of RIFFS) assert.ok(LEKTIONEN.some(l => l.spielen.riff === r.id), r.id);
+});
+// Wo wird was zum ersten Mal erklärt? Neue Techniken hier eintragen, sonst schlägt der Test an.
+const ERKLAERT = { greifen: '1-4', 'Finger 1': '1-5', 'Finger 3': '1-5', Achtel: '2-2', Saitenwechsel: '2-4', 'A-Saite': '2-4', 'Finger 2': '2-3', 'Finger 4': '2-3', rutschen: '3-1', punktiert: '3-2',
+  Wechselschlag: '4-1', 'erster Bund': '4-2', Akkord: '4-3', Akkordwechsel: '4-4', 'Griff ohne leere Saite': '5-1', 'Griff verschieben': '5-2', 'Griff ab der A-Saite': '5-3', gedaempft: '5-4' };
+function verlangt(toene, wechsel) {
+  const m = new Set(), L = anschlaege(toene);
+  if (wechsel) m.add('Wechselschlag');
+  L.forEach(({ dauer, toene: T, gedaempft }, i) => {
+    const v = L[i - 1], [, , s, b, f] = T[0], einzeln = T.length === 1;
+    for (const t of T) if (t[3]) m.add('greifen').add(`Finger ${t[4]}`);
+    if (T.some(t => t[3] === 1)) m.add('erster Bund');
+    if (gedaempft) m.add('gedaempft');
+    if (dauer === 1.5) m.add('punktiert'); else if (dauer === 0.5 && v?.dauer !== 1.5) m.add('Achtel');
+    if (einzeln) { if (s === 1) m.add('A-Saite'); else if (s > 1) m.add(`Saite ${s}`); } else {
+      m.add('Akkord');
+      if (b) { m.add('Griff ohne leere Saite'); if (s === 1) m.add('Griff ab der A-Saite'); }
+      const alt = L.slice(0, i).findLast(a => a.toene.length > 1);
+      if (alt && griffname(alt.toene) !== griffname(T)) m.add(b && alt.toene[0][3] ? 'Griff verschieben' : 'Akkordwechsel');
+    }
+    if (einzeln && v?.toene.length === 1) {
+      const w = v.toene[0];
+      if (w[2] !== s) m.add('Saitenwechsel'); else if (f && w[4] === f && w[3] !== b) m.add('rutschen');
+    }
+  });
+  return [...m];
+}
+test('Keine Lektion verlangt etwas, das noch nicht dran war', () => {
+  const platz = id => LEKTIONEN.findIndex(l => l.id === id);
+  for (const l of LEKTIONEN) for (const { toene, wechsel } of [RIFFS.find(r => r.id === l.spielen.riff), { toene: ECHOS.find(e => e.id === l.echo?.id)?.toene.map((t, i) => [i, 1, ...t]) }].filter(x => x?.toene)) {
+    for (const k of verlangt(toene, wechsel)) assert.ok(ERKLAERT[k] && platz(ERKLAERT[k]) <= platz(l.id), `${l.id} ${l.titel} verlangt ${k}, erklärt in ${ERKLAERT[k] ?? 'keiner Lektion'}`);
+  }
+});
+test('Ab Etappe 4 nennt jede Lektion, worauf sie aufbaut, und nur Früheres', () => {
+  for (const [i, l] of LEKTIONEN.entries()) {
+    if (Number(l.id[0]) >= 4) assert.ok(l.basis?.length >= 2, l.id);
+    for (const [id, was] of l.basis ?? []) { const k = LEKTIONEN.findIndex(m => m.id === id); assert.ok(was && k >= 0 && k < i, `${l.id} ${id}`); }
+  }
 });
 test('Die App spricht von Etappen, nicht von nummerierten Wochen', () => {
   for (const d of ['index.html', 'manifest.webmanifest', 'js/app.js', 'js/inhalt.js']) assert.doesNotMatch(readFileSync(ort(d), 'utf8'), /Woche \d|zwölf Wochen|dieser Woche/i, d);
@@ -77,7 +129,7 @@ test('Verschlüsselung: nur mit dem richtigen Schlüssel lesbar', async () => {
 });
 test('Filme mit Stimme liegen nur verschlüsselt im öffentlichen Teil', () => {
   for (const s of ['rechts', 'links']) {
-    for (const n of ['tabs', 'greifen', 'saitenwechsel', 'lage', 'ueben']) {
+    for (const n of ['tabs', 'greifen', 'saitenwechsel', 'lage', 'ueben', 'wechselschlag', 'akkord', 'powerchord', 'griff5', 'saiteweiter', 'daempfen']) {
       assert.ok(MEDIEN[`${n}-${s}`].geheim, n); assert.ok(!existsSync(ort(`medien/${n}-${s}.mp4`)), n);
       assert.ok(!readFileSync(ort(`medien/${n}-${s}.bin`)).subarray(0, 4000).includes('ftyp'), n);
     }

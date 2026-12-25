@@ -2,9 +2,10 @@
 import { el, zeichen } from './html.js';
 import { stand, merke } from './speicher.js';
 import { NAMEN, LANG, FARBEN, frequenz } from './saiten.js';
-import { audio, gitarre, klicke, trommle, Taktgeber } from './ton.js';
+import { audio, gitarre, akkord, klicke, trommle, Taktgeber } from './ton.js';
 import { tonhoehe, cent, naechsteSaite } from './tonhoehe.js';
-import { griffbrett, tab } from './griffbrett.js';
+import { griffbrett, griffbild, tab } from './griffbrett.js';
+import { AKKORDE, anschlaege } from './akkorde.js';
 import { RIFFS } from './riffs.js';
 import { ECHOS, echoAufgabe } from './echo.js';
 
@@ -126,21 +127,24 @@ export function stimmen() {
 const schalter = (name, ja, f) => el('label.schalter', el('input', { type: 'checkbox', checked: ja, onchange: e => f(e.target.checked) }), el('span', name));
 function notenbild(riff, seite) {
   let aktiv = -1;
-  const g = griffbrett({ seite, buende: Math.max(5, ...riff.toene.map(q => q[3])) }), t = tab({ toene: riff.toene, schlaege: riff.schlaege, beschreibung: riff.name });
-  const ruhe = () => { const gesehen = new Map(riff.toene.map(q => [`${q[2]}-${q[3]}`, { s: q[2], b: q[3], zeichen: q[4] || '' }])); g.zeige([...gesehen.values()]); };
+  const g = griffbrett({ seite, buende: Math.max(5, ...riff.toene.map(q => q[3])) }), t = tab({ toene: riff.toene, schlaege: riff.schlaege, wechsel: riff.wechsel, beschreibung: riff.name });
+  const gruppen = anschlaege(riff.toene), griffe = gruppen.filter(a => a.toene.length > 1);
+  // im Stand: bei Einzeltönen alle Orte, bei Akkorden nur der erste Griff, sonst liegen mehrere übereinander
+  const ruhe = () => { const gesehen = new Map((griffe[0]?.toene ?? riff.toene).map(q => [`${q[2]}-${q[3]}`, { s: q[2], b: q[3], zeichen: q[4] || '' }])); g.zeige([...gesehen.values()]); };
   ruhe();
   return {
     tab: t.bild, griff: riff.toene.some(q => q[3] > 0) ? g.bild : null,
     // stelle in Schlägen oder null = steht. von und bis: welcher Teil gerade wiederholt wird
     zeige(stelle, von = 0, bis = riff.schlaege) {
       t.zeige(stelle);
-      const i = stelle == null ? -1 : riff.toene.findIndex(x => stelle >= x[0] && stelle < x[0] + x[1]);
+      const i = stelle == null ? -1 : gruppen.findIndex(a => stelle >= a.ab && stelle < a.ab + a.dauer);
       if (i === aktiv) return;
       aktiv = i;
       if (i < 0) return ruhe();
-      const jetzt = riff.toene[i], kommt = riff.toene.find(x => x[0] > jetzt[0] && x[0] < bis) ?? riff.toene.find(x => x[0] >= von);
-      g.zeige([kommt && kommt[3] && (kommt[3] !== jetzt[3] || kommt[2] !== jetzt[2]) ? { s: kommt[2], b: kommt[3], zeichen: kommt[4] || '', blass: true } : null, { s: jetzt[2], b: jetzt[3], zeichen: jetzt[4] || '' }].filter(Boolean));
-      g.schwinge(jetzt[2]);
+      const jetzt = gruppen[i].toene, kommt = (gruppen.find(a => a.ab > gruppen[i].ab && a.ab < bis) ?? gruppen.find(a => a.ab >= von)).toene;
+      const punkt = blass => ([, , s, b, f]) => ({ s, b, zeichen: f || '', blass });
+      g.zeige([...kommt.filter(k => k[3] && !jetzt.some(j => j[2] === k[2] && j[3] === k[3])).map(punkt(true)), ...jetzt.map(punkt(false))]);
+      for (const q of jetzt) g.schwinge(q[2]);
     },
   };
 }
@@ -148,7 +152,9 @@ function band(k, wann, dauer) {
   if (k % 2 === 0) trommle('kick', wann, 0.75); else trommle('snare', wann, 0.5);
   trommle('hihat', wann, 0.22); trommle('hihat', wann + dauer / 2, 0.14);
 }
-function toeneAb(toene, k, wann, dauer) { for (const q of toene) if (Math.floor(q[0]) === k) gitarre(q[2], q[3], { wann: wann + (q[0] - k) * dauer, dauer: q[1] * dauer + 0.02, pegel: 0.55 }); }
+function toeneAb(toene, k, wann, dauer, verzerrt = false) { for (const a of anschlaege(toene)) if (Math.floor(a.ab) === k) akkord(a.toene.map(q => q.slice(2, 4)), { wann: wann + (a.ab - k) * dauer, dauer: a.dauer * dauer + 0.02, gedaempft: a.gedaempft, verzerrt }); }
+// Griffbilder zum Antippen: ein Tipp spielt den Akkord
+export const griffbilder = ({ namen, seite, verzerrt = false }) => ({ ende() {}, bild: el('div.instrument.griffbilder', namen.map(n => { const a = AKKORDE[n]; return el('button', { 'aria-label': `${a.lang} anhören`, onclick: () => { allesAus(); akkord(a.toene, { dauer: 2.6, verzerrt }); } }, el('b', a.name), griffbild({ akkord: a, seite }), el('small', a.lang)); })) });
 
 // ------------------------------------------------------------------ Riff-Spieler: Tab, Griffbrett, Schlagzeug
 export function riffspieler({ id, seite, mitGitarre = true, mitTrommel = true }) {
@@ -162,7 +168,7 @@ export function riffspieler({ id, seite, mitGitarre = true, mitTrommel = true })
       const k = stelle(n);
       if (k == null) return klicke(n === 0, wann, 0.5);
       if (mitTrommel) band(k, wann, dauer); else klicke(k % 4 === 0, wann, 0.45);
-      if (mitGitarre) toeneAb(riff.toene, k, wann, dauer);
+      if (mitGitarre) toeneAb(riff.toene, k, wann, dauer, riff.verzerrt);
     },
     beiBild(n, q) {
       const k = stelle(n);
@@ -203,7 +209,7 @@ export function mischer({ riffe, seite, runden = 2 }) {
     beiSchlag(n, wann, dauer) {
       if (n >= ab) return;
       const i = nummer(n), x = stuecke[i], k = n - x.ab - x.vor;
-      if (k >= 0) { band(k, wann, dauer); if (mitGitarre) toeneAb(x.riff.toene, k, wann, dauer); } else if (k >= -4) klicke(k === -4, wann, 0.5); else trommle('hihat', wann, 0.2);
+      if (k >= 0) { band(k, wann, dauer); if (mitGitarre) toeneAb(x.riff.toene, k, wann, dauer, x.riff.verzerrt); } else if (k >= -4) klicke(k === -4, wann, 0.5); else trommle('hihat', wann, 0.2);
       if (k === x.riff.schlaege - 1 && stuecke[i + 1]) takt.tempo = stuecke[i + 1].tempo;
     },
     beiBild(n, q) {

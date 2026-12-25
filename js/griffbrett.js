@@ -1,6 +1,7 @@
 // Griffbrett und Tab als SVG. Gespiegelt werden nur Orte, nie die Schrift. Tabs werden nie gespiegelt.
 import { svg } from './html.js';
 import { FARBEN, DICKE, NAMEN, LANG } from './saiten.js';
+import { anschlaege, griffname } from './akkorde.js';
 
 const B = 360, SATTEL = 50, ENDE = 352, OBEN = 20, ABSTAND = 26, HOLZ_H = ABSTAND * 5 + 28;
 export const bundX = (n, buende = 5) => SATTEL + (ENDE - 6 - SATTEL) * (1 - 2 ** (-n / 12)) / (1 - 2 ** (-buende / 12));
@@ -39,23 +40,54 @@ export function griffbrett({ seite, buende = 5, beiTipp } = {}) {
   };
 }
 
+// Griffbild wie im Liederbuch: Der Hals steht aufrecht, der Sattel ist oben. Bei der Linkshänder-Gitarre liegt das tiefe E rechts.
+export function griffbild({ akkord, seite }) {
+  const { name, lang, toene } = akkord, buende = toene.map(t => t[1]).filter(Boolean), ab = Math.max(...buende) <= 4 ? 1 : Math.min(...buende);
+  const X0 = 38, DX = 20, Y0 = 34, DY = 32, x = s => X0 + DX * (seite === 'links' ? 5 - s : s), y = n => Y0 + DY * n;
+  const text = `${lang}: ${FARBEN.map((_, s) => { const t = toene.find(q => q[0] === s); return `${LANG[s]} ${!t ? 'nicht anschlagen' : t[1] ? `Bund ${t[1]} mit Finger ${t[2]}` : 'leer'}`; }).join(', ')}`;
+  return svg('svg.griffbild', { viewBox: '0 0 176 176', role: 'img', 'aria-label': text },
+    svg('rect', { x: X0 - 8, y: Y0, width: DX * 5 + 16, height: DY * 4, fill: 'var(--holz)' }),
+    [0, 1, 2, 3, 4].map(n => svg('line', { x1: X0 - 8, x2: X0 + DX * 5 + 8, y1: y(n), y2: y(n), stroke: n || ab > 1 ? 'var(--draht)' : 'var(--perle)', 'stroke-width': n || ab > 1 ? 2.5 : 7 })),
+    FARBEN.map((f, s) => svg('line', { x1: x(s), x2: x(s), y1: Y0, y2: y(4), stroke: f, 'stroke-width': DICKE[s] * 0.75, opacity: toene.some(t => t[0] === s) ? 1 : 0.35 })),
+    FARBEN.map((f, s) => { const t = toene.find(q => q[0] === s); return t ? (t[1] ? null : svg('circle', { cx: x(s), cy: 19, r: 5.5, fill: 'none', stroke: f, 'stroke-width': 2.8 })) : svg('path', { d: `M${x(s) - 5} 14l10 10m0-10l-10 10`, stroke: 'var(--hellleise)', 'stroke-width': 2.8, 'stroke-linecap': 'round' }); }),
+    toene.filter(t => t[1]).map(([s, b, f]) => svg('g', svg('circle', { cx: x(s), cy: y(b - ab + 0.5), r: 9.6, fill: FARBEN[s], stroke: 'var(--buehne)', 'stroke-width': 2 }), svg('text.finger', { x: x(s), y: y(b - ab + 0.5) + 5 }, f))),
+    [0, 1, 2, 3].map(n => svg('text.bundzahl', { x: X0 + DX * 5 + 22, y: y(n + 0.5) + 5 }, ab + n)));
+}
+
+// Zeichen über dem Tab, wie in echten Tabs: Abschlag, Aufschlag, Name des Griffs, P.M. für abgedämpft
+const HOCH = 22;
+function kopfzeile(gruppen, x, wechsel) {
+  const g = [];
+  let name = '', pm = null;
+  for (const a of gruppen) {
+    const X = x(a.ab % 8), n = griffname(a.toene);
+    if (wechsel) g.push(svg('path.schlag', { d: a.ab % 1 ? `M${X - 5} 6l5 11l5-11` : `M${X - 5} 17v-10h10v10`, 'stroke-width': 2.4 }));
+    else if (n && n !== name) g.push(svg('text.griffname', { x: X, y: 17 }, n));
+    if (a.gedaempft) { pm ??= X; g.pm = X; }
+    name = n;
+  }
+  if (pm != null) g.push(svg('text.pm', { x: pm - 7, y: 17 }, 'P.M.'), svg('path.schlag', { d: `M${pm + 24} 12H${g.pm + 7}v5`, 'stroke-width': 1.8, 'stroke-dasharray': '5 4' }));
+  return g;
+}
+
 // Tab mit zwei Takten je Zeile. toene wie in riffs.js
-export function tab({ toene, schlaege, zaehler = true, beschreibung = 'Tab' }) {
-  const D = 15, Y0 = 14, zeilen = [], marken = [], laeufer = [], halb = toene.some(t => t[0] % 1), gross = halb ? 8.8 : 9.5;
+export function tab({ toene, schlaege, wechsel = false, zaehler = true, beschreibung = 'Tab' }) {
+  const gruppen = anschlaege(toene), mehrere = gruppen.some(a => a.toene.length > 1), oben = wechsel || mehrere || gruppen.some(a => a.gedaempft) ? HOCH : 0;
+  const D = 15, Y0 = 14 + oben, zeilen = [], marken = [], laeufer = [], halb = toene.some(t => t[0] % 1), gross = mehrere ? 7.6 : halb ? 8.8 : 9.5;
   const y = s => Y0 + (5 - s) * D;
   for (let z = 0; z * 8 < schlaege; z++) {
     const n = Math.min(8, schlaege), schritt = (B - 58) / n, x = k => 44 + schritt * k;
-    const lauf = svg('line.laeufer', { y1: 4, y2: Y0 + 5 * D + 10, x1: 0, x2: 0 });
+    const lauf = svg('line.laeufer', { y1: 4 + oben, y2: Y0 + 5 * D + 10, x1: 0, x2: 0 });
     laeufer.push({ lauf, x });
-    zeilen.push(svg('svg.tab', { viewBox: `0 0 ${B} ${zaehler ? 114 : 98}`, role: 'img', 'aria-label': `${beschreibung}, Takt ${z * 2 + 1} und ${z * 2 + 2}` },
+    zeilen.push(svg('svg.tab', { viewBox: `0 0 ${B} ${(zaehler ? 114 : 98) + oben}`, role: 'img', 'aria-label': `${beschreibung}, Takt ${z * 2 + 1} und ${z * 2 + 2}` },
       NAMEN.map((n, s) => [svg('line', { x1: 24, x2: B - 6, y1: y(s), y2: y(s), stroke: 'var(--linie)', 'stroke-width': 1.6 }), svg('text.saitenname.klein', { x: 11, y: y(s) + 4.5, fill: FARBEN[s] }, n)]),
-      n > 4 ? svg('line', { x1: x(halb ? 3.75 : 3.5), x2: x(halb ? 3.75 : 3.5), y1: y(5), y2: y(0), stroke: 'var(--linie)', 'stroke-width': 2 }) : null, svg('line', { x1: B - 6, x2: B - 6, y1: y(5), y2: y(0), stroke: 'var(--linie)', 'stroke-width': 2 }), lauf,
+      n > 4 ? svg('line', { x1: x(halb ? 3.75 : 3.5), x2: x(halb ? 3.75 : 3.5), y1: y(5), y2: y(0), stroke: 'var(--linie)', 'stroke-width': 2 }) : null, svg('line', { x1: B - 6, x2: B - 6, y1: y(5), y2: y(0), stroke: 'var(--linie)', 'stroke-width': 2 }), oben ? kopfzeile(gruppen.filter(a => Math.floor(a.ab / 8) === z), x, wechsel) : null, lauf,
       toene.filter(t => Math.floor(t[0] / 8) === z).map(t => {
         const g = svg('g.zahl', { style: { '--f': FARBEN[t[2]] } }, svg('circle', { cx: x(t[0] % 8), cy: y(t[2]), r: gross }), svg('text', { x: x(t[0] % 8), y: y(t[2]) + 5.5 }, t[3]));
         marken.push({ t, g });
         return g;
       }),
-      zaehler ? Array.from({ length: n }, (_, k) => [svg('text.zaehler', { x: x(k), y: 110 }, k % 4 + 1), halb ? svg('text.zaehler.und', { x: x(k + 0.5), y: 109 }, '+') : null]) : null));
+      zaehler ? Array.from({ length: n }, (_, k) => [svg('text.zaehler', { x: x(k), y: 110 + oben }, k % 4 + 1), halb ? svg('text.zaehler.und', { x: x(k + 0.5), y: 109 + oben }, '+') : null]) : null));
   }
   return {
     bild: zeilen,

@@ -9,7 +9,9 @@ const lauf = promisify(execFile);
 process.chdir(new URL('..', import.meta.url).pathname.replaceAll('%20', ' '));
 const FILME = { teile: { bild: 8.2 }, stimmen: { bild: 17.5 }, anschlag: { bild: 9.3 }, tabs: { bild: 26.0, geheim: true }, riff: { bild: 14.6 },
   greifen: { bild: 7.6, geheim: true }, puls: { bild: 14.6 }, vierfinger: { bild: 10.0 }, saitenwechsel: { bild: 29.0, geheim: true }, riff2: { bild: 16.0 },
-  lage: { bild: 10.0, geheim: true }, punktiert: { bild: 11.0 }, riff3: { bild: 20.0 }, ueben: { bild: 14.0, geheim: true }, schluss: { bild: 8.2 } };
+  lage: { bild: 10.0, geheim: true }, punktiert: { bild: 11.0 }, riff3: { bild: 20.0 }, ueben: { bild: 14.0, geheim: true }, schluss: { bild: 8.2 },
+  wechselschlag: { bild: 14.4, geheim: true }, pendel: { bild: 20.0 }, akkord: { bild: 36.3, geheim: true }, powerchord: { bild: 12.0, geheim: true }, heraushoeren: { bild: 26.0 },
+  griff5: { bild: 23.8, geheim: true }, schieben: { bild: 8.6 }, saiteweiter: { bild: 24.0, geheim: true }, daempfen: { bild: 8.2, geheim: true }, wechseln: { bild: 14.0 } };
 const hash = p => createHash('sha256').update(readFileSync(p)).digest('hex').slice(0, 10);
 
 // Der Schlüssel liegt nur auf diesem Mac (geheim/ steht in .gitignore)

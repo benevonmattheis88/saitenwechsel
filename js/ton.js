@@ -1,6 +1,6 @@
 // Tonausgabe im Browser. Startet erst nach einer Berührung, das verlangen Handys so.
 import { gitarrenton, klick, trommel } from './klang.js';
-let ctx, summe;
+let ctx, summe, zerre;
 const speicher = new Map();
 export function audio() {
   if (!ctx) {
@@ -8,6 +8,11 @@ export function audio() {
     summe = ctx.createDynamicsCompressor();
     summe.threshold.value = -8; summe.ratio.value = 6;
     summe.connect(ctx.destination);
+    // Verstärker mit mehr Gain: Alle Saiten laufen zusammen durch dieselbe Verzerrung, erst dadurch klingt ein Powerchord nach Rock
+    const form = ctx.createWaveShaper(), dunkel = ctx.createBiquadFilter(), leiser = ctx.createGain();
+    form.curve = Float32Array.from({ length: 1025 }, (_, i) => Math.tanh((i / 512 - 1) * 4)); form.oversample = '2x';
+    dunkel.type = 'lowpass'; dunkel.frequency.value = 3400; leiser.gain.value = 0.42;
+    zerre = form; form.connect(dunkel).connect(leiser).connect(summe);
   }
   if (ctx.state === 'suspended') ctx.resume();
   return ctx;
@@ -20,17 +25,19 @@ function puffer(schluessel, rechne) {
   }
   return speicher.get(schluessel);
 }
-function spiele(b, wann, pegel, dauer) {
+function spiele(b, wann, pegel, dauer, ziel = summe) {
   const q = ctx.createBufferSource(), g = ctx.createGain(), t = Math.max(wann, ctx.currentTime);
   q.buffer = b;
   g.gain.setValueAtTime(pegel, t);
   if (dauer && dauer < b.duration) { g.gain.setValueAtTime(pegel, t + dauer - 0.03); g.gain.linearRampToValueAtTime(0, t + dauer); }
-  q.connect(g).connect(summe);
+  q.connect(g).connect(ziel);
   q.start(t);
   if (dauer) q.stop(t + dauer + 0.02);
   return { stop() { try { g.gain.cancelScheduledValues(0); g.gain.setTargetAtTime(0, ctx.currentTime, 0.02); q.stop(ctx.currentTime + 0.1); } catch { /* schon vorbei */ } } };
 }
-export const gitarre = (saite, bund = 0, { wann = 0, dauer, pegel = 0.5 } = {}) => (audio(), spiele(puffer(`g${saite}-${bund}`, r => gitarrenton(saite, bund, 3, r)), wann, pegel, dauer));
+export const gitarre = (saite, bund = 0, { wann = 0, dauer, pegel = 0.5, gedaempft = false, verzerrt = false } = {}) => (audio(), spiele(puffer(`g${saite}-${bund}${gedaempft ? 'd' : ''}`, r => gitarrenton(saite, bund, gedaempft ? 0.7 : 3, r, 0, gedaempft)), wann, pegel, dauer, verzerrt ? zerre : summe));
+// Mehrere Saiten in einem Zug: die tiefste zuerst, die anderen ganz kurz danach. toene: [Saite, Bund]
+export const akkord = (toene, { wann = 0, dauer, pegel = 0.55, ...rest } = {}) => { const t = Math.max(wann, audio().currentTime); toene.forEach(([s, b], i) => gitarre(s, b, { wann: t + i * 0.012, dauer: dauer && dauer - i * 0.012, pegel: pegel / Math.sqrt(toene.length), ...rest })); };
 export const klicke = (hoch, wann = 0, pegel = 0.5) => (audio(), spiele(puffer(`k${hoch}`, r => klick(hoch, r)), wann, pegel));
 export const trommle = (art, wann = 0, pegel = 0.6) => (audio(), spiele(puffer(art, r => trommel(art, r)), wann, pegel));
 
